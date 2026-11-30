@@ -25,10 +25,10 @@ PACKS = {
     "mstack": ["playwright-cli", "agent-desktop", "agent-desktop-macos", "obsidian-markdown", "obsidian-bases", "json-canvas", "obsidian-cli", "obsidian-headless", "knap", "defuddle", "pdfx"],
     "architect": ["supabase", "postgresql-table-design", "ai-sdk", "workers-best-practices", "wrangler", "durable-objects", "vercel-optimize", "evals-start", "error-discovery", "eval-audit", "write-code-eval", "write-judge-prompt", "validate-evaluator", "generate-synthetic-data", "build-review-interface", "evaluate-rag"],
     "design": ["shadcn", "vercel-react-best-practices", "vercel-composition-patterns", "vercel-react-view-transitions", "vercel-react-native-skills", "narrow-react-prop-types", "animate-expo", "ask-sonner", "astryx", "libraries-dev", "pretext", "modern-web-guidance", "fixing-metadata", "web-performance-audit", "chrome-extensions", "anatomy", "better-ui", "better-typography", "better-colors", "better-layout", "better-motion", "better-accessibility", "better-writing", "better-interface", "interface-review", "variant", "build-design", "state-machine", "explain-interface", "gestures", "animation-performance", "choreograph", "mobile-native", "break-ui", "review-animations", "remove-animations", "learn-taste", "visual-verify", "create-design-md", "create-canvas", "nothing-design", "frontend-design", "jury"],
-    "motion": ["gsap-plugins", "gsap-react", "gsap-scrolltrigger", "manim-video", "p5js", "comfyui", "device-frames", "photographing-software", "filming-software", "ascii-art"],
+    "motion": ["gsap-plugins", "gsap-react", "gsap-scrolltrigger", "manim-video", "p5js", "comfyui", "device-frames", "photographing-software", "filming-software", "ascii-art", "line-art-animation"],
     "learn": ["socratic-tutor", "teach"],
     "ml": ["data-rigor-and-leakage", "backtesting-configuration", "statistical-analysis", "pymc-modeling", "arviz-diagnostics", "analyze-memory-snapshot", "train-sentence-transformers", "trl-training", "mlx-lm-lora", "huggingface-trackio", "reading-logs", "debug-rl-training"],
-    "security": ["gdp-ts", "reverse-engineer-anything", "wrdn-authz", "wrdn-data-exfil", "wrdn-code-execution", "wrdn-pii", "wrdn-dos-review", "wrdn-gha-workflows", "attack-classes", "supabase-postgres-best-practices"],
+    "security": ["gdp-ts", "reverse-engineer-anything", "wrdn-authz", "wrdn-data-exfil", "wrdn-code-execution", "wrdn-pii", "wrdn-dos-review", "wrdn-gha-workflows", "attack-classes", "supabase-postgres-best-practices", "security-best-practices"],
 }
 PACK_OF = {name: pack for pack, names in PACKS.items() for name in names}
 SKIP_NAMES = {".DS_Store", "node_modules", ".git"}
@@ -68,6 +68,8 @@ REPOS = {
     "review4/juliobsz_skills": ("juliobsz/skills", "MIT", "LICENSE"),
     "review5/getsentry_warden-skills": ("getsentry/warden-skills", "MIT", "LICENSE"),
     "review/cloudflare_security-audit-skill": ("cloudflare/security-audit-skill", "MIT", "LICENSE"),
+    "review6/JDhruv14_line-art-animation": ("JDhruv14/line-art-animation", "MIT", "LICENSE"),
+    "sec/openai_skills": ("openai/skills", "Apache-2.0", "skills/.curated/security-best-practices/LICENSE.txt"),
     "ml/repos/mxslr_mlcraft": ("mxslr/mlcraft", "MIT", "LICENSE"),
     "ml/repos/skforecast_skforecast": ("skforecast/skforecast", "BSD-3-Clause", "LICENSE"),
     "ml/repos/K-Dense-AI_scientific-agent-skills": ("K-Dense-AI/scientific-agent-skills", "MIT", "LICENSE.md"),
@@ -638,6 +640,16 @@ SKILLS.update({
             sub("GUIDE.md", "out of scope here; see the **`analyzing-logs`** skill", "out of scope here"),
         ],
         "The two orders to download a page before any work are now optional, and the pointers to the `analyzing-logs` skill, which is not copied, are removed.",
+    ),
+    "line-art-animation": (
+        "review6/JDhruv14_line-art-animation", "",
+        [rm("media/day.png"), rm("media/night.png"), rm("media/village.gif"), rm("media/walker.gif"), rm("package-lock.json"), rm(".gitignore"), rm("README.md")],
+        "The demo media, the lockfile, and the README are not copied.",
+    ),
+    "security-best-practices": (
+        "sec/openai_skills", "skills/.curated/security-best-practices",
+        [rm("agents/openai.yaml")],
+        "The `agents/` metadata file is not copied.",
     ),
     "debug-rl-training": (
         "ml/repos/modal-labs_modal-dojo", "skills/agent-driven-training",

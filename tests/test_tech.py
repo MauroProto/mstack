@@ -79,7 +79,7 @@ class Whole(unittest.TestCase):
     def test_every_copied_skill_is_in_exactly_one_pack(self):
         names = [p.name for pack in PACKS for p in (ROOT / "skills" / pack / "guides").iterdir() if p.is_dir() and p.name != "licenses"]
         self.assertEqual(len(names), len(set(names)))
-        self.assertEqual(len(names), 104)
+        self.assertEqual(len(names), 106)
         self.assertFalse((ROOT / "skills" / "tech").exists())
 
 

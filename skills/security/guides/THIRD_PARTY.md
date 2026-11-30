@@ -14,6 +14,7 @@ Every folder here is a skill copied from the repository named below, at the comm
 | `wrdn-gha-workflows/` | `skills/wrdn-gha-workflows`, [getsentry/warden-skills](https://github.com/getsentry/warden-skills) | `daf01f970a28`, 2026-08-19 | MIT | 9 | `SKILL.md` is renamed `GUIDE.md`. The maintainers' spec is not copied. |
 | `attack-classes/` | `skills/security-audit`, [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | `c1c8a8c14710`, 2026-09-14 | MIT | 12 | `SKILL.md` is renamed `GUIDE.md`. Only the attack-class reference files are copied. The workflow (`SKILL.md`, reconnaissance, hunting, validation, the ledger scripts) is left out, `GUIDE.md` is an index written for mstack, and the `subagent_type` labels are removed. |
 | `supabase-postgres-best-practices/` | `skills/supabase-postgres-best-practices`, [supabase/agent-skills](https://github.com/supabase/agent-skills) | `c9be0e931b79`, 2026-10-02 | MIT | 36 | `SKILL.md` is renamed `GUIDE.md`. The row level security example is corrected: it revoked `EXECUTE` from the role that the policy runs as, and described a per-row call as not per-row. |
+| `security-best-practices/` | `skills/.curated/security-best-practices`, [openai/skills](https://github.com/openai/skills) | `49f948faa925`, 2026-06-23 | Apache-2.0 | 12 | `SKILL.md` is renamed `GUIDE.md`. The `agents/` metadata file is not copied. |
 
 ## Copyright notices
 
@@ -22,3 +23,4 @@ Every folder here is a skill copied from the repository named below, at the comm
 - getsentry/warden-skills: Copyright (c) 2026 Functional Software, Inc. dba Sentry. `licenses/MIT-getsentry-warden-skills.txt`
 - cloudflare/security-audit-skill: Copyright (c) 2025-2026 Cloudflare, Inc. `licenses/MIT-cloudflare-security-audit-skill.txt`
 - supabase/agent-skills: Copyright (c) 2026 Supabase. `licenses/MIT-supabase-agent-skills.txt`
+- openai/skills: see the license file. `licenses/Apache-2.0-openai-skills.txt`

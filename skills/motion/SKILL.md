@@ -16,6 +16,7 @@ Explicit requests only. For animation inside an interface, read `better-motion` 
 | A screenshot, a recording, or a live UI inside a phone, laptop, or browser frame | `guides/device-frames/GUIDE.md` | Check the measurements of recent models against the maker's own source. Nobody verified them. |
 | A photographic image of software on a device | `guides/photographing-software/GUIDE.md` | It downloads an environment photo from Poly Haven. Ask first. Nobody has run this guide. |
 | A product film of software, rendered frame by frame to MP4 | `guides/filming-software/GUIDE.md` | Ask whose site it is before filming one that is not the user's. It never records in real time: measure the final file, not the preview. |
+| A line-art, ink, or hand-drawn animation in SVG: figures that walk, a scene with wind and a day and night cycle | `guides/line-art-animation/GUIDE.md` | Needs Node 22.18 or later and Vite. Its capture script drives a local Chrome. Ask before installing. |
 | Dot or ASCII art from a photo or a drawing, animated in a loop, on request | `guides/ascii-art/GUIDE.md` | Its Python scripts and JavaScript engine were read, not run. |
 
 ## Modules
@@ -25,6 +26,7 @@ Explicit requests only. For animation inside an interface, read `better-motion` 
 | Cutting, joining, overlays, or subtitles with ffmpeg | `modules/ffmpeg-cuts.md` |
 | Planning the shots of a video and reviewing the sequence | `modules/shot-direction.md` |
 | What happens at each cut, a demo cursor, captions over video | `modules/seams.md` |
+| "How was this video made?", a shot-by-shot breakdown of a reference video, on request | `modules/reference-breakdown.md` |
 
 ## Guides for one technology
 

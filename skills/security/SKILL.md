@@ -44,8 +44,11 @@ Each folder under `guides/` is a skill that someone else wrote, copied at the co
 | Attack classes by kind of target (web, client, cloud, RPC, native, data lifecycle, LLM) | `guides/attack-classes/GUIDE.md` | Reference lists only. The source's sub-agent workflow is not included. |
 | Postgres or Supabase: schema, indexes, row level security, connections | `guides/supabase-postgres-best-practices/GUIDE.md` | The RLS example is corrected here. See also the `supabase` guide in `architect`. |
 | `gdp-ts` in the dependencies (authorization as compile-time proofs, TypeScript) | `guides/gdp-ts/GUIDE.md` | |
+| Writing or changing code at a security boundary (auth, sessions, input handling, file upload, CORS, cookies) in Django, Flask, FastAPI, Express, Next.js, React, Vue, jQuery, or Go | `guides/security-best-practices/GUIDE.md` | Read only the reference for the framework of the repo. It writes a report file only when the user asks for a report. |
 | Reverse engineering a binary with REA installed, on request | `guides/reverse-engineer-anything/GUIDE.md` | Do not register the server or install engines on your own. |
 
 ## Not copied
 
 Trail of Bits publishes its skills under CC BY-SA 4.0, which does not mix with this plugin's licenses. These are worth installing from [trailofbits/skills](https://github.com/trailofbits/skills) for a specific job: `variant-analysis` (other instances of a known bug), `sharp-edges` (APIs and settings that are easy to misuse), `supply-chain-risk-auditor`, `agentic-actions-auditor` (AI agents in CI), and `open-sourcing`.
+
+`deepsec`, from [vercel-labs/deepsec](https://github.com/vercel-labs/deepsec), is a scanner and not a guide: it sends fragments of the code to a model provider and charges per file it investigates. Run it only when the user asks, and say both things first.

@@ -86,6 +86,7 @@ Each folder under `guides/` is a skill that someone else wrote for one technolog
 
 These were reviewed and are worth using, but they cannot be copied here. Install them from their source.
 
+- `diagram-design`, [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design): MIT, 52 kinds of SVG diagram with a geometry checker. It is 326 files, too large to carry here. Install it when the user wants a designed diagram.
 - `next-best-practices`, from Vercel: no license in any published copy.
 - `transitions-dev`, [Jakubantalik/transitions.dev](https://github.com/Jakubantalik/transitions.dev): its license forbids republishing the collection.
 - `stageshow`, [benjitaylor/skills](https://github.com/benjitaylor/skills): MIT, but it bundles app icons and brand artwork that the license does not cover.
