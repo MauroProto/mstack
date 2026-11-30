@@ -1,0 +1,23 @@
+name: Report a problem
+description: A skill that gives wrong guidance, a broken link, or an install that fails
+labels: [bug]
+body:
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Tool
+      options: [Claude Code, Codex, Cursor, Droid, Gemini CLI, Antigravity, opencode, other]
+    validations:
+      required: true
+  - type: input
+    id: file
+    attributes:
+      label: File
+      description: The path of the skill, module, or guide, if the problem is in one
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you asked, what the agent or the script did, and what you expected
+    validations:
+      required: true

@@ -1,36 +1,30 @@
 # mstack
 
-A plugin of skills for coding agents. Work in progress.
+[![tests](https://github.com/MauroProto/mstack/actions/workflows/tests.yml/badge.svg)](https://github.com/MauroProto/mstack/actions/workflows/tests.yml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-| Skill | What it covers |
-|---|---|
-| `mstack` | The base: eight rules for coding work and modules for debugging, tests, code shape, change impact, measuring, closing and review, cleanup, research, and prose |
-| `plan` | Interviewing a plan, sharpening a request, prototypes, splitting work into tasks, handoffs, and pull requests |
-| `architect` | Module design, package boundaries, the domain model, simplification, retries and shared state |
-| `security` | A review in four steps (security model, discovery, verification, fix), dependency alerts, auditing a skill or MCP server, incidents, and reference guides by class of bug |
-| `design` | Typography, color, layout, motion, accessibility, interface copy, gestures, mobile web, building from a design, and reviewing an interface |
-| `motion` | Device frames, product photos and films of software rendered to MP4, ffmpeg cuts, and shot direction |
-| `learn` | A guided tutoring session, a course over several sessions, and tracing a value through a codebase |
-| `ml` | Experiment rigor (splits without leaks, baselines, seeds), statistics, Bayesian models, forecasting backtests, fine-tuning language and embedding models, GPU memory, and evaluation logs |
-| `mesa` | Asks several AI models the same question and compares their votes (in Spanish for now) |
+Nine skills for coding agents, in one plugin. It works in Claude Code, Codex, Cursor, Droid, Gemini CLI, Antigravity, and opencode.
 
-Each pack also holds guides for one technology, under `guides/`. They are skills written by other people, copied at a named commit. `guides/THIRD_PARTY.md` in each pack lists the source, the commit, the license, and what changed. The license texts are in `guides/licenses/` and `licenses/`.
+Each skill is a short index. The agent reads the index, then opens only the module or guide that matches the task, so the rest costs no context.
 
 ## Install
-
-One command installs it in every supported tool found on the machine:
 
 ```
 curl -fsSL https://raw.githubusercontent.com/MauroProto/mstack/main/install.sh | bash
 ```
 
-It is safe to run again: it updates what is already there. Then restart the tool or open a new session.
+The script finds the supported tools on the machine and installs mstack in each one. Restart the tool, or open a new session, to load the skills.
 
-- Only some tools: `curl -fsSL https://raw.githubusercontent.com/MauroProto/mstack/main/install.sh | bash -s -- --only claude,codex`
-- See what it would do: add `--dry-run`.
-- Remove it: add `--uninstall`.
+| Option | What it does |
+|---|---|
+| `--only claude,codex` | Installs only in the tools named |
+| `--dry-run` | Prints what it would run and changes nothing |
+| `--uninstall` | Removes mstack from the tools |
 
-What the script runs for each tool, if you prefer to do it by hand:
+Pass an option after `bash -s --`, for example `... | bash -s -- --dry-run`. The script can be run again: it updates what is already installed.
+
+<details>
+<summary>Install by hand, one tool at a time</summary>
 
 | Tool | Command |
 |---|---|
@@ -39,21 +33,64 @@ What the script runs for each tool, if you prefer to do it by hand:
 | Droid | `droid plugin marketplace add https://github.com/MauroProto/mstack && droid plugin install mstack@mstack` |
 | Gemini CLI | `gemini extensions install https://github.com/MauroProto/mstack` |
 | Antigravity | `agy plugin install https://github.com/MauroProto/mstack` |
-| Cursor | Clones the repository to `~/.mstack` and links each skill into `~/.cursor/skills/` |
-| opencode | Clones the repository to `~/.mstack` and links each skill into `~/.config/opencode/skills/` |
+| Cursor | `git clone https://github.com/MauroProto/mstack ~/.mstack`, then link each folder of `~/.mstack/skills/` into `~/.cursor/skills/` |
+| opencode | The same clone, linked into `~/.config/opencode/skills/` |
 
-Inside Claude Code the same install is `/plugin marketplace add MauroProto/mstack`, then `/plugin install mstack@mstack`. To try a local clone without installing: `claude --plugin-dir /path/to/mstack`.
+Inside Claude Code: `/plugin marketplace add MauroProto/mstack`, then `/plugin install mstack@mstack`. To try a local clone without installing it: `claude --plugin-dir /path/to/mstack`.
 
-For Cursor and opencode the script never replaces a skill folder that is already there: it leaves it and says so.
-
-What was checked: the script was run twice, then with `--uninstall`, against a temporary home folder, and each tool listed the plugin afterwards: Claude Code, Codex, Droid, Gemini CLI, and Antigravity, plus the links for Cursor and opencode. Loading the skills inside the Cursor app was not checked.
+For Cursor and opencode, the script does not replace a skill folder that already exists. It leaves the folder and reports it.
 
 Any other agent that reads `SKILL.md` files can use the folders under `skills/` directly.
 
-## Tests
+</details>
+
+## The skills
+
+| Skill | Use it for | Modules | Guides |
+|---|---|---|---|
+| [`mstack`](skills/mstack/SKILL.md) | The base. Eight rules for coding work, and modules for debugging, tests, code shape, change impact, measuring, closing and review, cleanup, research, and prose | 13 | 11 |
+| [`plan`](skills/plan/SKILL.md) | Interviewing a plan, sharpening a request, prototypes, splitting work into tasks, handoffs, and pull requests | 9 | |
+| [`architect`](skills/architect/SKILL.md) | Module design, package boundaries, the domain model, state models, simplification, retries, and shared state | 8 | 16 |
+| [`security`](skills/security/SKILL.md) | A review in four steps (security model, discovery, verification, fix), dependency alerts, auditing a skill or an MCP server, incidents, and references by class of bug and by framework | 11 | 11 |
+| [`design`](skills/design/SKILL.md) | Typography, color, layout, motion, accessibility, interface copy, gestures, mobile web, building from a design, and reviewing an interface | 4 | 43 |
+| [`motion`](skills/motion/SKILL.md) | Device frames, product photos and films of software rendered to MP4, ffmpeg cuts, shot direction, and breaking down a reference video | 4 | 11 |
+| [`ml`](skills/ml/SKILL.md) | Experiment rigor (splits without leaks, baselines, seeds), statistics, Bayesian models, forecasting backtests, fine-tuning language and embedding models, GPU memory, and evaluation logs | 1 | 12 |
+| [`learn`](skills/learn/SKILL.md) | A guided tutoring session, a course over several sessions, and tracing a value through a codebase | 1 | 2 |
+| [`mesa`](skills/mesa/SKILL.md) | Asking several AI models the same question and comparing their votes. In Spanish for now | | |
+
+A **module** is written or adapted for mstack. A **guide** is a skill that someone else wrote, copied whole at a named commit.
+
+## How it is built
+
+```
+skills/<skill>/
+  SKILL.md          the index: which signal opens which file
+  modules/          text written or adapted for mstack
+  THIRD_PARTY.md    where each module comes from
+  licenses/
+  guides/<name>/    a third-party skill, with SKILL.md renamed GUIDE.md
+  guides/THIRD_PARTY.md
+  guides/licenses/
+```
+
+- **One skill per subject.** A tool registers nine skills, not a hundred. Renaming each copied `SKILL.md` to `GUIDE.md` is what keeps a guide from registering on its own.
+- **Every source is recorded.** Each row of a `THIRD_PARTY.md` gives the repository, the commit, its date, the license, and what changed.
+- **The copies are rebuilt by a script.** `tools/vendor_tech.py` copies each guide from its source and applies the listed edits, so a change is never made by hand.
+- **Nothing publishes or spends by default.** Where a copied skill uploaded a model, created a public page, or started a paid job on its own, the copy does it only when the user asks. The change is listed.
+- **What could not be copied is named.** Each index has a "Not copied" section with the reason: a license that does not mix, telemetry on by default, or size.
+
+## Licenses
+
+The text and code written for mstack are under the [MIT License](LICENSE).
+
+The copied guides and the adapted modules keep the licenses of their sources: MIT, Apache-2.0, and BSD-3-Clause. The license texts are in the `licenses/` folder of each skill, and each `THIRD_PARTY.md` lists what came from where. Modified copies of Apache-2.0 sources say what changed.
+
+## Development
 
 ```
 python3 -B -m unittest discover -s tests
 ```
 
-`docs/catalogo.md` and `web/` are the working notes of the selection, in Spanish.
+The tests check the manifests of every tool, the provenance tables, the license files, the links from each index, and the install script. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to propose a skill, and [SECURITY.md](SECURITY.md) to report a problem.
+
+`docs/catalogo.md` and `web/` are the working notes of the selection, in Spanish: which skills were reviewed, how they were voted, and why each one is in or out.

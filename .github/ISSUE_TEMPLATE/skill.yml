@@ -1,0 +1,37 @@
+name: Propose a skill
+description: Suggest a skill to copy as a guide, or a subject for a module
+labels: [skill]
+body:
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Link to the skill, pinned to a commit if you can
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: License
+      description: The license of the repository, and of the skill if it has its own
+    validations:
+      required: true
+  - type: dropdown
+    id: pack
+    attributes:
+      label: Where it belongs
+      options: [mstack (base), plan, architect, security, design, motion, ml, learn, not sure]
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What it gives an agent that it does not already have
+      description: A fact, a value, a pitfall with its fix, or a script. Quote the line.
+    validations:
+      required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: What it does on its own
+      description: Does it install, upload, send telemetry, start paid work, or need another skill or a service?

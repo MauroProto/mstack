@@ -1,0 +1,38 @@
+# Contributing
+
+## Proposing a skill
+
+Open an issue with the "Propose a skill" form. A candidate is taken when it does at least one of these:
+
+- it carries facts that a model does not have or has out of date: the API of one version, values, pitfalls with a symptom and a fix;
+- it stops a failure that agents make often;
+- it ships a script that does a job the agent would do worse by hand;
+- it gives criteria with values, not general advice.
+
+It is left out when:
+
+- its license does not allow a copy in a project under MIT and Apache-2.0;
+- it sends telemetry by default;
+- it installs, commits, uploads, or starts paid work without the user asking;
+- it works only with sub-agents, or depends on a skill or a service that is not in the copy;
+- it repeats what a model already does well.
+
+## Changing a module
+
+Modules are in `skills/<skill>/modules/`. Keep the last line: it starts with "Adapted from" and names the source, or with "Written for mstack". When a module takes text from a new source, add a row to `THIRD_PARTY.md` and the license text to `licenses/`.
+
+## Changing a copied guide
+
+Do not edit a file under `guides/` by hand: the next build overwrites it. Add the edit to the entry of that guide in `tools/vendor_tech.py`, say what changed in its last field, and rebuild:
+
+```
+python3 -I tools/vendor_tech.py --src <folder that holds the source clones>
+```
+
+## Before a pull request
+
+```
+python3 -B -m unittest discover -s tests
+```
+
+Keep a pull request to one subject. Write in plain English: short sentences, one idea in each.
