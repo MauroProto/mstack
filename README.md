@@ -18,20 +18,35 @@ Each pack also holds guides for one technology, under `guides/`. They are skills
 
 ## Install
 
-The same `skills/` folder is read by every tool. Each tool has its own manifest at the root.
+One command installs it in every supported tool found on the machine:
 
-| Tool | Command | Manifest |
-|---|---|---|
-| Claude Code | `/plugin install mstack --marketplace MauroProto/mstack` | `.claude-plugin/` |
-| Codex | `codex plugin marketplace add MauroProto/mstack`, then `codex plugin add mstack@mstack` | `.codex-plugin/`, `.agents/plugins/marketplace.json` |
-| Cursor | Add the repository as a plugin in Cursor's settings | `.cursor-plugin/` |
-| Antigravity | Clone the repository, then `agy plugin install <path>` | `.antigravity-plugin/` |
-| Droid | `droid plugin marketplace add https://github.com/MauroProto/mstack`, then `droid plugin install mstack@mstack` | `.factory-plugin/` |
-| Gemini CLI | `gemini extensions install https://github.com/MauroProto/mstack` | `gemini-extension.json` |
+```
+curl -fsSL https://raw.githubusercontent.com/MauroProto/mstack/main/install.sh | bash
+```
 
-To try it from a local clone in Claude Code: `claude --plugin-dir /path/to/mstack`.
+It is safe to run again: it updates what is already there. Then restart the tool or open a new session.
 
-What was checked: `claude plugin validate`, `agy plugin validate`, and `gemini extensions validate` pass, and Codex installs the plugin from a local marketplace. The Cursor and Droid manifests follow the format of other published plugins and have not been installed yet.
+- Only some tools: `curl -fsSL https://raw.githubusercontent.com/MauroProto/mstack/main/install.sh | bash -s -- --only claude,codex`
+- See what it would do: add `--dry-run`.
+- Remove it: add `--uninstall`.
+
+What the script runs for each tool, if you prefer to do it by hand:
+
+| Tool | Command |
+|---|---|
+| Claude Code | `claude plugin marketplace add MauroProto/mstack && claude plugin install mstack@mstack` |
+| Codex | `codex plugin marketplace add MauroProto/mstack && codex plugin add mstack@mstack` |
+| Droid | `droid plugin marketplace add https://github.com/MauroProto/mstack && droid plugin install mstack@mstack` |
+| Gemini CLI | `gemini extensions install https://github.com/MauroProto/mstack` |
+| Antigravity | `agy plugin install https://github.com/MauroProto/mstack` |
+| Cursor | Clones the repository to `~/.mstack` and links each skill into `~/.cursor/skills/` |
+| opencode | Clones the repository to `~/.mstack` and links each skill into `~/.config/opencode/skills/` |
+
+Inside Claude Code the same install is `/plugin marketplace add MauroProto/mstack`, then `/plugin install mstack@mstack`. To try a local clone without installing: `claude --plugin-dir /path/to/mstack`.
+
+For Cursor and opencode the script never replaces a skill folder that is already there: it leaves it and says so.
+
+What was checked: the script was run twice, then with `--uninstall`, against a temporary home folder, and each tool listed the plugin afterwards: Claude Code, Codex, Droid, Gemini CLI, and Antigravity, plus the links for Cursor and opencode. Loading the skills inside the Cursor app was not checked.
 
 Any other agent that reads `SKILL.md` files can use the folders under `skills/` directly.
 
