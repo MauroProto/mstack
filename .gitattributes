@@ -1,0 +1,2 @@
+# The folders under guides/ are third-party skills, copied whole. They are not this repository's own code.
+skills/*/guides/** linguist-vendored
