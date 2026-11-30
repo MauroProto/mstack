@@ -3,7 +3,7 @@
 [![tests](https://github.com/MauroProto/mstack/actions/workflows/tests.yml/badge.svg)](https://github.com/MauroProto/mstack/actions/workflows/tests.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Eight packs of skills for coding agents, in one plugin: 157 skills in all. It works in Claude Code, Codex, Cursor, Droid, Gemini CLI, Antigravity, and opencode.
+Eight packs of skills for coding agents, in one plugin: 160 skills in all. It works in Claude Code, Codex, Cursor, Droid, Gemini CLI, Antigravity, and opencode.
 
 The base is always on: eight rules for coding work, loaded at the start of every session. The agent opens the other packs by itself when the task calls for one. A change that touches login opens `security`, a new component opens `design`, a vague request opens `plan`. Inside a pack it reads a short index and then only the skill that matches, so the rest costs no context.
 
@@ -63,8 +63,8 @@ Checked in Claude Code with six requests that name no skill. A file download beh
 
 | Pack | Use it for | Skills inside |
 |---|---|---|
-| [`mstack`](skills/mstack/SKILL.md) | The base. Eight rules for coding work, and modules for debugging, tests, code shape, change impact, measuring, closing and review, cleanup, research, and prose | 24 |
-| [`plan`](skills/plan/SKILL.md) | Interviewing a plan, sharpening a request, prototypes, splitting work into tasks, handoffs, and pull requests | 9 |
+| [`mstack`](skills/mstack/SKILL.md) | The base. Eight rules for coding work, and modules for debugging, tests, code shape, change impact, measuring, closing and review, a second review with fresh context, work of many steps, cleanup, research, and prose | 26 |
+| [`plan`](skills/plan/SKILL.md) | Interviewing a plan, sharpening a request, prototypes, product and scope choices, splitting work into tasks, handoffs, and pull requests | 10 |
 | [`architect`](skills/architect/SKILL.md) | Module design, package boundaries, the domain model, state models, simplification, retries, and shared state | 24 |
 | [`security`](skills/security/SKILL.md) | A review in four steps (security model, discovery, verification, fix), dependency alerts, auditing a skill or an MCP server, incidents, and references by class of bug and by framework | 22 |
 | [`design`](skills/design/SKILL.md) | Typography, color, layout, motion, accessibility, interface copy, gestures, mobile web, building from a design, and reviewing an interface | 47 |

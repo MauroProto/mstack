@@ -21,6 +21,14 @@ For a quick ballpark that the user asked for, one run is enough. Still check que
 6. **Does it matter?** Next to any micro result, measure the end-to-end path that a user waits on, with realistic data sizes and concurrency, and report the micro result as a share of the whole. A helper that takes 1% of a request makes the request at most 1% faster.
 7. **Did it even happen?** Confirm that the work ran inside the timed region: the request reached the server, the rows were written, the bytes were read, and the code used the result. Generators that nobody iterates, promises that nobody awaits, results the JIT can discard, and timeouts all produce numbers for work that never happened.
 
+## A number that is not a speed
+
+For an eval score, a pass rate, or an accuracy figure, three more checks:
+
+- **Did every run do the task?** Read a sample of the runs. A run that errored, refused, or was cut short is not a wrong answer and not a right one. Count those apart.
+- **Does the gap hold?** Repeat with other seeds, and with other models when the claim is about more than one. A gap smaller than the spread between repeats is no gap.
+- **Does the scenario matter?** Say which real decision the scenario stands for. A gain on a case nobody meets changes nothing.
+
 ## Report
 
 - Lead with the verdict: faster, slower, no measurable difference, or inconclusive.
@@ -29,4 +37,4 @@ For a quick ballpark that the user asked for, one run is enough. Still check que
 - Say whether the result clears the margin you wrote down before running.
 
 ---
-Adapted from `benchmark-checklist` (pstack, MIT). See `../THIRD_PARTY.md`.
+Adapted from `benchmark-checklist` and `principle-explain-the-number` (pstack, MIT). See `../THIRD_PARTY.md`.

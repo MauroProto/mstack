@@ -1,6 +1,6 @@
 ---
 name: plan
-description: Before and after the code. Open it without being asked when a request is vague or larger than a few steps. Use to question a plan or an idea, sharpen a vague request, build a throwaway prototype, investigate a ticket before coding, split work into tasks, hand work to another agent or session, write a pull request body, get an open pull request ready to merge, or script a manual setup procedure.
+description: Before and after the code. Open it without being asked when a request is vague or larger than a few steps. Use to question a plan or an idea, sharpen a vague request, build a throwaway prototype, weigh a product or scope tradeoff, investigate a ticket before coding, split work into tasks, hand work to another agent or session, write a pull request body, get an open pull request ready to merge, or script a manual setup procedure.
 ---
 
 # plan
@@ -12,6 +12,7 @@ Read the one module that matches the request. Each is self-contained.
 | "Grill me", "poke holes in this", a plan or decision to stress-test | `modules/interview.md` |
 | A request that is vague, or that could mean two different problems | `modules/sharpen.md` |
 | "Does this logic feel right?", "what should this look like?", a choice an experiment can settle | `modules/prototype.md` |
+| A product, UX, or scope tradeoff; a design decision the repo has no precedent for | `modules/product-choices.md` |
 | A ticket or bug report, before the first line of code | `modules/kickoff.md` |
 | Breaking a plan or a spec into tasks or tickets | `modules/tasks.md` |
 | Passing the work to another agent, or to a later session | `modules/handoff.md` |

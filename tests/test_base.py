@@ -51,7 +51,7 @@ class SkillFile(unittest.TestCase):
 
     def test_every_module_it_names_exists(self):
         named = re.findall(r"`(modules/[\w-]+\.md)`", SKILL)
-        self.assertEqual(len(named), 12)
+        self.assertEqual(len(named), 14)
         for relative in named:
             self.assertTrue((BASE / relative).is_file(), relative)
 
@@ -84,6 +84,8 @@ class ModuleFiles(unittest.TestCase):
     def test_every_module_is_credited(self):
         for module in MODULES.glob("*.md"):
             last_line = module.read_text(encoding="utf-8").rstrip().splitlines()[-1]
+            if last_line.startswith("Written for mstack"):
+                continue
             self.assertTrue(last_line.startswith("Adapted from"), module.name)
             self.assertIn("../THIRD_PARTY.md", last_line, module.name)
             self.assertIn(f"`modules/{module.name}`", THIRD_PARTY, module.name)
