@@ -15,6 +15,7 @@ Read the one module that matches the request.
 | "What can we remove?", a simplification audit or refactor | `modules/simplify.md` |
 | An operation that can be retried, interrupted, or run twice; several actors writing the same thing | `modules/shared-state.md` |
 | The same class of agent mistake for the second time, on request | `modules/repeated-mistakes.md` |
+| "Can it get into a bad state?", a flow or protocol with states, a bug shown as a path, on request | `modules/state-models.md` |
 | "Retro", a review of a session to improve how agents work in the repo | `modules/retro.md` |
 
 For the shape of new code inside one module (data before logic, parsing at the boundary, impossible states), see `code-shape.md` in the base.

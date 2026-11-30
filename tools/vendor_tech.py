@@ -24,7 +24,7 @@ SKILLS_DIR = ROOT / "skills"
 PACKS = {
     "mstack": ["playwright-cli", "agent-desktop", "agent-desktop-macos", "obsidian-markdown", "obsidian-bases", "json-canvas", "obsidian-cli", "obsidian-headless", "knap", "defuddle", "pdfx"],
     "architect": ["supabase", "postgresql-table-design", "ai-sdk", "workers-best-practices", "wrangler", "durable-objects", "vercel-optimize", "evals-start", "error-discovery", "eval-audit", "write-code-eval", "write-judge-prompt", "validate-evaluator", "generate-synthetic-data", "build-review-interface", "evaluate-rag"],
-    "design": ["shadcn", "vercel-react-best-practices", "vercel-composition-patterns", "vercel-react-view-transitions", "vercel-react-native-skills", "narrow-react-prop-types", "animate-expo", "ask-sonner", "astryx", "libraries-dev", "pretext", "modern-web-guidance", "fixing-metadata", "web-performance-audit", "chrome-extensions", "anatomy", "better-ui", "better-typography", "better-colors", "better-layout", "better-motion", "better-accessibility", "better-writing", "better-interface", "interface-review", "variant", "build-design", "state-machine", "explain-interface", "gestures", "animation-performance", "choreograph", "mobile-native", "break-ui", "review-animations", "remove-animations", "learn-taste", "visual-verify", "create-design-md", "create-canvas", "nothing-design"],
+    "design": ["shadcn", "vercel-react-best-practices", "vercel-composition-patterns", "vercel-react-view-transitions", "vercel-react-native-skills", "narrow-react-prop-types", "animate-expo", "ask-sonner", "astryx", "libraries-dev", "pretext", "modern-web-guidance", "fixing-metadata", "web-performance-audit", "chrome-extensions", "anatomy", "better-ui", "better-typography", "better-colors", "better-layout", "better-motion", "better-accessibility", "better-writing", "better-interface", "interface-review", "variant", "build-design", "state-machine", "explain-interface", "gestures", "animation-performance", "choreograph", "mobile-native", "break-ui", "review-animations", "remove-animations", "learn-taste", "visual-verify", "create-design-md", "create-canvas", "nothing-design", "frontend-design", "jury"],
     "motion": ["gsap-plugins", "gsap-react", "gsap-scrolltrigger", "manim-video", "p5js", "comfyui", "device-frames", "photographing-software", "filming-software", "ascii-art"],
     "learn": ["socratic-tutor", "teach"],
     "security": ["gdp-ts", "reverse-engineer-anything", "wrdn-authz", "wrdn-data-exfil", "wrdn-code-execution", "wrdn-pii", "wrdn-dos-review", "wrdn-gha-workflows", "attack-classes", "supabase-postgres-best-practices"],
@@ -63,6 +63,8 @@ REPOS = {
     "x/repos/0xSero_ascii-art": ("0xSero/ascii-art", "MIT", "LICENSE"),
     "review4/janestreet_agent_skills": ("janestreet/agent-skills", "MIT", "LICENSE.md"),
     "review/mattpocock_skills": ("mattpocock/skills", "MIT", "LICENSE"),
+    "review/anthropics_skills": ("anthropics/skills", "Apache-2.0", "skills/frontend-design/LICENSE.txt"),
+    "review4/juliobsz_skills": ("juliobsz/skills", "MIT", "LICENSE"),
     "review5/getsentry_warden-skills": ("getsentry/warden-skills", "MIT", "LICENSE"),
     "review/cloudflare_security-audit-skill": ("cloudflare/security-audit-skill", "MIT", "LICENSE"),
 }
@@ -448,6 +450,42 @@ SKILLS.update({
         "review/mattpocock_skills", "skills/productivity/teach",
         [sub("RESOURCES-FORMAT.md", "[SKILL.md](./SKILL.md)", "[GUIDE.md](./GUIDE.md)")],
         "One link follows the renamed file.",
+    ),
+})
+
+JURY_HEAD = """---
+name: jury
+description: Collect evidence about a website as a visitor sees it: screenshots on desktop and on a throttled phone, load and layout measurements, axe violations, tab order, hover feedback, and a static audit of metadata and SEO.
+---
+
+# Evidence about a site
+
+Two scripts that measure a site without reading its code. Use them to judge a site, yours or someone else's, from what the browser shows.
+
+They need Node 20 or later and Playwright. If the project already has Playwright, run them from there. If not, ask before installing anything, and install outside the project.
+
+```bash
+node <this folder>/scripts/shoot.mjs <url> --crawl --nav --out <dir>/shots
+node <this folder>/scripts/audit.mjs <url | build-dir> > <dir>/audit.txt
+```
+
+- `shoot.mjs` takes one page of each type plus the 404. For each: desktop at 1440 px, a phone at 390 px with a 4x slower CPU and slow 4G, reduced motion, keyboard focus frames, pairs of rest and hover, and frames of a page transition. It writes `report.json` and `summary.json` with LCP, CLS, FPS, console errors, failed requests, axe violations, and the tab order.
+- `audit.mjs` checks semantics, metadata, page weight, and leftover placeholders. It exits with code 1 when it finds a FAIL. That is a finding, not a broken run.
+- `serve.mjs <dist>` serves a static build. Measure a production build, never a dev server.
+- When the project has no `axe-core`, `shoot.mjs` downloads one pinned version from a CDN and checks its hash. Say so before the run.
+- The crawl is light: at most 40 pages for the audit and 8 page types for screenshots. Do not raise the limits on a site the user does not own. A page behind a login cannot be measured.
+
+Before you use the evidence, open the first screenshot and `summary.json`. A bot challenge, a login wall, or a blank frame means there is nothing to judge.
+
+Report what was measured, with the file or the field behind each statement. Say what stills cannot show: how motion feels, and sound.
+"""
+
+SKILLS.update({
+    "frontend-design": ("review/anthropics_skills", "skills/frontend-design", [], ""),
+    "jury": (
+        "review4/juliobsz_skills", "jury",
+        [rm("references/quality-bar.md"), rm("references/calibration.md"), write("GUIDE.md", JURY_HEAD)],
+        "Only the four scripts are copied. `GUIDE.md` is written for mstack: the award scoring, the rubric, the calibration, and the critic sub-agent are left out.",
     ),
 })
 

@@ -24,6 +24,7 @@ Explicit requests only. For animation inside an interface, read `better-motion` 
 |---|---|
 | Cutting, joining, overlays, or subtitles with ffmpeg | `modules/ffmpeg-cuts.md` |
 | Planning the shots of a video and reviewing the sequence | `modules/shot-direction.md` |
+| What happens at each cut, a demo cursor, captions over video | `modules/seams.md` |
 
 ## Guides for one technology
 

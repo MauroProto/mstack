@@ -45,6 +45,8 @@ Every folder here is a skill copied from the repository named below, at the comm
 | `create-design-md/` | `skills/create-design-md`, [ibelick/ui-skills](https://github.com/ibelick/ui-skills) | `49289efa4ce2`, 2026-11-27 | MIT | 1 | `SKILL.md` is renamed `GUIDE.md`. |
 | `create-canvas/` | `skills/create-canvas`, [ibelick/ui-skills](https://github.com/ibelick/ui-skills) | `49289efa4ce2`, 2026-11-27 | MIT | 1 | `SKILL.md` is renamed `GUIDE.md`. |
 | `nothing-design/` | `nothing-design`, [dominikmartn/nothing-design-skill](https://github.com/dominikmartn/nothing-design-skill) | `6bec3c79022d`, 2026-11-10 | MIT | 4 | `SKILL.md` is renamed `GUIDE.md`. The contrast of `#666666` on black is corrected from 4.0:1 to 3.7:1. |
+| `frontend-design/` | `skills/frontend-design`, [anthropics/skills](https://github.com/anthropics/skills) | `e4bb5d960d87`, 2026-11-16 | Apache-2.0 | 2 | `SKILL.md` is renamed `GUIDE.md`. |
+| `jury/` | `jury`, [juliobsz/skills](https://github.com/juliobsz/skills) | `add880bd6ec9`, 2026-10-26 | MIT | 5 | `SKILL.md` is renamed `GUIDE.md`. Only the four scripts are copied. `GUIDE.md` is written for mstack: the award scoring, the rubric, the calibration, and the critic sub-agent are left out. |
 
 ## Copyright notices
 
@@ -61,3 +63,5 @@ Every folder here is a skill copied from the repository named below, at the comm
 - jakubkrehel/skills: Copyright (c) 2026 Jakub Krehel. `licenses/MIT-jakubkrehel-skills.txt`
 - OutThisLife/brooklyn-skills: Copyright (c) 2026 Brooklyn Nicholson. `licenses/MIT-OutThisLife-brooklyn-skills.txt`
 - dominikmartn/nothing-design-skill: Copyright (c) 2026 Dominik Martin. `licenses/MIT-dominikmartn-nothing-design-skill.txt`
+- anthropics/skills: see the license file. `licenses/Apache-2.0-anthropics-skills.txt`
+- juliobsz/skills: Copyright (c) 2026 Julio (juliobsz). `licenses/MIT-juliobsz-skills.txt`

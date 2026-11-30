@@ -13,6 +13,7 @@ The files in this pack adapt text and code from the projects below. Each row giv
 | `modules/shared-state.md` | `principle-make-operations-idempotent`, `principle-separate-before-serializing-shared-state`, pstack | version 0.15.48 | MIT | Both principles, lightly reworded. The section on provider calls is new. |
 | `modules/repeated-mistakes.md` | `correct`, pstack | version 0.15.48 | MIT | The classes and the four levels, shortened. The commits and the rule table are removed. |
 | `modules/repeated-mistakes.md` | `ce-compound`, [EveryInc/compound-engineering-plugin](https://github.com/EveryInc/compound-engineering-plugin) | `ee3695a24ae1`, 2026-11-26 | MIT | One question, reworded. |
+| `modules/state-models.md` | `statechart`, pstack | version 0.15.48 | MIT | The rules for the spec, the chart, and the hand-off, shortened. Its command and renderer are not included. The exploration by hand is new. |
 | `modules/retro.md` | `retro`, mattpocock/skills | `6f7f7831a625`, 2026-11-25 | MIT | The seven categories and the two rules, as a table. The call to another skill and the reviewer-agent premise are removed. |
 
 The pstack copy that was read is the installed plugin at version 0.15.48, which does not record its commit.
