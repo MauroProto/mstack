@@ -28,6 +28,5 @@ mstack has one skill for each subject. When the work shows a signal below, open 
 | A video, a product film, a device frame, motion graphics | `motion` |
 | A data split, a model to train or evaluate, a statistical test, a fine-tune, GPU memory | `ml` |
 | The user asks to be taught or quizzed | `learn` |
-| The user asks what other AI models think | `mesa` |
 
 A small edit that shows no signal needs no skill: the eight rules are enough.

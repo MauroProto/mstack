@@ -3,7 +3,7 @@
 [![tests](https://github.com/MauroProto/mstack/actions/workflows/tests.yml/badge.svg)](https://github.com/MauroProto/mstack/actions/workflows/tests.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Nine packs of skills for coding agents, in one plugin: 158 skills in all. It works in Claude Code, Codex, Cursor, Droid, Gemini CLI, Antigravity, and opencode.
+Eight packs of skills for coding agents, in one plugin: 157 skills in all. It works in Claude Code, Codex, Cursor, Droid, Gemini CLI, Antigravity, and opencode.
 
 The base is always on: eight rules for coding work, loaded at the start of every session. The agent opens the other packs by itself when the task calls for one. A change that touches login opens `security`, a new component opens `design`, a vague request opens `plan`. Inside a pack it reads a short index and then only the skill that matches, so the rest costs no context.
 
@@ -71,7 +71,6 @@ Checked in Claude Code with six requests that name no skill. A file download beh
 | [`motion`](skills/motion/SKILL.md) | Device frames, product photos and films of software rendered to MP4, ffmpeg cuts, shot direction, and breaking down a reference video | 15 |
 | [`ml`](skills/ml/SKILL.md) | Experiment rigor (splits without leaks, baselines, seeds), statistics, Bayesian models, forecasting backtests, fine-tuning language and embedding models, GPU memory, and evaluation logs | 13 |
 | [`learn`](skills/learn/SKILL.md) | A guided tutoring session, a course over several sessions, and tracing a value through a codebase | 3 |
-| [`mesa`](skills/mesa/SKILL.md) | Asking several AI models the same question and comparing their votes. In Spanish for now | 1 |
 
 ## How it is built
 
@@ -88,7 +87,7 @@ skills/<pack>/
   guides/licenses/
 ```
 
-- **One entry per subject.** A tool registers nine entries, not a hundred and fifty. Renaming each copied `SKILL.md` to `GUIDE.md` is what keeps a guide from registering on its own.
+- **One entry per subject.** A tool registers eight entries, not a hundred and fifty. Renaming each copied `SKILL.md` to `GUIDE.md` is what keeps a guide from registering on its own.
 - **Every source is recorded.** Each row of a `THIRD_PARTY.md` gives the repository, the commit, its date, the license, and what changed.
 - **The copies are rebuilt by a script.** `tools/vendor_tech.py` copies each guide from its source and applies the listed edits, so a change is never made by hand.
 - **One hook, and it only prints.** The plugin's single hook runs `cat` on the rules file when a session starts. There is no MCP server and nothing runs per message.

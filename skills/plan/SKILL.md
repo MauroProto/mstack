@@ -18,7 +18,6 @@ Read the one module that matches the request. Each is self-contained.
 | Writing or updating the body of a pull request | `modules/pr-body.md` |
 | "Is this PR ready?", a stale base, red CI, open review threads | `modules/pr-ready.md` |
 | A setup or migration with steps only a person can do | `modules/manual-steps.md` |
-| A second opinion from other models on a plan, a decision, or a diff | the `mesa` skill |
 
 Three rules hold in every module:
 

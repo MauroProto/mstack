@@ -6,6 +6,14 @@ import unittest
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
+def shipped_skills():
+    """The skills the repository ships: the tracked ones, when this is a git checkout."""
+    listed = subprocess.run(["git", "-C", str(ROOT), "ls-files", "skills/*/SKILL.md"], capture_output=True, text=True)
+    if listed.returncode == 0 and listed.stdout.strip():
+        return sorted(pathlib.Path(line).parent.name for line in listed.stdout.split())
+    return sorted(p.parent.name for p in (ROOT / "skills").glob("*/SKILL.md"))
+
+
 class InstallScript(unittest.TestCase):
     def setUp(self):
         self.text = (ROOT / "install.sh").read_text(encoding="utf-8")
@@ -15,7 +23,7 @@ class InstallScript(unittest.TestCase):
 
     def test_links_every_skill(self):
         listed = re.search(r'(?m)^SKILLS="([^"]+)"$', self.text).group(1).split()
-        present = sorted(p.parent.name for p in (ROOT / "skills").glob("*/SKILL.md"))
+        present = shipped_skills()
         self.assertEqual(sorted(listed), present)
 
     def test_dry_run_changes_nothing(self):
@@ -60,7 +68,7 @@ class AlwaysOn(unittest.TestCase):
         rules = (ROOT / "skills" / "mstack" / "RULES.md").read_text(encoding="utf-8")
         table = rules[rules.index("## Which mstack skill to open"):]
         routed = sorted(set(re.findall(r"(?m)\| `([a-z]+)` \|$", table)))
-        present = sorted(p.parent.name for p in (ROOT / "skills").glob("*/SKILL.md"))
+        present = shipped_skills()
         self.assertEqual(routed, present)
 
     def test_rules_file_stays_short(self):
