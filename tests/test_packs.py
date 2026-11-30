@@ -4,7 +4,7 @@ import re
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PACKS = [p for p in ("plan", "architect", "security") if (ROOT / "skills" / p / "SKILL.md").is_file()]
+PACKS = [p for p in ("plan", "architect", "security", "design", "motion", "learn") if (ROOT / "skills" / p / "SKILL.md").is_file()]
 
 
 class Packs(unittest.TestCase):
@@ -41,7 +41,7 @@ class Packs(unittest.TestCase):
             base = ROOT / "skills" / pack
             third = (base / "THIRD_PARTY.md").read_text(encoding="utf-8")
             named = set(re.findall(r"`licenses/([^`]+)`", third))
-            present = {p.name for p in (base / "licenses").iterdir()}
+            present = {p.name for p in (base / "licenses").iterdir()} if (base / "licenses").is_dir() else set()
             self.assertEqual(named, present, pack)
 
     def test_modified_apache_sources_are_marked_in_the_file(self):

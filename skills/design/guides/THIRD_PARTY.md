@@ -20,6 +20,31 @@ Every folder here is a skill copied from the repository named below, at the comm
 | `animate-expo/` | `skills/animate-expo`, [emilkowalski/skill](https://github.com/emilkowalski/skill) | `64eb3deb9a5f`, 2026-11-15 | MIT | 2 | `SKILL.md` is renamed `GUIDE.md`. The fixed opening reply is removed. |
 | `narrow-react-prop-types/` | `plugins/narrow-react-prop-types/skills/narrow-react-prop-types`, [humanlayer/skills](https://github.com/humanlayer/skills) | `4d69d20f6e9b`, 2026-11-01 | MIT | 2 | `SKILL.md` is renamed `GUIDE.md`. The example GitHub Actions workflow that runs an agent on a schedule, and its memory file, are not included. |
 | `ask-sonner/` | `skills/ask-sonner`, [emilkowalski/skill](https://github.com/emilkowalski/skill) | `64eb3deb9a5f`, 2026-11-15 | MIT | 2 | `SKILL.md` is renamed `GUIDE.md`. The fixed opening reply is removed. |
+| `better-ui/` | `skills/better-ui`, [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | `672ae44ace6a`, 2026-11-18 | MIT | 5 | `SKILL.md` is renamed `GUIDE.md`. |
+| `better-typography/` | `skills/better-typography`, [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | `672ae44ace6a`, 2026-11-18 | MIT | 9 | `SKILL.md` is renamed `GUIDE.md`. |
+| `better-colors/` | `skills/better-colors`, [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | `672ae44ace6a`, 2026-11-18 | MIT | 9 | `SKILL.md` is renamed `GUIDE.md`. |
+| `better-layout/` | `skills/better-layout`, [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | `672ae44ace6a`, 2026-11-18 | MIT | 5 | `SKILL.md` is renamed `GUIDE.md`. |
+| `better-motion/` | `skills/better-motion`, [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | `672ae44ace6a`, 2026-11-18 | MIT | 10 | `SKILL.md` is renamed `GUIDE.md`. |
+| `better-accessibility/` | `skills/better-accessibility`, [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | `672ae44ace6a`, 2026-11-18 | MIT | 9 | `SKILL.md` is renamed `GUIDE.md`. |
+| `better-writing/` | `skills/better-writing`, [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | `672ae44ace6a`, 2026-11-18 | MIT | 4 | `SKILL.md` is renamed `GUIDE.md`. |
+| `better-interface/` | `skills/better-interface`, [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | `672ae44ace6a`, 2026-11-18 | MIT | 3 | `SKILL.md` is renamed `GUIDE.md`. |
+| `interface-review/` | `skills/interface-review`, [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | `672ae44ace6a`, 2026-11-18 | MIT | 4 | `SKILL.md` is renamed `GUIDE.md`. |
+| `variant/` | `skills/variant`, [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | `672ae44ace6a`, 2026-11-18 | MIT | 3 | `SKILL.md` is renamed `GUIDE.md`. |
+| `build-design/` | `skills/build-design`, [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | `672ae44ace6a`, 2026-11-18 | MIT | 3 | `SKILL.md` is renamed `GUIDE.md`. |
+| `state-machine/` | `skills/state-machine`, [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | `672ae44ace6a`, 2026-11-18 | MIT | 3 | `SKILL.md` is renamed `GUIDE.md`. |
+| `explain-interface/` | `skills/explain-interface`, [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | `672ae44ace6a`, 2026-11-18 | MIT | 6 | `SKILL.md` is renamed `GUIDE.md`. |
+| `gestures/` | `skills/gestures`, [emilkowalski/skill](https://github.com/emilkowalski/skill) | `64eb3deb9a5f`, 2026-11-15 | MIT | 1 | `SKILL.md` is renamed `GUIDE.md`. |
+| `learn-taste/` | `skills/learn-taste`, [emilkowalski/skill](https://github.com/emilkowalski/skill) | `64eb3deb9a5f`, 2026-11-15 | MIT | 1 | `SKILL.md` is renamed `GUIDE.md`. The fixed path to one agent's transcript folder is removed. |
+| `animation-performance/` | `skills/animation-performance`, [emilkowalski/skill](https://github.com/emilkowalski/skill) | `64eb3deb9a5f`, 2026-11-15 | MIT | 1 | `SKILL.md` is renamed `GUIDE.md`. The fixed opening reply is removed. |
+| `choreograph/` | `skills/choreograph`, [emilkowalski/skill](https://github.com/emilkowalski/skill) | `64eb3deb9a5f`, 2026-11-15 | MIT | 2 | `SKILL.md` is renamed `GUIDE.md`. The fixed opening reply is removed. |
+| `break-ui/` | `skills/break-ui`, [emilkowalski/skill](https://github.com/emilkowalski/skill) | `64eb3deb9a5f`, 2026-11-15 | MIT | 2 | `SKILL.md` is renamed `GUIDE.md`. The fixed opening reply is removed. |
+| `review-animations/` | `skills/review-animations`, [emilkowalski/skill](https://github.com/emilkowalski/skill) | `64eb3deb9a5f`, 2026-11-15 | MIT | 2 | `SKILL.md` is renamed `GUIDE.md`. The fixed opening reply is removed. |
+| `remove-animations/` | `skills/remove-animations`, [emilkowalski/skill](https://github.com/emilkowalski/skill) | `64eb3deb9a5f`, 2026-11-15 | MIT | 1 | `SKILL.md` is renamed `GUIDE.md`. The fixed opening reply is removed. |
+| `mobile-native/` | `skills/mobile-native`, [emilkowalski/skill](https://github.com/emilkowalski/skill) | `64eb3deb9a5f`, 2026-11-15 | MIT | 1 | `SKILL.md` is renamed `GUIDE.md`. The fixed opening reply is removed. The table no longer gives `overscroll-behavior: none` on the whole page as the default fix. |
+| `visual-verify/` | `skills/visual-verify`, [OutThisLife/brooklyn-skills](https://github.com/OutThisLife/brooklyn-skills) | `99fc2b78d9aa`, 2026-11-19 | MIT | 5 | `SKILL.md` is renamed `GUIDE.md`. |
+| `create-design-md/` | `skills/create-design-md`, [ibelick/ui-skills](https://github.com/ibelick/ui-skills) | `49289efa4ce2`, 2026-11-27 | MIT | 1 | `SKILL.md` is renamed `GUIDE.md`. |
+| `create-canvas/` | `skills/create-canvas`, [ibelick/ui-skills](https://github.com/ibelick/ui-skills) | `49289efa4ce2`, 2026-11-27 | MIT | 1 | `SKILL.md` is renamed `GUIDE.md`. |
+| `nothing-design/` | `nothing-design`, [dominikmartn/nothing-design-skill](https://github.com/dominikmartn/nothing-design-skill) | `6bec3c79022d`, 2026-11-10 | MIT | 4 | `SKILL.md` is renamed `GUIDE.md`. The contrast of `#666666` on black is corrected from 4.0:1 to 3.7:1. |
 
 ## Copyright notices
 
@@ -33,3 +58,6 @@ Every folder here is a skill copied from the repository named below, at the comm
 - NousResearch/hermes-agent: Copyright (c) 2025 Nous Research. `licenses/MIT-NousResearch-hermes-agent.txt`
 - emilkowalski/skill: Copyright (c) 2026 Emil Kowalski. `licenses/MIT-emilkowalski-skill.txt`
 - humanlayer/skills: Copyright (c) 2026 HumanLayer. `licenses/MIT-humanlayer-skills.txt`
+- jakubkrehel/skills: Copyright (c) 2026 Jakub Krehel. `licenses/MIT-jakubkrehel-skills.txt`
+- OutThisLife/brooklyn-skills: Copyright (c) 2026 Brooklyn Nicholson. `licenses/MIT-OutThisLife-brooklyn-skills.txt`
+- dominikmartn/nothing-design-skill: Copyright (c) 2026 Dominik Martin. `licenses/MIT-dominikmartn-nothing-design-skill.txt`

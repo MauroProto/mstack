@@ -24,8 +24,9 @@ SKILLS_DIR = ROOT / "skills"
 PACKS = {
     "mstack": ["playwright-cli", "agent-desktop", "agent-desktop-macos", "obsidian-markdown", "obsidian-bases", "json-canvas", "obsidian-cli", "obsidian-headless", "knap", "defuddle", "pdfx"],
     "architect": ["supabase", "postgresql-table-design", "ai-sdk", "workers-best-practices", "wrangler", "durable-objects", "vercel-optimize", "evals-start", "error-discovery", "eval-audit", "write-code-eval", "write-judge-prompt", "validate-evaluator", "generate-synthetic-data", "build-review-interface", "evaluate-rag"],
-    "design": ["shadcn", "vercel-react-best-practices", "vercel-composition-patterns", "vercel-react-view-transitions", "vercel-react-native-skills", "narrow-react-prop-types", "animate-expo", "ask-sonner", "astryx", "libraries-dev", "pretext", "modern-web-guidance", "fixing-metadata", "web-performance-audit", "chrome-extensions", "anatomy"],
-    "motion": ["gsap-plugins", "gsap-react", "gsap-scrolltrigger", "manim-video", "p5js", "comfyui"],
+    "design": ["shadcn", "vercel-react-best-practices", "vercel-composition-patterns", "vercel-react-view-transitions", "vercel-react-native-skills", "narrow-react-prop-types", "animate-expo", "ask-sonner", "astryx", "libraries-dev", "pretext", "modern-web-guidance", "fixing-metadata", "web-performance-audit", "chrome-extensions", "anatomy", "better-ui", "better-typography", "better-colors", "better-layout", "better-motion", "better-accessibility", "better-writing", "better-interface", "interface-review", "variant", "build-design", "state-machine", "explain-interface", "gestures", "animation-performance", "choreograph", "mobile-native", "break-ui", "review-animations", "remove-animations", "learn-taste", "visual-verify", "create-design-md", "create-canvas", "nothing-design"],
+    "motion": ["gsap-plugins", "gsap-react", "gsap-scrolltrigger", "manim-video", "p5js", "comfyui", "device-frames", "photographing-software", "filming-software", "ascii-art"],
+    "learn": ["socratic-tutor", "teach"],
     "security": ["gdp-ts", "reverse-engineer-anything", "wrdn-authz", "wrdn-data-exfil", "wrdn-code-execution", "wrdn-pii", "wrdn-dos-review", "wrdn-gha-workflows", "attack-classes", "supabase-postgres-best-practices"],
 }
 PACK_OF = {name: pack for pack, names in PACKS.items() for name in names}
@@ -56,6 +57,12 @@ REPOS = {
     "tech-src/ai-evals-course_evals-skills": ("ai-evals-course/evals-skills", "Apache-2.0", "LICENSE"),
     "tech-src/rauchg_gdp-ts": ("rauchg/gdp-ts", "MIT", "LICENSE"),
     "tech-src/humanlayer_skills": ("humanlayer/skills", "MIT", "LICENSE"),
+    "review4/jakubkrehel_skills": ("jakubkrehel/skills", "MIT", "LICENSE"),
+    "review4/OutThisLife_brooklyn-skills": ("OutThisLife/brooklyn-skills", "MIT", "LICENSE"),
+    "review4/dominikmartn_nothing-design-skill": ("dominikmartn/nothing-design-skill", "MIT", "LICENSE"),
+    "x/repos/0xSero_ascii-art": ("0xSero/ascii-art", "MIT", "LICENSE"),
+    "review4/janestreet_agent_skills": ("janestreet/agent-skills", "MIT", "LICENSE.md"),
+    "review/mattpocock_skills": ("mattpocock/skills", "MIT", "LICENSE"),
     "review5/getsentry_warden-skills": ("getsentry/warden-skills", "MIT", "LICENSE"),
     "review/cloudflare_security-audit-skill": ("cloudflare/security-audit-skill", "MIT", "LICENSE"),
 }
@@ -396,6 +403,54 @@ SKILLS.update({
     ),
 })
 
+J = "review4/jakubkrehel_skills"
+E = "review3/emilkowalski_skill"
+UI = "x/repos/ibelick_ui-skills"
+NO_GREETING = "The fixed opening reply is removed."
+for _name in ("better-ui", "better-typography", "better-colors", "better-layout", "better-motion", "better-accessibility", "better-writing", "better-interface", "interface-review", "variant", "build-design", "state-machine", "explain-interface"):
+    SKILLS[_name] = (J, f"skills/{_name}", [], "")
+for _name in ("gestures", "learn-taste"):
+    SKILLS[_name] = (E, f"skills/{_name}", [], "")
+for _name in ("animation-performance", "choreograph", "break-ui", "review-animations", "remove-animations"):
+    SKILLS[_name] = (E, f"skills/{_name}", [rx("GUIDE.md", GREETING, "")], NO_GREETING)
+SKILLS.update({
+    "learn-taste": (
+        E, "skills/learn-taste",
+        [sub("GUIDE.md", " (Claude Code stores them as JSONL under `~/.claude/projects/<project>/`)", "")],
+        "The fixed path to one agent's transcript folder is removed.",
+    ),
+    "mobile-native": (
+        E, "skills/mobile-native",
+        [
+            rx("GUIDE.md", GREETING, ""),
+            sub("GUIDE.md", "| Pull-to-refresh hijacks scroll | `overscroll-behavior: none` on `html, body` |", "| Pull-to-refresh hijacks scroll | `overscroll-behavior: contain` on the scrolling container. Use `none` on `html, body` only in an app that never scrolls as a document |"),
+        ],
+        "The fixed opening reply is removed. The table no longer gives `overscroll-behavior: none` on the whole page as the default fix.",
+    ),
+    "visual-verify": ("review4/OutThisLife_brooklyn-skills", "skills/visual-verify", [], ""),
+    "create-design-md": (UI, "skills/create-design-md", [], ""),
+    "create-canvas": (UI, "skills/create-canvas", [], ""),
+    "nothing-design": (
+        "review4/dominikmartn_nothing-design-skill", "nothing-design",
+        [sub("references/tokens.md", "| `#666666` | 4.0:1 |", "| `#666666` | 3.7:1 (measured; below 4.5:1, so never for text that must be read) |")],
+        "The contrast of `#666666` on black is corrected from 4.0:1 to 3.7:1.",
+    ),
+    "device-frames": (UI, "skills/device-frames", [], ""),
+    "photographing-software": (UI, "skills/photographing-software", [], ""),
+    "filming-software": (
+        UI, "skills/filming-software",
+        [sub("GUIDE.md", "Film it without asking who owns it. ", "")],
+        "The sentence that tells the agent to film a site without asking who owns it is removed.",
+    ),
+    "ascii-art": ("x/repos/0xSero_ascii-art", "", [rm(".gitignore")], ""),
+    "socratic-tutor": ("review4/janestreet_agent_skills", "socratic-tutor", [], ""),
+    "teach": (
+        "review/mattpocock_skills", "skills/productivity/teach",
+        [sub("RESOURCES-FORMAT.md", "[SKILL.md](./SKILL.md)", "[GUIDE.md](./GUIDE.md)")],
+        "One link follows the renamed file.",
+    ),
+})
+
 
 def git(clone, *args):
     return subprocess.run(["git", "-C", str(clone), *args], capture_output=True, text=True, check=True).stdout.strip()
@@ -507,7 +562,7 @@ def main():
         if changed and spdx == "Apache-2.0":
             guide = dst / "GUIDE.md"
             guide.write_text(guide.read_text(encoding="utf-8").rstrip("\n") + f"\n\n---\nModified by mstack from {repo} (Apache-2.0). {changed} See `../THIRD_PARTY.md`.\n", encoding="utf-8")
-        rows[pack].append(f"| `{name}/` | `{folder}`, [{repo}](https://github.com/{repo}) | `{commit}`, {date} | {spdx} | {files} | {note} |")
+        rows[pack].append(f"| `{name}/` | `{folder or '.'}`, [{repo}](https://github.com/{repo}) | `{commit}`, {date} | {spdx} | {files} | {note} |")
 
     total = 0
     for pack in PACKS:

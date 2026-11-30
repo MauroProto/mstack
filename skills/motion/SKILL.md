@@ -1,11 +1,29 @@
 ---
 name: motion
-description: Animation and video. For now it holds guides for one technology each: GSAP, Manim, p5.js, and ComfyUI. Use when the repo or the request names one of them.
+description: Video and motion graphics, on request. Use to put a UI inside a device frame, make a product photo or a product film of software and render it to MP4, or make animated dot art. Also holds guides for GSAP, Manim, p5.js, and ComfyUI. For the motion of an interface itself, use the design skill.
 ---
 
 # motion
 
-The general motion modules of this pack are not written yet.
+Explicit requests only. For animation inside an interface, read `better-motion` in the `design` skill.
+
+`filming-software` is the piece that renders: it builds on `photographing-software`, which builds on `device-frames`.
+
+## Video and images of software
+
+| When | Read | Care |
+|---|---|---|
+| A screenshot, a recording, or a live UI inside a phone, laptop, or browser frame | `guides/device-frames/GUIDE.md` | Check the measurements of recent models against the maker's own source. Nobody verified them. |
+| A photographic image of software on a device | `guides/photographing-software/GUIDE.md` | It downloads an environment photo from Poly Haven. Ask first. Nobody has run this guide. |
+| A product film of software, rendered frame by frame to MP4 | `guides/filming-software/GUIDE.md` | Ask whose site it is before filming one that is not the user's. It never records in real time: measure the final file, not the preview. |
+| Dot or ASCII art from a photo or a drawing, animated in a loop, on request | `guides/ascii-art/GUIDE.md` | Its Python scripts and JavaScript engine were read, not run. |
+
+## Modules
+
+| When | Read |
+|---|---|
+| Cutting, joining, overlays, or subtitles with ffmpeg | `modules/ffmpeg-cuts.md` |
+| Planning the shots of a video and reviewing the sequence | `modules/shot-direction.md` |
 
 ## Guides for one technology
 
