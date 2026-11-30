@@ -1,0 +1,16 @@
+{
+  "name": "mstack",
+  "description": "Skills for coding agents: an engineering base, planning, architecture, security, and guides for specific technologies.",
+  "owner": {
+    "name": "MauroProto",
+    "url": "https://github.com/MauroProto"
+  },
+  "plugins": [
+    {
+      "name": "mstack",
+      "description": "Skills for coding agents: an engineering base, planning, architecture, security, and guides for specific technologies.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

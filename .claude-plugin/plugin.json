@@ -1,5 +1,20 @@
 {
   "name": "mstack",
   "version": "0.1.0",
-  "description": "A small base of coding rules plus on-demand modules and packs: debugging, tests, change impact, benchmarks, closing checks, cleanup, research, prose, and a pack of guides for specific technologies."
+  "description": "Skills for coding agents: an engineering base, planning, architecture, security, and guides for specific technologies.",
+  "author": {
+    "name": "MauroProto",
+    "url": "https://github.com/MauroProto"
+  },
+  "homepage": "https://github.com/MauroProto/mstack",
+  "repository": "https://github.com/MauroProto/mstack",
+  "keywords": [
+    "skills",
+    "debugging",
+    "testing",
+    "planning",
+    "architecture",
+    "security",
+    "code-review"
+  ]
 }

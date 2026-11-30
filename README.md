@@ -13,11 +13,24 @@ A plugin of skills for coding agents. Work in progress.
 
 Each pack also holds guides for one technology, under `guides/`. They are skills written by other people, copied at a named commit. `guides/THIRD_PARTY.md` in each pack lists the source, the commit, the license, and what changed. The license texts are in `guides/licenses/` and `licenses/`.
 
-## Try it
+## Install
 
-```
-claude --plugin-dir /path/to/mstack
-```
+The same `skills/` folder is read by every tool. Each tool has its own manifest at the root.
+
+| Tool | Command | Manifest |
+|---|---|---|
+| Claude Code | `/plugin install mstack --marketplace MauroProto/mstack` | `.claude-plugin/` |
+| Codex | `codex plugin marketplace add MauroProto/mstack`, then `codex plugin add mstack@mstack` | `.codex-plugin/`, `.agents/plugins/marketplace.json` |
+| Cursor | Add the repository as a plugin in Cursor's settings | `.cursor-plugin/` |
+| Antigravity | Clone the repository, then `agy plugin install <path>` | `.antigravity-plugin/` |
+| Droid | `droid plugin marketplace add https://github.com/MauroProto/mstack`, then `droid plugin install mstack@mstack` | `.factory-plugin/` |
+| Gemini CLI | `gemini extensions install https://github.com/MauroProto/mstack` | `gemini-extension.json` |
+
+To try it from a local clone in Claude Code: `claude --plugin-dir /path/to/mstack`.
+
+What was checked: `claude plugin validate`, `agy plugin validate`, and `gemini extensions validate` pass, and Codex installs the plugin from a local marketplace. The Cursor and Droid manifests follow the format of other published plugins and have not been installed yet.
+
+Any other agent that reads `SKILL.md` files can use the folders under `skills/` directly.
 
 ## Tests
 

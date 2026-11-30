@@ -1,0 +1,34 @@
+{
+  "name": "mstack",
+  "version": "0.1.0",
+  "description": "Skills for coding agents: an engineering base, planning, architecture, security, and guides for specific technologies.",
+  "author": {
+    "name": "MauroProto",
+    "url": "https://github.com/MauroProto"
+  },
+  "homepage": "https://github.com/MauroProto/mstack",
+  "repository": "https://github.com/MauroProto/mstack",
+  "keywords": [
+    "skills",
+    "debugging",
+    "testing",
+    "planning",
+    "architecture",
+    "security",
+    "code-review"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "mstack",
+    "shortDescription": "An engineering base, planning, architecture, and security skills",
+    "longDescription": "Skills for coding agents: an engineering base, planning, architecture, security, and guides for specific technologies.",
+    "developerName": "MauroProto",
+    "category": "Coding",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/MauroProto/mstack"
+  }
+}
