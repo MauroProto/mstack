@@ -107,5 +107,3 @@ python3 -B -m unittest discover -s tests
 ```
 
 The tests check the manifests of every tool, the provenance tables, the license files, the links from each index, and the install script. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to propose a skill, and [SECURITY.md](SECURITY.md) to report a problem.
-
-`docs/catalogo.md` and `web/` are the working notes of the selection, in Spanish: which skills were reviewed, how they were voted, and why each one is in or out.

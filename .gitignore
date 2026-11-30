@@ -6,3 +6,5 @@ __pycache__/
 skills/mesa/
 tests/test_mesa.py
 tests/falso_cli.py
+web/
+docs/

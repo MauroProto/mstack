@@ -119,7 +119,7 @@ class Licenses(unittest.TestCase):
                 self.assertIn("END OF TERMS AND CONDITIONS", text, path.name)
 
 
-@unittest.skipUnless(shutil.which("node"), "node is needed to read web/data.js")
+@unittest.skipUnless(shutil.which("node") and (ROOT / "web" / "data.js").is_file(), "needs node and the local page, which the repository does not ship")
 class Page(unittest.TestCase):
     def test_every_skill_marked_done_points_at_a_file_that_exists(self):
         script = (
