@@ -1,6 +1,6 @@
 ---
 name: plan
-description: Before and after the code. Use to question a plan or an idea, sharpen a vague request, build a throwaway prototype, investigate a ticket before coding, split work into tasks, hand work to another agent or session, write a pull request body, get an open pull request ready to merge, or script a manual setup procedure.
+description: Before and after the code. Open it without being asked when a request is vague or larger than a few steps. Use to question a plan or an idea, sharpen a vague request, build a throwaway prototype, investigate a ticket before coding, split work into tasks, hand work to another agent or session, write a pull request body, get an open pull request ready to merge, or script a manual setup procedure.
 ---
 
 # plan

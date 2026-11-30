@@ -1,6 +1,6 @@
 ---
 name: security
-description: Security work on code. Use to review a repo, some paths, or a diff for vulnerabilities, write the security model of a repo, verify a finding from a scanner or a report, fix a vulnerability and prove the fix, handle a dependency alert, audit a skill, plugin, or MCP server before installing it, run commands against infrastructure, make a private repo public, investigate an incident or a leaked credential, or review an app that uses an LLM or agents. Also holds reference guides by class of bug, for GitHub Actions workflows, Postgres and Supabase, gdp-ts, and REA.
+description: Security work on code. Open it without being asked when a change touches login, sessions, permissions, tokens, secrets, user input that reaches SQL, a shell, HTML or a file path, uploads, webhooks, or dependency versions. Also use to review a repo, some paths, or a diff for vulnerabilities, write the security model of a repo, verify a finding from a scanner or a report, fix a vulnerability and prove the fix, handle a dependency alert, audit a skill, plugin, or MCP server before installing it, run commands against infrastructure, make a private repo public, investigate an incident or a leaked credential, or review an app that uses an LLM or agents. Also holds reference guides by class of bug, for GitHub Actions workflows, Postgres and Supabase, gdp-ts, and REA.
 ---
 
 # security

@@ -1,6 +1,6 @@
 ---
 name: ml
-description: Machine learning, statistics, and model training. Use when the work splits data, trains or evaluates a model, runs a statistical test, fits a Bayesian model, fine-tunes a language model or an embedding model, debugs GPU memory, or reads evaluation logs.
+description: Machine learning, statistics, and model training. Open it without being asked when the work splits data, trains or evaluates a model, runs a statistical test, fits a Bayesian model, fine-tunes a language model or an embedding model, debugs GPU memory, or reads evaluation logs.
 ---
 
 # ml

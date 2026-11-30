@@ -15,9 +15,9 @@ Say which file and which line, and what the agent or the script does.
 
 ## What the plugin runs
 
-mstack is text and a few scripts. It has no hooks and no MCP server, and nothing runs when a session starts. A script runs only when the agent follows a guide that calls for it.
+mstack is text and a few scripts. It has no MCP server. Its one hook, in `hooks/hooks.json`, runs `cat` on `skills/mstack/RULES.md` when a Claude Code session starts, so the base rules are in context. Nothing runs per message. Any other script runs only when the agent follows a guide that calls for it.
 
-`install.sh` runs each tool's own plugin command. For Cursor and opencode it clones this repository to `~/.mstack` and creates links. `--dry-run` prints every command first.
+`install.sh` runs each tool's own plugin command. For Cursor and opencode it clones this repository to `~/.mstack` and creates links. For Codex, Droid, and opencode it also writes the base rules into the tool's global `AGENTS.md`, inside a marked block; `--no-rules` skips that. `--dry-run` prints every command first.
 
 ## Third-party text
 

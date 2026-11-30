@@ -1,6 +1,6 @@
 ---
 name: design
-description: User interfaces. Use to design, build, polish, or review UI: typography, color, layout, motion, accessibility, interface copy, gestures, mobile web, building from a Figma file or an image, breaking a UI with worst-case data, checking rendered UI against a reference, or reviewing the interface changes in a diff. Also holds guides for shadcn/ui, React and React Native, view transitions, Expo animations, Sonner, modern web platform APIs, page metadata, web performance, and Chrome extensions.
+description: User interfaces. Open it without being asked before you build or change any UI, such as a component, a page, styles, or an animation. Use to design, build, polish, or review UI: typography, color, layout, motion, accessibility, interface copy, gestures, mobile web, building from a Figma file or an image, breaking a UI with worst-case data, checking rendered UI against a reference, or reviewing the interface changes in a diff. Also holds guides for shadcn/ui, React and React Native, view transitions, Expo animations, Sonner, modern web platform APIs, page metadata, web performance, and Chrome extensions.
 ---
 
 # design

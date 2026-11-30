@@ -9,4 +9,20 @@
 7. Inside the request and reversible: go ahead, and say what you assumed. Commit, push, open a PR, install, or start a subagent only when asked. Before you undo, clean, or delete, find out which changes were already there, and do not destroy state you did not create without permission. Keep secrets out of commands and output.
 8. The second time the same correction comes up, propose a type, lint rule, or test that prevents it, and delete the duplicated instruction.
 
-For code shape, debugging, tests, change impact, benchmarks, closing checks, code cleanup, research, prose, context audits, TypeScript, and Swift, use the `mstack` skill: it lists one module for each, to read on demand.
+## Which mstack skill to open
+
+mstack has one skill for each subject. When the work shows a signal below, open that skill yourself before you start. Do not wait to be asked. One skill is usually enough, and inside it, read only the file that its index points to.
+
+| Signal in the request, the diff, or the files you are about to touch | Skill |
+|---|---|
+| Something is broken or flaky; writing or changing tests; "what could this break"; a performance number; cleanup; a README, a commit message, or a PR text; about to say the work is done | `mstack` |
+| The request is vague or larger than a few steps; a plan or an idea to question; work to split into tasks or hand to another session; a pull request to write or get ready | `plan` |
+| A new module or interface; a change that crosses packages; the terms of the domain; retries, concurrency, or state that several actors write; "simplify this codebase" | `architect` |
+| Login, sessions, permissions, tokens, or secrets; user input that reaches SQL, a shell, HTML, or a file path; uploads; webhooks; a new or flagged dependency; a command against a cloud account or a production database; a skill or an MCP server to install | `security` |
+| Any user interface: a component, a page, styles, layout, animation, accessibility, interface copy | `design` |
+| A video, a product film, a device frame, motion graphics | `motion` |
+| A data split, a model to train or evaluate, a statistical test, a fine-tune, GPU memory | `ml` |
+| The user asks to be taught or quizzed | `learn` |
+| The user asks what other AI models think | `mesa` |
+
+A small edit that shows no signal needs no skill: the eight rules are enough.

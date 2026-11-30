@@ -5,7 +5,7 @@
 
 Nine packs of skills for coding agents, in one plugin: 158 skills in all. It works in Claude Code, Codex, Cursor, Droid, Gemini CLI, Antigravity, and opencode.
 
-Each pack has a short index. The agent reads the index, then opens only the skill that matches the task, so the rest costs no context.
+The base is always on: eight rules for coding work, loaded at the start of every session. The agent opens the other packs by itself when the task calls for one. A change that touches login opens `security`, a new component opens `design`, a vague request opens `plan`. Inside a pack it reads a short index and then only the skill that matches, so the rest costs no context.
 
 ## Install
 
@@ -20,6 +20,7 @@ The script finds the supported tools on the machine and installs mstack in each 
 | `--only claude,codex` | Installs only in the tools named |
 | `--dry-run` | Prints what it would run and changes nothing |
 | `--uninstall` | Removes mstack from the tools |
+| `--no-rules` | Does not add the base rules to a tool's global instructions file |
 
 Pass an option after `bash -s --`, for example `... | bash -s -- --dry-run`. The script can be run again: it updates what is already installed.
 
@@ -43,6 +44,19 @@ For Cursor and opencode, the script does not replace a skill folder that already
 Any other agent that reads `SKILL.md` files can use the folders under `skills/` directly.
 
 </details>
+
+## How the base stays loaded
+
+The base rules and the table that says which pack to open are one short file, [`skills/mstack/RULES.md`](skills/mstack/RULES.md). Each tool loads it in its own way:
+
+| Tool | How |
+|---|---|
+| Claude Code | A session-start hook of the plugin prints the file |
+| Gemini CLI | The extension declares it as its context file |
+| Codex, Droid, opencode | The install script writes it into the tool's global `AGENTS.md`, between `<!-- mstack:start -->` and `<!-- mstack:end -->`. The rest of that file is left alone, and `--uninstall` removes the block |
+| Antigravity, Cursor | Not loaded. The agent still finds each pack by its description |
+
+Checked in Claude Code with six requests that name no skill. A file download behind a login opened `security`, a pricing section opened `design`, a comparison of two classifiers opened `ml`, "add multi-tenant support" opened `plan`, and two workers overwriting one row opened `architect`. Renaming a variable opened nothing.
 
 ## The packs
 
@@ -76,6 +90,7 @@ skills/<pack>/
 - **One entry per subject.** A tool registers nine entries, not a hundred and fifty. Renaming each copied `SKILL.md` to `GUIDE.md` is what keeps a guide from registering on its own.
 - **Every source is recorded.** Each row of a `THIRD_PARTY.md` gives the repository, the commit, its date, the license, and what changed.
 - **The copies are rebuilt by a script.** `tools/vendor_tech.py` copies each guide from its source and applies the listed edits, so a change is never made by hand.
+- **One hook, and it only prints.** The plugin's single hook runs `cat` on the rules file when a session starts. There is no MCP server and nothing runs per message.
 - **Nothing publishes or spends by default.** Where a copied skill uploaded a model, created a public page, or started a paid job on its own, the copy does it only when the user asks. The change is listed.
 - **What could not be copied is named.** Each index has a "Not copied" section with the reason: a license that does not mix, telemetry on by default, or size.
 

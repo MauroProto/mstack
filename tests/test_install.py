@@ -31,5 +31,34 @@ class InstallScript(unittest.TestCase):
             self.assertEqual(list((pathlib.Path(home) / ".cursor").iterdir()), [])
 
 
+class AlwaysOn(unittest.TestCase):
+    """The base rules reach a session without the user naming a skill."""
+
+    def test_hook_prints_the_rules_file(self):
+        import json
+
+        hooks = json.loads((ROOT / "hooks" / "hooks.json").read_text(encoding="utf-8"))["hooks"]
+        self.assertEqual(list(hooks), ["SessionStart"])
+        commands = [h["command"] for entry in hooks["SessionStart"] for h in entry["hooks"]]
+        self.assertEqual(commands, ['cat "${CLAUDE_PLUGIN_ROOT}/skills/mstack/RULES.md"'])
+
+    def test_gemini_context_file_exists(self):
+        import json
+
+        name = json.loads((ROOT / "gemini-extension.json").read_text(encoding="utf-8"))["contextFileName"]
+        self.assertTrue((ROOT / name).is_file())
+
+    def test_rules_route_to_every_skill(self):
+        rules = (ROOT / "skills" / "mstack" / "RULES.md").read_text(encoding="utf-8")
+        table = rules[rules.index("## Which mstack skill to open"):]
+        routed = sorted(set(re.findall(r"(?m)\| `([a-z]+)` \|$", table)))
+        present = sorted(p.parent.name for p in (ROOT / "skills").glob("*/SKILL.md"))
+        self.assertEqual(routed, present)
+
+    def test_rules_file_stays_short(self):
+        words = len((ROOT / "skills" / "mstack" / "RULES.md").read_text(encoding="utf-8").split())
+        self.assertLess(words, 700)
+
+
 if __name__ == "__main__":
     unittest.main()
