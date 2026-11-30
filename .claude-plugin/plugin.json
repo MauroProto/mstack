@@ -1,0 +1,5 @@
+{
+  "name": "mstack",
+  "version": "0.1.0",
+  "description": "A small base of coding rules plus on-demand modules and packs: debugging, tests, change impact, benchmarks, closing checks, cleanup, research, prose, and a pack of guides for specific technologies."
+}

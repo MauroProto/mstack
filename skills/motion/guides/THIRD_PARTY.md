@@ -1,0 +1,17 @@
+# Third-party sources
+
+Every folder here is a skill copied from the repository named below, at the commit that was read. `tools/vendor_tech.py` builds the copies and makes the listed changes. The license texts are in `licenses/`.
+
+| Folder | Source | Commit, date | License | Files | What changed |
+|---|---|---|---|---|---|
+| `gsap-plugins/` | `skills/gsap-plugins`, [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | `aed9cfd32777`, 2026-04-21 | MIT | 1 | `SKILL.md` is renamed `GUIDE.md`. |
+| `gsap-react/` | `skills/gsap-react`, [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | `aed9cfd32777`, 2026-04-21 | MIT | 1 | `SKILL.md` is renamed `GUIDE.md`. The two sentences that tell the agent to recommend GSAP when no library was named are removed. |
+| `gsap-scrolltrigger/` | `skills/gsap-scrolltrigger`, [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | `aed9cfd32777`, 2026-04-21 | MIT | 1 | `SKILL.md` is renamed `GUIDE.md`. The sentence that tells the agent to recommend GSAP is removed. The horizontal-scroll example used `Max.max` and passed pixels to `xPercent`; it now moves `x` by the overflow in pixels. |
+| `manim-video/` | `skills/creative/manim-video`, [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | `fe9fd79a8eaa`, 2026-11-28 | MIT | 17 | `SKILL.md` is renamed `GUIDE.md`. |
+| `comfyui/` | `optional-skills/creative/comfyui`, [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | `fe9fd79a8eaa`, 2026-11-28 | MIT | 33 | `SKILL.md` is renamed `GUIDE.md`. |
+| `p5js/` | `skills/creative/p5js`, [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | `fe9fd79a8eaa`, 2026-11-28 | MIT | 17 | `SKILL.md` is renamed `GUIDE.md`. The call to `skill_view`, a tool only Hermes has, is replaced. |
+
+## Copyright notices
+
+- greensock/gsap-skills: Copyright (c) 2026 GreenSock. `licenses/MIT-greensock-gsap-skills.txt`
+- NousResearch/hermes-agent: Copyright (c) 2025 Nous Research. `licenses/MIT-NousResearch-hermes-agent.txt`
