@@ -1,6 +1,6 @@
 ---
 name: mstack
-description: Engineering base. Eight rules for coding work, and one module each for shaping new code, debugging a failure, writing or changing tests, judging what a change could break, working through a migration or a sweep of many steps, measuring performance or an eval, checking work or answering a review before calling it done, getting a second review with fresh context, cleaning up code, researching an API or a past decision, writing docs or commit messages, auditing always-loaded context, TypeScript, and Swift. Use when the task is any of these, or when the user says mstack. Also holds guides for Playwright CLI, agent-desktop, Obsidian, Defuddle, Knap, and PDFx.
+description: Engineering base. Eight rules for coding work, and one module each for shaping new code, debugging a failure, writing or changing tests, judging what a change could break, working through a migration or a sweep of many steps, measuring performance or an eval, checking work or answering a review before calling it done, getting a second review with fresh context, writing a verification skill for a project, cleaning up code, researching an API or a past decision, writing docs or commit messages, auditing always-loaded context, TypeScript, and Swift. Use when the task is any of these, or when the user says mstack. Also holds guides for Playwright CLI, agent-desktop, Obsidian, Defuddle, Knap, and PDFx.
 ---
 
 # mstack
@@ -32,6 +32,7 @@ Paths are relative to this file.
 | Producing or reporting a performance number or an eval score | `modules/measuring.md` |
 | About to report work as finished, reviewing a diff, or answering review comments | `modules/closing.md` |
 | The user asks for a second agent or another model to review the change, or a high-risk change is about to be reported as done | `modules/second-review.md` |
+| Asked for a way to let the agent start the app and check its own work, or the same manual check keeps falling to the user | `modules/verify-skill.md` |
 | Asked to clean up code or trim comments | `modules/code-cleanup.md` |
 | Asked to research or look something up, or to explain why code is the way it is | `modules/research.md` |
 | Writing docs, a README, a PR description, or a commit message | `modules/prose.md` |

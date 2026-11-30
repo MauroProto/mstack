@@ -22,6 +22,8 @@ List every claim the report will make and put the evidence beside it.
 
 A claim with no evidence leaves the report or stays marked "not verified".
 
+For a fix or a visible change, the evidence is a pair: the same check before and after. The test that failed and now passes, the screenshot of each state, the measurement on each side. An explanation of why it should work is not evidence; an artifact is something the user can inspect without replaying your session.
+
 A clean review means nothing was found in the scope you reviewed. Name that scope. When the evidence comes from a sample, say how you chose the sample and what it leaves out.
 
 ## Compare against the request

@@ -51,7 +51,7 @@ class SkillFile(unittest.TestCase):
 
     def test_every_module_it_names_exists(self):
         named = re.findall(r"`(modules/[\w-]+\.md)`", SKILL)
-        self.assertEqual(len(named), 14)
+        self.assertEqual(len(named), 15)
         for relative in named:
             self.assertTrue((BASE / relative).is_file(), relative)
 

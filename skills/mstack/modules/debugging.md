@@ -31,9 +31,17 @@ Done when one command, already run and shown, goes red on the user's exact sympt
 
 ## 2. Reproduce and minimise
 
-Confirm the loop shows the failure the user described and not a neighbour. Then cut inputs, callers, config, and steps one at a time, and re-run after each cut.
+Confirm the loop shows the failure the user described and not a neighbour. Reach the broken state twice by the same path before you go on: one hit can be an accident of state left behind. Then cut inputs, callers, config, and steps one at a time, and re-run after each cut.
 
 Done when removing any remaining element turns the loop green.
+
+**A stop is a result.** Three findings end the work here, and each is worth reporting as it is:
+
+- it is not a bug: the code does what the spec or the docs say, and you can quote where;
+- it does not reproduce: say what you tried, on which version and data;
+- it reproduces, and the smallest fix you can prove is too risky to make without a decision: say what it would touch.
+
+Do not carry a guess into the next phase to avoid reporting one of these. A wrong diagnosis costs more at every later step.
 
 ## 3. Hypothesise
 

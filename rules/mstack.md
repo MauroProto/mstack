@@ -20,7 +20,7 @@ mstack has one skill for each subject. When the work shows a signal below, open 
 
 | Signal in the request, the diff, or the files you are about to touch | Skill |
 |---|---|
-| Something is broken or flaky; writing or changing tests; "what could this break"; a performance number; cleanup; a README, a commit message, or a PR text; about to say the work is done; a migration or the same edit across many files; a second review of a change | `mstack` |
+| Something is broken or flaky; writing or changing tests; "what could this break"; a performance number; cleanup; a README, a commit message, or a PR text; about to say the work is done; a migration or the same edit across many files; a second review of a change; a way for the agent to run the app and check its own work | `mstack` |
 | The request is vague or larger than a few steps; a plan or an idea to question; a product or scope tradeoff; work to split into tasks or hand to another session; a pull request to write or get ready | `plan` |
 | A new module or interface; a change that crosses packages; the terms of the domain; retries, concurrency, or state that several actors write; "simplify this codebase" | `architect` |
 | Login, sessions, permissions, tokens, or secrets; user input that reaches SQL, a shell, HTML, or a file path; uploads; webhooks; a new or flagged dependency; a command against a cloud account or a production database; a skill or an MCP server to install | `security` |

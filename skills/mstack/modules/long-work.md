@@ -33,6 +33,39 @@ When the same edit will happen more than a few times, or one claim has to be che
 
 Write the smallest script that does the job, never a framework. Say where the script is: a reviewer can rerun it, which a hand edit does not allow. Keep it in the repo only when the work will be repeated after this session.
 
+## Before you take a unit
+
+Look for the signs that a unit is not as mechanical as it seems, and take the plain ones first:
+
+- nobody clearly owns it;
+- other code depends on it from a distance: a global name, a string built at run time, a selector or a query that reaches in from elsewhere;
+- its behavior depends on order or on precedence;
+- tests, scripts, or automation outside the diff refer to it by name.
+
+Before you delete a name, search the whole repo for it, including tests, scripts, config, and docs. A unit that shows these signs gets its own step and its own evidence.
+
+Take the smallest unit that can fail on its own, and let it fail early. A check that fails on one small unit costs minutes. The same defect found after the whole migration has landed costs the migration.
+
+## Keep a decision log
+
+For a run of hours, or work the user will review after stepping away, keep one log that only grows: a TSV file with one row per decision.
+
+| Column | Holds |
+|---|---|
+| `ts` | Timestamp, ISO 8601 |
+| `phase` | The phase or workstream |
+| `decision` | What was chosen or done, in one line |
+| `why` | The reason, in plain words |
+| `evidence` | A pointer, never a paragraph: a commit, a `file:line`, a path to an artifact or a screenshot |
+| `result` | The outcome: `tests green`, `reverted`, `inconclusive`, `open` |
+
+- Log decision points, not every action: a fork chosen, a unit finished with its check, a pivot or a revert with its trigger, a blocker.
+- Never edit or delete a row. A wrong call gets a new row that replaces it.
+- Keep the file outside git, at `decisions.tsv` in the work directory, unless the user wants the trail in the repo.
+- Before you hand back, walk the rows against what happened. Every row maps to a real action, every pointer resolves, and a pivot that shaped the work and is missing gets added.
+
+In the report, point to the rows the user should look at first: decisions with weak evidence, checks you skipped, and choices that look risky now.
+
 ## A rewrite in phases
 
 - Aim at the end state. Shims, double paths, and flags that exist only to keep every intermediate step working tend to stay for years. Write one only when something real depends on it between phases, such as a deployed service or another team's caller, and put the step that removes it in the plan.
@@ -42,4 +75,4 @@ Write the smallest script that does the job, never a framework. Say where the sc
 This does not apply to a live data path or a published API, where callers cannot break for an hour. Use the expand, migrate, contract sequence in `change-impact.md` there.
 
 ---
-Adapted from `principle-sequence-verifiable-units`, `principle-build-the-lever`, `principle-outcome-oriented-execution`, and `principle-subtract-before-you-add` (pstack, MIT). See `../THIRD_PARTY.md`.
+Adapted from `principle-sequence-verifiable-units`, `principle-build-the-lever`, `principle-outcome-oriented-execution`, and `principle-subtract-before-you-add`, and the decision log from `show-me-your-work` (pstack, MIT). See `../THIRD_PARTY.md`.

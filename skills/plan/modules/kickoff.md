@@ -33,6 +33,8 @@ Read metadata and counts only, never the contents of customer records. A questio
 
 ## 4. Hand back a plan
 
+The investigation can end without a plan. "This is expected behavior", "the report does not reproduce", and "the fix is too risky without a decision" are complete results: give the evidence and stop. Otherwise hand back:
+
 - the verified root cause, and which of the ticket's claims were wrong;
 - the change, as the smallest complete one: every place it must reach, nothing the ticket did not ask for;
 - problems found elsewhere, each with a recommended next step, for the user to decide;
