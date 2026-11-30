@@ -27,6 +27,7 @@ PACKS = {
     "design": ["shadcn", "vercel-react-best-practices", "vercel-composition-patterns", "vercel-react-view-transitions", "vercel-react-native-skills", "narrow-react-prop-types", "animate-expo", "ask-sonner", "astryx", "libraries-dev", "pretext", "modern-web-guidance", "fixing-metadata", "web-performance-audit", "chrome-extensions", "anatomy", "better-ui", "better-typography", "better-colors", "better-layout", "better-motion", "better-accessibility", "better-writing", "better-interface", "interface-review", "variant", "build-design", "state-machine", "explain-interface", "gestures", "animation-performance", "choreograph", "mobile-native", "break-ui", "review-animations", "remove-animations", "learn-taste", "visual-verify", "create-design-md", "create-canvas", "nothing-design", "frontend-design", "jury"],
     "motion": ["gsap-plugins", "gsap-react", "gsap-scrolltrigger", "manim-video", "p5js", "comfyui", "device-frames", "photographing-software", "filming-software", "ascii-art"],
     "learn": ["socratic-tutor", "teach"],
+    "ml": ["data-rigor-and-leakage", "backtesting-configuration", "statistical-analysis", "pymc-modeling", "arviz-diagnostics", "analyze-memory-snapshot", "train-sentence-transformers", "trl-training", "mlx-lm-lora", "huggingface-trackio", "reading-logs", "debug-rl-training"],
     "security": ["gdp-ts", "reverse-engineer-anything", "wrdn-authz", "wrdn-data-exfil", "wrdn-code-execution", "wrdn-pii", "wrdn-dos-review", "wrdn-gha-workflows", "attack-classes", "supabase-postgres-best-practices"],
 }
 PACK_OF = {name: pack for pack, names in PACKS.items() for name in names}
@@ -67,7 +68,20 @@ REPOS = {
     "review4/juliobsz_skills": ("juliobsz/skills", "MIT", "LICENSE"),
     "review5/getsentry_warden-skills": ("getsentry/warden-skills", "MIT", "LICENSE"),
     "review/cloudflare_security-audit-skill": ("cloudflare/security-audit-skill", "MIT", "LICENSE"),
+    "ml/repos/mxslr_mlcraft": ("mxslr/mlcraft", "MIT", "LICENSE"),
+    "ml/repos/skforecast_skforecast": ("skforecast/skforecast", "BSD-3-Clause", "LICENSE"),
+    "ml/repos/K-Dense-AI_scientific-agent-skills": ("K-Dense-AI/scientific-agent-skills", "MIT", "LICENSE.md"),
+    "ml/repos/pymc-labs_pymc-modeling": ("pymc-labs/pymc-modeling", "MIT", "LICENSE"),
+    "ml/repos/meta-pytorch_skills": ("meta-pytorch/skills", "BSD-3-Clause", "LICENSE"),
+    "ml/repos/huggingface_sentence-transformers": ("huggingface/sentence-transformers", "Apache-2.0", "LICENSE"),
+    "ml/repos/huggingface_trl": ("huggingface/trl", "Apache-2.0", "LICENSE"),
+    "ml/repos/ml-explore_mlx-lm": ("ml-explore/mlx-lm", "MIT", "LICENSE"),
+    "ml/repos/huggingface_skills": ("huggingface/skills", "Apache-2.0", "LICENSE"),
+    "ml/repos/meridianlabs-ai_inspect-skills": ("meridianlabs-ai/inspect-skills", "MIT", "LICENSE"),
+    "ml/repos/modal-labs_modal-dojo": ("modal-labs/modal-dojo", "MIT", "LICENSE"),
 }
+# clone folder -> NOTICE file that an Apache-2.0 source ships and a copy must keep
+NOTICES = {"ml/repos/huggingface_sentence-transformers": "NOTICE.txt"}
 
 
 def sub(path, old, new, count=1):
@@ -88,6 +102,11 @@ def write(path, text):
 def every(pattern, new):
     """Regex replacement in every Markdown file of the copy; at least one match in total."""
     return ("every", "", pattern, new)
+
+
+def each(glob, old, new):
+    """Exact replacement, exactly once, in every file that matches the glob."""
+    return ("each", glob, old, new)
 
 
 def rx(path, pattern, new):
@@ -489,12 +508,162 @@ SKILLS.update({
     ),
 })
 
+MLX_HEAD = """---
+name: mlx-lm-lora
+description: Fine-tune a language model with LoRA or QLoRA on a Mac with Apple Silicon, using the `mlx_lm.lora` command of mlx-lm.
+---
+
+# LoRA on Apple Silicon with mlx-lm
+
+`LORA.md` is the fine-tuning document of the mlx-lm library, copied whole. Read it for the commands, the data formats, and the memory settings.
+
+- Check the flags against `mlx_lm.lora --help` of the installed version. The document belongs to one commit of the library.
+- When memory runs out, the document gives the order to try: a quantized model, `--batch-size` from 4 down to 1 or 2, `--num-layers` from 16 down to 8 or 4, shorter examples, and `--grad-checkpoint`.
+- Training downloads the model from the Hugging Face Hub. Uploading a fused model is a separate command (`mlx_lm.fuse --upload-repo`): run it only when the user asks.
+"""
+
+RL_HEAD = """---
+name: debug-rl-training
+description: Diagnose a reinforcement-learning fine-tune of a language model (GRPO and similar) from its symptom: flat reward, entropy collapse, log-probability drift, bad gradients, an evaluation gap, or async scaling that does not help.
+---
+
+# Debugging training with rewards
+
+Six references, one per symptom. Read only the one that matches what you see. A missing or disabled metric is unknown, not zero.
+
+| What you see | Read |
+|---|---|
+| Reward is flat or unexpectedly low | `references/debug-reward.md` |
+| Entropy behaves unexpectedly, or performance collapses | `references/debug-entropy.md` |
+| The log-probability difference between trainer and rollout grows | `references/debug-logprobs.md` |
+| Gradients are tiny, spike, or become nonfinite | `references/debug-updates.md` |
+| Training reward improves and evaluation does not | `references/debug-evaluation.md` |
+| Async rollouts or more GPUs do not help | `references/debug-async.md` |
+
+- The references come from one training stack. Metric and setting names such as `rollout_max_response_len` and `train/train_rollout_logprob_abs_diff` are that stack's names: find the equivalent in the framework in use before you act.
+- "Trace" means the sampled generations of a run: the prompt the policy received, its response, the tool results, and the reward. Read a sample of them before you change a setting.
+- A diagnosis does not authorize a relaunch. Ask before you start a paid run.
+"""
+
+PICKLE_OLD = """    with path.open("rb") as handle:
+        return pickle.load(handle)
+"""
+PICKLE_NEW = """    if os.environ.get("TRUST_SNAPSHOT_PICKLE") != "1":
+        raise SystemExit(
+            f"{path} is a pickle. Loading a pickle runs the code inside it. "
+            "Set TRUST_SNAPSHOT_PICKLE=1 for a snapshot this machine produced."
+        )
+    with path.open("rb") as handle:
+        return pickle.load(handle)
+"""
+
+SKILLS.update({
+    "data-rigor-and-leakage": ("ml/repos/mxslr_mlcraft", "skills/data-rigor-and-leakage", [], ""),
+    "backtesting-configuration": (
+        "ml/repos/skforecast_skforecast", "skills/backtesting-configuration",
+        [
+            rx("GUIDE.md", r"### Related skills\n\n(?:- [^\n]*\n)+\n", ""),
+            sub("GUIDE.md", " Full pitfall catalog: the `troubleshooting-common-errors` skill.", ""),
+        ],
+        "The pointers to skforecast skills that are not copied are removed.",
+    ),
+    "statistical-analysis": (
+        "ml/repos/K-Dense-AI_scientific-agent-skills", "skills/statistical-analysis",
+        [
+            rx("GUIDE.md", r"\n## Citing Scientific Agent Skills\n[\s\S]*\Z", ""),
+            sub("GUIDE.md", "For model-specific APIs (OLS, GLM, ARIMA), see the **statsmodels** skill. For PyMC workflows, see the **pymc** skill.", "For PyMC workflows, see `../pymc-modeling/GUIDE.md`."),
+            sub("scripts/assumption_checks.py", "    plt.show()\n", '    plt.savefig(f"assumption_check_{plt.gcf().number}.png", dpi=150)\n'),
+        ],
+        "The section that orders a citation of the publisher's paper and a download from arXiv is removed. The pointer to a `statsmodels` skill is removed. The script saves each plot to a file instead of calling `plt.show()`, which blocks a session with no display.",
+    ),
+    "pymc-modeling": (
+        "ml/repos/pymc-labs_pymc-modeling", "plugins/pymc-core/skills/pymc-modeling",
+        [
+            sub("GUIDE.md", "Current modeling guidance uses the [checked stack](../pymc-extras/references/pymc-extras.md#resolve-compatibility-before-choosing-an-api) and the ArviZ DataTree API.", "Current modeling guidance uses PyMC 6, PyTensor 3 and the ArviZ DataTree API. Check the installed versions first."),
+            sub("GUIDE.md", "use the dedicated `pymc-extras` skill when installed, starting with\n[feature selection and compatibility](../pymc-extras/references/pymc-extras.md).", "use the dedicated `pymc-extras` skill when installed."),
+            sub("GUIDE.md", "| pymc-extras extensions (marginalization, state-space, distributions, tools) | [PyMC Extras skill](../pymc-extras/SKILL.md) |\n", ""),
+            every(r"\[[^\]]+\]\(\.\./\.\./pymc-extras/[^)]+\)", "pymc-extras documentation"),
+        ],
+        "The links to the `pymc-extras` skill, which is not copied, are replaced with plain text.",
+    ),
+    "arviz-diagnostics": ("ml/repos/pymc-labs_pymc-modeling", "plugins/pymc-core/skills/arviz-diagnostics", [], ""),
+    "analyze-memory-snapshot": (
+        "ml/repos/meta-pytorch_skills", "skills/analyze-memory-snapshot",
+        [
+            sub("scripts/analyze_snapshot.py", "import json\nimport pickle\n", "import json\nimport os\nimport pickle\n"),
+            sub("scripts/analyze_snapshot.py", PICKLE_OLD, PICKLE_NEW),
+            sub("GUIDE.md", "python scripts/analyze_snapshot.py /path/to/snapshot.pickle", "TRUST_SNAPSHOT_PICKLE=1 python scripts/analyze_snapshot.py /path/to/snapshot.pickle"),
+            sub("GUIDE.md", "python scripts/analyze_snapshot.py step100.pickle --diff step200.pickle", "TRUST_SNAPSHOT_PICKLE=1 python scripts/analyze_snapshot.py step100.pickle --diff step200.pickle"),
+            rm("evals/checkers.py"), rm("evals/eval.yaml"),
+            rm("evals/fixtures/leak_diff/snapshot_step_005.json"), rm("evals/fixtures/leak_diff/snapshot_step_050.json"),
+            rm("evals/fixtures/oom_snapshot/oom_snapshot.json"), rm("evals/fixtures/summarize_fixture_snapshot/sample_snapshot.json"),
+        ],
+        "The script opens a pickle only when `TRUST_SNAPSHOT_PICKLE=1` is set, because loading a pickle runs the code inside it; the two commands of the guide set it. The `evals/` folder is not copied.",
+    ),
+    "train-sentence-transformers": (
+        "ml/repos/huggingface_sentence-transformers", "skills/train-sentence-transformers",
+        [
+            sub("GUIDE.md", "- **Public Hub push at end-of-run, wrapped in try-except.** On HF Jobs (ephemeral env) ALSO enable in-trainer push (`push_to_hub=True` + `hub_strategy=\"every_save\"`). Details in `references/hf_jobs_execution.md`.", "- **No Hub push unless the user asks.** The templates push only when `PUSH_TO_HUB=1` is set. A pushed model is public unless the repository is created private. On HF Jobs, which the user must also ask for, the environment is ephemeral: agree on the push first, then enable in-trainer push (`push_to_hub=True` + `hub_strategy=\"every_save\"`). Details in `references/hf_jobs_execution.md`."),
+            sub("GUIDE.md", "- End with `model.push_to_hub(...)` wrapped in `try/except`.", "- Keep the final `model.push_to_hub(...)` behind `PUSH_TO_HUB=1` and wrapped in `try/except`."),
+            each("scripts/train_*.py", 'if SMOKE_TEST:\n        logging.info("SMOKE_TEST=1: skipping Hub push")', 'if SMOKE_TEST or os.environ.get("PUSH_TO_HUB") != "1":\n        logging.info("Hub push skipped. Set PUSH_TO_HUB=1 to publish the model.")  # Modified by mstack: the push is opt-in.'),
+            each("scripts/train_*.py", 'report_to="none" if SMOKE_TEST else "trackio",', 'report_to="trackio" if os.environ.get("REPORT_TO_TRACKIO") == "1" and not SMOKE_TEST else "none",  # Modified by mstack: opt-in.'),
+        ],
+        "The default of pushing the trained model to a public Hub repository is turned off: the guide says so, and the thirteen training templates push only when `PUSH_TO_HUB=1`. They report to Trackio, which creates a Space on the first run, only when `REPORT_TO_TRACKIO=1`.",
+    ),
+    "trl-training": ("ml/repos/huggingface_trl", "skills/trl-training", [], ""),
+    "mlx-lm-lora": (
+        "ml/repos/ml-explore_mlx-lm", "mlx_lm/LORA.md",
+        [
+            write("GUIDE.md", MLX_HEAD),
+            sub("LORA.md", "[example YAML](../examples/lora_config.yaml)", "example YAML (`mlx_lm/examples/lora_config.yaml` in the mlx-lm repository)"),
+            sub("LORA.md", "with `convert.py` and the `-q` flag. See the [Setup](#setup) section for\n   more details.", "with `mlx_lm.convert` and the `-q` flag."),
+        ],
+        "The source is one document of the library, not a skill: `GUIDE.md` is written for mstack. Two links that pointed outside the document are replaced.",
+    ),
+    "huggingface-trackio": (
+        "ml/repos/huggingface_skills", "skills/huggingface-trackio",
+        [
+            sub("GUIDE.md", "# Spaces are PUBLIC by default (good for shareable dashboards);\n# pass private=True if the metrics should not be public\ntrackio.init(project=\"my-project\", space_id=\"username/trackio\", private=True)", "# Logs to a local database. Add space_id=\"username/trackio\" only when the user asks\n# for a hosted dashboard: a Space is PUBLIC by default, so pass private=True with it.\ntrackio.init(project=\"my-project\")"),
+            sub("GUIDE.md", "stop the run, adjust hyperparameters, and launch a new run", "stop the run, adjust hyperparameters, and launch a new run. Ask first when a run costs money"),
+        ],
+        "The minimal example logs locally instead of creating a Space, and relaunching a paid run asks first.",
+    ),
+    "reading-logs": (
+        "ml/repos/meridianlabs-ai_inspect-skills", "plugins/inspect-skills/skills/reading-logs",
+        [
+            sub("GUIDE.md", " For cross-log work (dataframes across samples or runs) or transcript pattern detection, see the **`analyzing-logs`** skill first; it routes among `inspect_ai.log`, `inspect_ai.analysis`, and Inspect Scout based on the question.", " Cross-log work (dataframes across samples or runs) and transcript pattern detection use `inspect_ai.analysis` and Inspect Scout, which this guide does not cover."),
+            sub("GUIDE.md", "**ALWAYS fetch and read https://inspect.aisi.org.uk/eval-logs.html.md before doing any work that involves reading Inspect log files.** The log-reading API is specific to Inspect AI and these docs are the source of truth. Do not skip this step, even if you think you know the API.", "The log-reading API is specific to Inspect AI, and https://inspect.aisi.org.uk/eval-logs.html.md is the source of truth. Read it when the installed version behaves differently from this guide."),
+            sub("GUIDE.md", "**ALWAYS fetch and read https://inspect.aisi.org.uk/tracing.html.md before doing any tracing work.** Key points:", "The reference is https://inspect.aisi.org.uk/tracing.html.md. Key points:"),
+            sub("GUIDE.md", " Cross-log aggregates / transcript patterns route through the **`analyzing-logs`** skill.", ""),
+            sub("GUIDE.md", "out of scope here; see the **`analyzing-logs`** skill", "out of scope here"),
+        ],
+        "The two orders to download a page before any work are now optional, and the pointers to the `analyzing-logs` skill, which is not copied, are removed.",
+    ),
+    "debug-rl-training": (
+        "ml/repos/modal-labs_modal-dojo", "skills/agent-driven-training",
+        [
+            write("GUIDE.md", RL_HEAD),
+            rm("references/debug-systems.md"), rm("references/failure-signatures.md"),
+            sub("references/debug-reward.md", "[**Generation trace**](../SKILL.md#trace-monitoring)", "**Generation trace**"),
+            sub("references/debug-entropy.md", "[inspect responses](../SKILL.md#trace-monitoring)", "inspect responses"),
+            sub("references/debug-evaluation.md", "[trace monitoring](../SKILL.md#trace-monitoring)", "trace monitoring"),
+            sub("references/debug-async.md", " ([07](debug-systems.md))", ""),
+        ],
+        "Only six of the eight references are copied. `GUIDE.md` is written for mstack: the original skill, which runs training on Modal, and the two references tied to it are left out, and four links to them are replaced with plain text.",
+    ),
+})
+
 
 def git(clone, *args):
     return subprocess.run(["git", "-C", str(clone), *args], capture_output=True, text=True, check=True).stdout.strip()
 
 
 def copy_tree(src, dst):
+    if src.is_file():
+        # A single document, not a skill folder: an edit must write GUIDE.md.
+        dst.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, dst / src.name)
+        return
     for path in sorted(src.rglob("*")):
         rel = path.relative_to(src)
         if any(part in SKIP_NAMES for part in rel.parts) or path.suffix in SKIP_SUFFIXES:
@@ -519,6 +688,16 @@ def apply(dst, edit):
         return
     if kind == "write":
         path.write_text(edit[2], encoding="utf-8")
+        return
+    if kind == "each":
+        paths = sorted(dst.glob(rel))
+        if not paths:
+            sys.exit(f"{dst}: no file matches {rel}")
+        for one in paths:
+            text = one.read_text(encoding="utf-8")
+            if text.count(edit[2]) != 1:
+                sys.exit(f"{one}: expected 1 of {edit[2][:60]!r}, found {text.count(edit[2])}")
+            one.write_text(text.replace(edit[2], edit[3]), encoding="utf-8")
         return
     if kind == "every":
         total = 0
@@ -594,9 +773,12 @@ def main():
         else:
             for edit in edits:
                 apply(dst, edit)
+        if not (dst / "GUIDE.md").is_file():
+            sys.exit(f"{name}: no GUIDE.md after the edits")
         repo, spdx, commit, date, license_name, _, _ = info[clone]
         files = sum(1 for p in dst.rglob("*") if p.is_file())
-        note = "`SKILL.md` is renamed `GUIDE.md`." + (" " + changed if changed else "")
+        renamed = "" if (src / clone / folder).is_file() else "`SKILL.md` is renamed `GUIDE.md`."
+        note = (renamed + (" " + changed if changed else "")).strip()
         if changed and spdx == "Apache-2.0":
             guide = dst / "GUIDE.md"
             guide.write_text(guide.read_text(encoding="utf-8").rstrip("\n") + f"\n\n---\nModified by mstack from {repo} (Apache-2.0). {changed} See `../THIRD_PARTY.md`.\n", encoding="utf-8")
@@ -621,7 +803,12 @@ def main():
         for clone in used[pack]:
             repo, spdx, _, _, license_name, holder, text = info[clone]
             (guides / "licenses" / license_name).write_text(text, encoding="utf-8")
-            lines.append(f"- {repo}: {holder or 'see the license file'}. `licenses/{license_name}`")
+            notice = ""
+            if clone in NOTICES:
+                notice_name = f"NOTICE-{repo.replace('/', '-')}.txt"
+                shutil.copyfile(src / clone / NOTICES[clone], guides / "licenses" / notice_name)
+                notice = f", `licenses/{notice_name}`"
+            lines.append(f"- {repo}: {holder or 'see the license file'}. `licenses/{license_name}`{notice}")
         (guides / "THIRD_PARTY.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
         total += sum(1 for p in guides.rglob("*") if p.is_file())
         print(f"{pack}: {len(rows[pack])} skills")

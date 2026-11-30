@@ -11,6 +11,7 @@ A plugin of skills for coding agents. Work in progress.
 | `design` | Typography, color, layout, motion, accessibility, interface copy, gestures, mobile web, building from a design, and reviewing an interface |
 | `motion` | Device frames, product photos and films of software rendered to MP4, ffmpeg cuts, and shot direction |
 | `learn` | A guided tutoring session, a course over several sessions, and tracing a value through a codebase |
+| `ml` | Experiment rigor (splits without leaks, baselines, seeds), statistics, Bayesian models, forecasting backtests, fine-tuning language and embedding models, GPU memory, and evaluation logs |
 | `mesa` | Asks several AI models the same question and compares their votes (in Spanish for now) |
 
 Each pack also holds guides for one technology, under `guides/`. They are skills written by other people, copied at a named commit. `guides/THIRD_PARTY.md` in each pack lists the source, the commit, the license, and what changed. The license texts are in `guides/licenses/` and `licenses/`.

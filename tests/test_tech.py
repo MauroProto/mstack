@@ -4,7 +4,7 @@ import re
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PACKS = ("mstack", "architect", "design", "motion", "security", "learn")
+PACKS = ("mstack", "architect", "design", "motion", "security", "learn", "ml")
 
 
 class Guides(unittest.TestCase):
@@ -34,11 +34,11 @@ class Guides(unittest.TestCase):
         self.assertEqual(list(TECH.rglob("SKILL.md")), [])
 
     def test_every_folder_has_a_source_row(self):
-        rows = re.findall(r"(?m)^\| `([a-z0-9-]+)/` \| `[^`]+`, \[[^\]]+\]\(https://github\.com/[^)]+\) \| `[0-9a-f]{12}`, \d{4}-\d{2}-\d{2} \| (MIT|Apache-2\.0) \|", self.third)
+        rows = re.findall(r"(?m)^\| `([a-z0-9-]+)/` \| `[^`]+`, \[[^\]]+\]\(https://github\.com/[^)]+\) \| `[0-9a-f]{12}`, \d{4}-\d{2}-\d{2} \| (MIT|Apache-2\.0|BSD-3-Clause) \|", self.third)
         self.assertEqual(sorted(name for name, _ in rows), self.folders)
 
     def test_license_files_named_are_the_files_present(self):
-        named = set(re.findall(r"`licenses/([^`]+)`", self.third))
+        named = {n for n in re.findall(r"`licenses/([^`]+)`", self.third) if not n.startswith("NOTICE-")}
         present = {p.name for p in (TECH / "licenses").iterdir() if not p.name.startswith("NOTICE-")}
         self.assertEqual(named, present)
 
@@ -79,7 +79,7 @@ class Whole(unittest.TestCase):
     def test_every_copied_skill_is_in_exactly_one_pack(self):
         names = [p.name for pack in PACKS for p in (ROOT / "skills" / pack / "guides").iterdir() if p.is_dir() and p.name != "licenses"]
         self.assertEqual(len(names), len(set(names)))
-        self.assertEqual(len(names), 92)
+        self.assertEqual(len(names), 104)
         self.assertFalse((ROOT / "skills" / "tech").exists())
 
 
