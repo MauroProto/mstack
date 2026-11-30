@@ -54,7 +54,8 @@ The base rules and the table that says which pack to open are one short file, [`
 | Claude Code | A session-start hook of the plugin prints the file |
 | Gemini CLI | The extension declares it as its context file |
 | Codex, Droid, opencode | The install script writes it into the tool's global `AGENTS.md`, between `<!-- mstack:start -->` and `<!-- mstack:end -->`. The rest of that file is left alone, and `--uninstall` removes the block |
-| Antigravity, Cursor | Not loaded. The agent still finds each pack by its description |
+| Antigravity | The plugin ships it as an always-on rule, `rules/mstack.md` |
+| Cursor | `rules/mstack.mdc` is an always-on rule for an install as a Cursor plugin. With the install script, which links the skills, it is not loaded: the agent still finds each pack by its description |
 
 Checked in Claude Code with six requests that name no skill. A file download behind a login opened `security`, a pricing section opened `design`, a comparison of two classifiers opened `ml`, "add multi-tenant support" opened `plan`, and two workers overwriting one row opened `architect`. Renaming a variable opened nothing.
 

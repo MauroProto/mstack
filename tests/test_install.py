@@ -48,6 +48,14 @@ class AlwaysOn(unittest.TestCase):
         name = json.loads((ROOT / "gemini-extension.json").read_text(encoding="utf-8"))["contextFileName"]
         self.assertTrue((ROOT / name).is_file())
 
+    def test_rule_files_carry_the_same_text(self):
+        rules = (ROOT / "skills" / "mstack" / "RULES.md").read_text(encoding="utf-8")
+        for name, key in (("mstack.md", "trigger: always_on"), ("mstack.mdc", "alwaysApply: true")):
+            text = (ROOT / "rules" / name).read_text(encoding="utf-8")
+            head, body = text.split("---\n\n", 1)
+            self.assertIn(key, head, name)
+            self.assertEqual(body, rules, name)
+
     def test_rules_route_to_every_skill(self):
         rules = (ROOT / "skills" / "mstack" / "RULES.md").read_text(encoding="utf-8")
         table = rules[rules.index("## Which mstack skill to open"):]
