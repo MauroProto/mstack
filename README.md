@@ -3,9 +3,9 @@
 [![tests](https://github.com/MauroProto/mstack/actions/workflows/tests.yml/badge.svg)](https://github.com/MauroProto/mstack/actions/workflows/tests.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Nine skills for coding agents, in one plugin. It works in Claude Code, Codex, Cursor, Droid, Gemini CLI, Antigravity, and opencode.
+Nine packs of skills for coding agents, in one plugin: 158 skills in all. It works in Claude Code, Codex, Cursor, Droid, Gemini CLI, Antigravity, and opencode.
 
-Each skill is a short index. The agent reads the index, then opens only the module or guide that matches the task, so the rest costs no context.
+Each pack has a short index. The agent reads the index, then opens only the skill that matches the task, so the rest costs no context.
 
 ## Install
 
@@ -44,26 +44,26 @@ Any other agent that reads `SKILL.md` files can use the folders under `skills/` 
 
 </details>
 
-## The skills
+## The packs
 
-| Skill | Use it for | Modules | Guides |
-|---|---|---|---|
-| [`mstack`](skills/mstack/SKILL.md) | The base. Eight rules for coding work, and modules for debugging, tests, code shape, change impact, measuring, closing and review, cleanup, research, and prose | 13 | 11 |
-| [`plan`](skills/plan/SKILL.md) | Interviewing a plan, sharpening a request, prototypes, splitting work into tasks, handoffs, and pull requests | 9 | |
-| [`architect`](skills/architect/SKILL.md) | Module design, package boundaries, the domain model, state models, simplification, retries, and shared state | 8 | 16 |
-| [`security`](skills/security/SKILL.md) | A review in four steps (security model, discovery, verification, fix), dependency alerts, auditing a skill or an MCP server, incidents, and references by class of bug and by framework | 11 | 11 |
-| [`design`](skills/design/SKILL.md) | Typography, color, layout, motion, accessibility, interface copy, gestures, mobile web, building from a design, and reviewing an interface | 4 | 43 |
-| [`motion`](skills/motion/SKILL.md) | Device frames, product photos and films of software rendered to MP4, ffmpeg cuts, shot direction, and breaking down a reference video | 4 | 11 |
-| [`ml`](skills/ml/SKILL.md) | Experiment rigor (splits without leaks, baselines, seeds), statistics, Bayesian models, forecasting backtests, fine-tuning language and embedding models, GPU memory, and evaluation logs | 1 | 12 |
-| [`learn`](skills/learn/SKILL.md) | A guided tutoring session, a course over several sessions, and tracing a value through a codebase | 1 | 2 |
-| [`mesa`](skills/mesa/SKILL.md) | Asking several AI models the same question and comparing their votes. In Spanish for now | | |
-
-A **module** is written or adapted for mstack. A **guide** is a skill that someone else wrote, copied whole at a named commit.
+| Pack | Use it for | Skills inside |
+|---|---|---|
+| [`mstack`](skills/mstack/SKILL.md) | The base. Eight rules for coding work, and modules for debugging, tests, code shape, change impact, measuring, closing and review, cleanup, research, and prose | 24 |
+| [`plan`](skills/plan/SKILL.md) | Interviewing a plan, sharpening a request, prototypes, splitting work into tasks, handoffs, and pull requests | 9 |
+| [`architect`](skills/architect/SKILL.md) | Module design, package boundaries, the domain model, state models, simplification, retries, and shared state | 24 |
+| [`security`](skills/security/SKILL.md) | A review in four steps (security model, discovery, verification, fix), dependency alerts, auditing a skill or an MCP server, incidents, and references by class of bug and by framework | 22 |
+| [`design`](skills/design/SKILL.md) | Typography, color, layout, motion, accessibility, interface copy, gestures, mobile web, building from a design, and reviewing an interface | 47 |
+| [`motion`](skills/motion/SKILL.md) | Device frames, product photos and films of software rendered to MP4, ffmpeg cuts, shot direction, and breaking down a reference video | 15 |
+| [`ml`](skills/ml/SKILL.md) | Experiment rigor (splits without leaks, baselines, seeds), statistics, Bayesian models, forecasting backtests, fine-tuning language and embedding models, GPU memory, and evaluation logs | 13 |
+| [`learn`](skills/learn/SKILL.md) | A guided tutoring session, a course over several sessions, and tracing a value through a codebase | 3 |
+| [`mesa`](skills/mesa/SKILL.md) | Asking several AI models the same question and comparing their votes. In Spanish for now | 1 |
 
 ## How it is built
 
+Inside a pack there are two kinds of skill. A **module** is written or adapted for mstack. A **guide** is a skill that someone else wrote, copied whole at a named commit.
+
 ```
-skills/<skill>/
+skills/<pack>/
   SKILL.md          the index: which signal opens which file
   modules/          text written or adapted for mstack
   THIRD_PARTY.md    where each module comes from
@@ -73,7 +73,7 @@ skills/<skill>/
   guides/licenses/
 ```
 
-- **One skill per subject.** A tool registers nine skills, not a hundred. Renaming each copied `SKILL.md` to `GUIDE.md` is what keeps a guide from registering on its own.
+- **One entry per subject.** A tool registers nine entries, not a hundred and fifty. Renaming each copied `SKILL.md` to `GUIDE.md` is what keeps a guide from registering on its own.
 - **Every source is recorded.** Each row of a `THIRD_PARTY.md` gives the repository, the commit, its date, the license, and what changed.
 - **The copies are rebuilt by a script.** `tools/vendor_tech.py` copies each guide from its source and applies the listed edits, so a change is never made by hand.
 - **Nothing publishes or spends by default.** Where a copied skill uploaded a model, created a public page, or started a paid job on its own, the copy does it only when the user asks. The change is listed.
