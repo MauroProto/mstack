@@ -26,7 +26,7 @@ PACKS = {
     "architect": ["supabase", "postgresql-table-design", "ai-sdk", "workers-best-practices", "wrangler", "durable-objects", "vercel-optimize", "evals-start", "error-discovery", "eval-audit", "write-code-eval", "write-judge-prompt", "validate-evaluator", "generate-synthetic-data", "build-review-interface", "evaluate-rag"],
     "design": ["shadcn", "vercel-react-best-practices", "vercel-composition-patterns", "vercel-react-view-transitions", "vercel-react-native-skills", "narrow-react-prop-types", "animate-expo", "ask-sonner", "astryx", "libraries-dev", "pretext", "modern-web-guidance", "fixing-metadata", "web-performance-audit", "chrome-extensions", "anatomy"],
     "motion": ["gsap-plugins", "gsap-react", "gsap-scrolltrigger", "manim-video", "p5js", "comfyui"],
-    "security": ["gdp-ts", "reverse-engineer-anything"],
+    "security": ["gdp-ts", "reverse-engineer-anything", "wrdn-authz", "wrdn-data-exfil", "wrdn-code-execution", "wrdn-pii", "wrdn-dos-review", "wrdn-gha-workflows", "attack-classes", "supabase-postgres-best-practices"],
 }
 PACK_OF = {name: pack for pack, names in PACKS.items() for name in names}
 SKIP_NAMES = {".DS_Store", "node_modules", ".git"}
@@ -56,6 +56,8 @@ REPOS = {
     "tech-src/ai-evals-course_evals-skills": ("ai-evals-course/evals-skills", "Apache-2.0", "LICENSE"),
     "tech-src/rauchg_gdp-ts": ("rauchg/gdp-ts", "MIT", "LICENSE"),
     "tech-src/humanlayer_skills": ("humanlayer/skills", "MIT", "LICENSE"),
+    "review5/getsentry_warden-skills": ("getsentry/warden-skills", "MIT", "LICENSE"),
+    "review/cloudflare_security-audit-skill": ("cloudflare/security-audit-skill", "MIT", "LICENSE"),
 }
 
 
@@ -67,6 +69,16 @@ def sub(path, old, new, count=1):
 def rm(path):
     """Leave one file out of the copy."""
     return ("rm", path)
+
+
+def write(path, text):
+    """Replace a whole file with text written for mstack."""
+    return ("write", path, text)
+
+
+def every(pattern, new):
+    """Regex replacement in every Markdown file of the copy; at least one match in total."""
+    return ("every", "", pattern, new)
 
 
 def rx(path, pattern, new):
@@ -278,6 +290,113 @@ Before you finish, compare the code with the guide: the modern pattern and the f
 """
 
 
+ROOT_VAR = "${CLAUDE_SKILL_ROOT}/"
+REBIND_PY = """# Not safe as written: safe_ip() and requests.get() each resolve the name, so a
+# DNS answer that changes between the two calls reaches a disallowed address.
+# Connect to the address that was checked (a transport adapter that pins `ip`
+# and keeps the Host header and the TLS server name).
+resp = requests.get(user_url, allow_redirects=False, timeout=10)"""
+REBIND_TS = """  // Not safe as written: lookup() and fetch() each resolve the name, so a DNS
+  // answer that changes between the two calls reaches a disallowed address.
+  // Connect to the address that was checked (an agent whose lookup returns it).
+  return fetch(url, { redirect: 'manual' });"""
+ATTACK_HEAD = """---
+name: attack-classes
+description: Attack classes by kind of target, from Cloudflare's security-audit skill. A reference for a security review.
+---
+
+# Attack classes
+
+Reference lists of what to look for, by kind of target. Start with `ATTACK-CLASSES.md`, which also says which of the other files applies:
+
+| Target | File |
+|---|---|
+| Any | `ATTACK-CLASSES.md` |
+| HTTP, sessions, OAuth, SAML, JWT, API keys | `WEB-PROTOCOL-AND-AUTH.md` |
+| Browser code, extensions, webviews | `CLIENT-SIDE.md` |
+| LLM apps, agents, MCP | `AI-AND-LLM.md` |
+| Multi-tenant data, export, deletion | `DATA-ISOLATION-AND-LIFECYCLE.md` |
+| IAM, containers, serverless, infrastructure as code | `CLOUD-AND-DEPLOYMENT.md` |
+| Dependencies, CI, release, updates | `SUPPLY-CHAIN-AND-RELEASE.md` |
+| gRPC, queues, webhooks, custom protocols | `PROTOCOLS-RPC-AND-MESSAGING.md` |
+| CPU, memory, quota, spend | `RESOURCE-EXHAUSTION-AND-AVAILABILITY.md` |
+| Native apps, deep links, local IPC | `DESKTOP-MOBILE-AND-LOCAL-IPC.md` |
+| C, C++, unsafe Rust, parsers, kernels | `MEMORY-SAFETY-AND-BINARY.md` |
+
+The files come from a workflow that splits the work among sub-agents and keeps a coverage ledger. That workflow is not included. Where a file says "Phase 1" or "include in every agent prompt", read it as: know the target first, and apply the listed discipline yourself. Use the procedure in `../../modules/discovery.md`.
+"""
+RLS_OLD = """-- Revoke direct execution from public roles
+revoke execute on function private.is_team_member(bigint) from PUBLIC, anon, authenticated, service_role;
+
+-- Use in policy (indexed lookup, not per-row check)"""
+RLS_NEW = """-- Revoke execution from the roles that must not call it. The role the policy
+-- runs as (authenticated) keeps EXECUTE, or the policy fails with "permission denied".
+-- The private schema is not exposed through the API, so clients cannot call it directly.
+revoke execute on function private.is_team_member(bigint) from PUBLIC, anon;
+grant execute on function private.is_team_member(bigint) to authenticated;
+
+-- Use in policy. The argument comes from the row, so the function runs for each
+-- distinct team_id; index team_members (team_id, user_id) to keep each call cheap."""
+
+SKILLS.update({
+    "wrdn-authz": (
+        "review5/getsentry_warden-skills", "skills/wrdn-authz",
+        [
+            rm("SPEC.md"), rm("references/sentry.md"), rm("references/getsentry.md"),
+            rx("GUIDE.md", r"\| Diff touches `sentry\.api\.bases`[^\n]*\n", ""),
+            rx("GUIDE.md", r"\| Diff touches getsentry billing[^\n]*\n", ""),
+            rx("GUIDE.md", r"- \*\*Sentry-specific bug shapes\*\*[^\n]*\n", ""),
+            rx("GUIDE.md", r"Real incident: CVE-2025-55182[^\n]*", "The Next.js data-security documentation requires a new authorization check inside every Server Action. See `references/nextjs.md`."),
+            sub("references/nextjs.md", '### CVE-2025-55182 ("React2Shell") class: Server Actions without in-action auth', "### Server Actions without in-action auth"),
+            sub("references/sessions.md", "See `getsentry.md` for the full contract. General principle:", "General principle:"),
+            rx("references/django.md", r" If the code is in Sentry or getsentry, read[^\n]*", ""),
+        ],
+        "The two reference files for Sentry's own codebases and the rows that point to them are removed. CVE-2025-55182 is no longer given as an example of a missing authorization check: it is code execution in React Server Components.",
+    ),
+    "wrdn-data-exfil": (
+        "review5/getsentry_warden-skills", "skills/wrdn-data-exfil",
+        [
+            rm("references/sentry.md"), rm("references/getsentry.md"),
+            sub("GUIDE.md", ROOT_VAR, "", None),
+            rx("GUIDE.md", r"\| Sentry core: [^\n]*\n", ""),
+            rx("GUIDE.md", r"\| Getsentry: [^\n]*\n", ""),
+            sub("references/ssrf.md", "Sentry's `safe_urlopen` / `safe_create_connection` does all of this. See `references/sentry.md`.", "Sentry's `safe_urlopen` / `safe_create_connection` does all of this."),
+            sub("references/ssrf.md", "resp = requests.get(user_url, allow_redirects=False, timeout=10)", REBIND_PY),
+            sub("references/ssrf.md", "  return fetch(url, { redirect: 'manual' });", REBIND_TS),
+            sub("references/data-leakage.md", "See `references/getsentry.md` on `export_customer_data.py` pattern. ", ""),
+        ],
+        "The two reference files for Sentry's own codebases and the rows that point to them are removed. The `${CLAUDE_SKILL_ROOT}` prefix is removed from the paths. The Python and TypeScript examples in `references/ssrf.md` carry a comment: they check one DNS answer and connect with another.",
+    ),
+    "wrdn-code-execution": (
+        "review5/getsentry_warden-skills", "skills/wrdn-code-execution",
+        [
+            rm("references/sentry.md"),
+            sub("GUIDE.md", ROOT_VAR, "", None),
+            rx("GUIDE.md", r"\| Sentry core: [^\n]*\n", ""),
+        ],
+        "The reference file for Sentry's own codebase and the row that points to it are removed. The `${CLAUDE_SKILL_ROOT}` prefix is removed from the paths.",
+    ),
+    "wrdn-pii": ("review5/getsentry_warden-skills", "skills/wrdn-pii", [rm("SPEC.md"), rm("EVAL.md")], "The maintainers' spec and eval notes are not copied."),
+    "wrdn-dos-review": ("review5/getsentry_warden-skills", "skills/wrdn-dos-review", [rm("SPEC.md")], "The maintainers' spec is not copied."),
+    "wrdn-gha-workflows": ("review5/getsentry_warden-skills", "skills/wrdn-gha-workflows", [rm("SPEC.md")], "The maintainers' spec is not copied."),
+    "attack-classes": (
+        "review/cloudflare_security-audit-skill", "skills/security-audit",
+        [
+            rm("HUNTING.md"), rm("RECONNAISSANCE.md"), rm("VALIDATION-AND-REPORTING.md"), rm("report-schema.json"),
+            rm("validate-coverage-ledger.cjs"), rm("validate-coverage-ledger.test.cjs"), rm("validate-findings.cjs"), rm("validate-findings.test.cjs"),
+            write("GUIDE.md", ATTACK_HEAD),
+            every(r" \(subagent_type: `[a-z-]+`\)", ""),
+        ],
+        "Only the attack-class reference files are copied. The workflow (`SKILL.md`, reconnaissance, hunting, validation, the ledger scripts) is left out, `GUIDE.md` is an index written for mstack, and the `subagent_type` labels are removed.",
+    ),
+    "supabase-postgres-best-practices": (
+        "review5/supabase_agent-skills", "skills/supabase-postgres-best-practices",
+        [sub("references/security-rls-performance.md", RLS_OLD, RLS_NEW)],
+        "The row level security example is corrected: it revoked `EXECUTE` from the role that the policy runs as, and described a per-row call as not per-row.",
+    ),
+})
+
+
 def git(clone, *args):
     return subprocess.run(["git", "-C", str(clone), *args], capture_output=True, text=True, check=True).stdout.strip()
 
@@ -304,6 +423,19 @@ def apply(dst, edit):
     path = dst / rel
     if kind == "rm":
         path.unlink()
+        return
+    if kind == "write":
+        path.write_text(edit[2], encoding="utf-8")
+        return
+    if kind == "every":
+        total = 0
+        for md in sorted(dst.rglob("*.md")):
+            text, found = re.subn(edit[2], lambda _m: edit[3], md.read_text(encoding="utf-8"))
+            if found:
+                md.write_text(text, encoding="utf-8")
+            total += found
+        if not total:
+            sys.exit(f"{dst}: pattern matched nowhere: {edit[2][:60]!r}")
         return
     text = path.read_text(encoding="utf-8")
     if kind == "sub":
