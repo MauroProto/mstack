@@ -68,8 +68,11 @@ do_claude() {
     run claude plugin marketplace remove mstack
     return 0
   fi
-  run claude plugin marketplace add "$REPO" || run claude plugin marketplace update mstack
-  run claude plugin install mstack@mstack || run claude plugin update mstack@mstack
+  # add and install also exit 0 when mstack is already there, so the update always runs after them
+  run claude plugin marketplace add "$REPO" || true
+  run claude plugin marketplace update mstack &&
+    run claude plugin install mstack@mstack &&
+    run claude plugin update mstack@mstack
 }
 
 do_codex() {
@@ -79,8 +82,10 @@ do_codex() {
     set_rules "${CODEX_HOME:-$HOME/.codex}/AGENTS.md"
     return 0
   fi
-  run codex plugin marketplace add "$REPO" || run codex plugin marketplace upgrade mstack
-  run codex plugin add mstack@mstack && set_rules "${CODEX_HOME:-$HOME/.codex}/AGENTS.md"
+  run codex plugin marketplace add "$REPO" || true # exits 0 when the marketplace is already there
+  run codex plugin marketplace upgrade mstack &&
+    run codex plugin add mstack@mstack &&
+    set_rules "${CODEX_HOME:-$HOME/.codex}/AGENTS.md"
 }
 
 do_droid() {
