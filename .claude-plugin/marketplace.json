@@ -9,7 +9,7 @@
     {
       "name": "mstack",
       "description": "Skills for coding agents: an engineering base, planning, architecture, security, and guides for specific technologies.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "source": "./",
       "author": {
         "name": "MauroProto",
