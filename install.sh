@@ -16,7 +16,7 @@ set -u
 REPO="MauroProto/mstack"
 URL="https://github.com/$REPO"
 CLONE="${MSTACK_HOME:-$HOME/.mstack}"
-SKILLS="mstack plan architect security design motion learn ml"
+SKILLS="mstack plan architect security design motion learn ml games"
 
 only=""
 dry=0

@@ -4,7 +4,7 @@ import re
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PACKS = [p for p in ("plan", "architect", "security", "design", "motion", "learn", "ml") if (ROOT / "skills" / p / "SKILL.md").is_file()]
+PACKS = [p for p in ("plan", "architect", "security", "design", "motion", "learn", "ml", "games") if (ROOT / "skills" / p / "SKILL.md").is_file()]
 
 
 class Packs(unittest.TestCase):

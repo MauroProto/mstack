@@ -4,7 +4,7 @@ import re
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PACKS = ("mstack", "architect", "design", "motion", "security", "learn", "ml")
+PACKS = ("mstack", "architect", "design", "motion", "security", "learn", "ml", "games")
 
 
 class Guides(unittest.TestCase):

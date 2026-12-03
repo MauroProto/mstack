@@ -20,7 +20,7 @@ body:
     id: pack
     attributes:
       label: Where it belongs
-      options: [mstack (base), plan, architect, security, design, motion, ml, learn, not sure]
+      options: [mstack (base), plan, architect, security, design, motion, ml, games, learn, not sure]
     validations:
       required: true
   - type: textarea

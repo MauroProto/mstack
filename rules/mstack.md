@@ -26,7 +26,8 @@ mstack has one skill for each subject. When the work shows a signal below, open 
 | Login, sessions, permissions, tokens, or secrets; user input that reaches SQL, a shell, HTML, or a file path; uploads; webhooks; a new or flagged dependency; a command against a cloud account or a production database; a skill or an MCP server to install | `security` |
 | Any user interface: a component, a page, styles, layout, animation, accessibility, interface copy | `design` |
 | A video, a product film, a device frame, motion graphics | `motion` |
-| A data split, a model to train or evaluate, a statistical test, a fine-tune, GPU memory, an agent that learns to play a game | `ml` |
+| A data split, a model to train or evaluate, a statistical test, a fine-tune, GPU memory | `ml` |
+| A game to turn into an RL environment, a game simulator or replay viewer, an agent that learns to play a game | `games` |
 | The user asks to be taught or quizzed | `learn` |
 
 A small edit that shows no signal needs no skill: the eight rules are enough.
