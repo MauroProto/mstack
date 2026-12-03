@@ -27,7 +27,7 @@ PACKS = {
     "design": ["shadcn", "vercel-react-best-practices", "vercel-composition-patterns", "vercel-react-view-transitions", "vercel-react-native-skills", "narrow-react-prop-types", "animate-expo", "ask-sonner", "astryx", "libraries-dev", "pretext", "modern-web-guidance", "fixing-metadata", "web-performance-audit", "chrome-extensions", "anatomy", "better-ui", "better-typography", "better-colors", "better-layout", "better-motion", "better-accessibility", "better-writing", "better-interface", "interface-review", "variant", "build-design", "state-machine", "explain-interface", "gestures", "animation-performance", "choreograph", "mobile-native", "break-ui", "review-animations", "remove-animations", "learn-taste", "visual-verify", "create-design-md", "create-canvas", "nothing-design", "frontend-design", "jury"],
     "motion": ["gsap-plugins", "gsap-react", "gsap-scrolltrigger", "manim-video", "p5js", "comfyui", "device-frames", "photographing-software", "filming-software", "ascii-art", "line-art-animation"],
     "learn": ["socratic-tutor", "teach"],
-    "ml": ["data-rigor-and-leakage", "backtesting-configuration", "statistical-analysis", "pymc-modeling", "arviz-diagnostics", "analyze-memory-snapshot", "train-sentence-transformers", "trl-training", "mlx-lm-lora", "huggingface-trackio", "reading-logs", "debug-rl-training"],
+    "ml": ["data-rigor-and-leakage", "backtesting-configuration", "statistical-analysis", "pymc-modeling", "arviz-diagnostics", "analyze-memory-snapshot", "train-sentence-transformers", "trl-training", "mlx-lm-lora", "huggingface-trackio", "reading-logs", "debug-rl-training", "game-autoresearch"],
     "security": ["gdp-ts", "reverse-engineer-anything", "wrdn-authz", "wrdn-data-exfil", "wrdn-code-execution", "wrdn-pii", "wrdn-dos-review", "wrdn-gha-workflows", "attack-classes", "supabase-postgres-best-practices", "security-best-practices"],
 }
 PACK_OF = {name: pack for pack, names in PACKS.items() for name in names}
@@ -81,6 +81,7 @@ REPOS = {
     "ml/repos/huggingface_skills": ("huggingface/skills", "Apache-2.0", "LICENSE"),
     "ml/repos/meridianlabs-ai_inspect-skills": ("meridianlabs-ai/inspect-skills", "MIT", "LICENSE"),
     "ml/repos/modal-labs_modal-dojo": ("modal-labs/modal-dojo", "MIT", "LICENSE"),
+    "games/gameautoresearch": ("gameautoresearch/gameautoresearch.github.io", "MIT", "LICENSE"),
 }
 # clone folder -> NOTICE file that an Apache-2.0 source ships and a copy must keep
 NOTICES = {"ml/repos/huggingface_sentence-transformers": "NOTICE.txt"}
@@ -662,6 +663,14 @@ SKILLS.update({
             sub("references/debug-async.md", " ([07](debug-systems.md))", ""),
         ],
         "Only six of the eight references are copied. `GUIDE.md` is written for mstack: the original skill, which runs training on Modal, and the two references tied to it are left out, and four links to them are replaced with plain text.",
+    ),
+    "game-autoresearch": (
+        "games/gameautoresearch", ".agents/skills/game-autoresearch",
+        [
+            rm("agents/openai.yaml"),
+            sub("GUIDE.md", "python3 .agents/skills/game-autoresearch/scripts/", "python3 scripts/", None),
+        ],
+        "The `agents/` metadata file is not copied, and the three commands call the scripts by their path inside this folder.",
     ),
 })
 

@@ -16,6 +16,7 @@ Every folder here is a skill copied from the repository named below, at the comm
 | `huggingface-trackio/` | `skills/huggingface-trackio`, [huggingface/skills](https://github.com/huggingface/skills) | `aafb3adfb809`, 2026-11-26 | Apache-2.0 | 4 | `SKILL.md` is renamed `GUIDE.md`. The minimal example logs locally instead of creating a Space, and relaunching a paid run asks first. |
 | `reading-logs/` | `plugins/inspect-skills/skills/reading-logs`, [meridianlabs-ai/inspect-skills](https://github.com/meridianlabs-ai/inspect-skills) | `1916b0141be6`, 2026-11-18 | MIT | 1 | `SKILL.md` is renamed `GUIDE.md`. The two orders to download a page before any work are now optional, and the pointers to the `analyzing-logs` skill, which is not copied, are removed. |
 | `debug-rl-training/` | `skills/agent-driven-training`, [modal-labs/modal-dojo](https://github.com/modal-labs/modal-dojo) | `e161a42e78b9`, 2026-11-25 | MIT | 7 | `SKILL.md` is renamed `GUIDE.md`. Only six of the eight references are copied. `GUIDE.md` is written for mstack: the original skill, which runs training on Modal, and the two references tied to it are left out, and four links to them are replaced with plain text. |
+| `game-autoresearch/` | `.agents/skills/game-autoresearch`, [gameautoresearch/gameautoresearch.github.io](https://github.com/gameautoresearch/gameautoresearch.github.io) | `708509eb569a`, 2026-12-03 | MIT | 11 | `SKILL.md` is renamed `GUIDE.md`. The `agents/` metadata file is not copied, and the three commands call the scripts by their path inside this folder. |
 
 ## Copyright notices
 
@@ -30,3 +31,4 @@ Every folder here is a skill copied from the repository named below, at the comm
 - huggingface/skills: see the license file. `licenses/Apache-2.0-huggingface-skills.txt`
 - meridianlabs-ai/inspect-skills: Copyright (c) 2026 Meridian Labs. `licenses/MIT-meridianlabs-ai-inspect-skills.txt`
 - modal-labs/modal-dojo: Copyright (c) 2025 Modal Labs. `licenses/MIT-modal-labs-modal-dojo.txt`
+- gameautoresearch/gameautoresearch.github.io: Copyright (c) 2026 Game Autoresearch Bench contributors. `licenses/MIT-gameautoresearch-gameautoresearch.github.io.txt`

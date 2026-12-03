@@ -1,6 +1,6 @@
 ---
 name: ml
-description: Machine learning, statistics, and model training. Open it without being asked when the work splits data, trains or evaluates a model, runs a statistical test, fits a Bayesian model, fine-tunes a language model or an embedding model, debugs GPU memory, or reads evaluation logs.
+description: Machine learning, statistics, and model training. Open it without being asked when the work splits data, trains or evaluates a model, runs a statistical test, fits a Bayesian model, fine-tunes a language model or an embedding model, debugs GPU memory, reads evaluation logs, or trains an agent to play a game.
 ---
 
 # ml
@@ -21,6 +21,7 @@ Read `modules/experiment-rigor.md` before any work that trains a model and repor
 | LoRA on a Mac with Apple Silicon, `mlx_lm.lora` | `guides/mlx-lm-lora/GUIDE.md` | mlx-lm | |
 | Logging or reading training metrics with Trackio | `guides/huggingface-trackio/GUIDE.md` | Trackio | A Space is public by default. Log locally unless the user asks for a hosted dashboard. |
 | An Inspect AI log, a `.eval` file | `guides/reading-logs/GUIDE.md` | inspect_ai 0.3 | |
+| Turning a game into a reinforcement-learning environment and training an agent to play it: a fast simulator, a replay viewer, a training loop under a budget | `guides/game-autoresearch/GUIDE.md` | PyTorch, Rust, Modal | Its default is paid GPUs on Modal, and it asks for parallel subagents: do either only when the user asked. Run the local smoke run and the budget check first. Decompile only a game the user owns, with no DRM or anti-cheat bypass, and never commit what was extracted. Its script paths are relative to the guide's folder. |
 
 ## Not copied
 

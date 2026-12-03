@@ -3,7 +3,7 @@
 [![tests](https://github.com/MauroProto/mstack/actions/workflows/tests.yml/badge.svg)](https://github.com/MauroProto/mstack/actions/workflows/tests.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Eight packs of skills for coding agents, in one plugin: 161 skills in all. It works in Claude Code, Codex, Cursor, Droid, Gemini CLI, Antigravity, and opencode.
+Eight packs of skills for coding agents, in one plugin: 162 skills in all. It works in Claude Code, Codex, Cursor, Droid, Gemini CLI, Antigravity, and opencode.
 
 The base is always on: eight rules for coding work, loaded at the start of every session. The agent opens the other packs by itself when the task calls for one. A change that touches login opens `security`, a new component opens `design`, a vague request opens `plan`. Inside a pack it reads a short index and then only the skill that matches, so the rest costs no context.
 
@@ -69,7 +69,7 @@ Checked in Claude Code with six requests that name no skill. A file download beh
 | [`security`](skills/security/SKILL.md) | A review in four steps (security model, discovery, verification, fix), dependency alerts, auditing a skill or an MCP server, incidents, and references by class of bug and by framework | 22 |
 | [`design`](skills/design/SKILL.md) | Typography, color, layout, motion, accessibility, interface copy, gestures, mobile web, building from a design, and reviewing an interface | 47 |
 | [`motion`](skills/motion/SKILL.md) | Device frames, product photos and films of software rendered to MP4, ffmpeg cuts, shot direction, and breaking down a reference video | 15 |
-| [`ml`](skills/ml/SKILL.md) | Experiment rigor (splits without leaks, baselines, seeds), statistics, Bayesian models, forecasting backtests, fine-tuning language and embedding models, GPU memory, and evaluation logs | 13 |
+| [`ml`](skills/ml/SKILL.md) | Experiment rigor (splits without leaks, baselines, seeds), statistics, Bayesian models, forecasting backtests, fine-tuning language and embedding models, GPU memory, evaluation logs, and training an agent to play a game | 14 |
 | [`learn`](skills/learn/SKILL.md) | A guided tutoring session, a course over several sessions, and tracing a value through a codebase | 3 |
 
 ## How it is built
