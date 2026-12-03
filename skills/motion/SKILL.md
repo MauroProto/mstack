@@ -1,6 +1,6 @@
 ---
 name: motion
-description: Video and motion graphics, on request. Use to put a UI inside a device frame, make a product photo or a product film of software and render it to MP4, or make animated dot art. Also holds guides for GSAP, Manim, p5.js, and ComfyUI. For the motion of an interface itself, use the design skill.
+description: Video and motion graphics, on request. Use to put a UI inside a device frame, make a product photo or a product film of software and render it to MP4, or make animated dot art. Also holds a full video production method (show-reel) and guides for GSAP, Manim, p5.js, and ComfyUI. For the motion of an interface itself, use the design skill.
 ---
 
 # motion
@@ -38,6 +38,7 @@ Each folder under `guides/` is a skill that someone else wrote for one technolog
 | Signal | Read | Care |
 |---|---|---|
 | `gsap` in the dependencies | `guides/gsap-plugins/GUIDE.md`, `guides/gsap-react/GUIDE.md`, `guides/gsap-scrolltrigger/GUIDE.md` | Read the one that matches the task. Do not propose GSAP when the user named no library. |
+| A video from a brief: an explainer, kinetic type, a product or launch film, a reel captured from a game, with narration, music, and localized versions | `guides/show-reel/GUIDE.md` | Its narration and image scripts call paid services: ask first. Its toolkit was read, not run. |
 | A Manim project | `guides/manim-video/GUIDE.md` | Needs Manim CE, LaTeX, and ffmpeg. |
 | p5.js sketches | `guides/p5js/GUIDE.md` | Defaults to p5.js 1.11.3 and says what changes in 2.x. |
 | ComfyUI, local or cloud, on request | `guides/comfyui/GUIDE.md` | Ask first whether local or cloud. Its scripts install with `comfy-cli`: only on request. |

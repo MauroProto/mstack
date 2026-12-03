@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """Rebuild skills/<pack>/guides/ from local clones of the source repositories.
 
-Usage: python3 -I tools/vendor_tech.py --src <dir with the clones>
+Usage: python3 -I tools/vendor_tech.py --src <dir with the clones> [--only a,b]
+
+With --only, the script rebuilds just the named copies and their rows in each
+THIRD_PARTY.md, and leaves every other copy as it is. Then only the clones of
+those copies are needed.
 
 Each entry names a clone, the folder of one skill inside it, and the edits
 mstack makes to the copy. The script deletes the copy and builds it again, so
@@ -22,14 +26,15 @@ SKILLS_DIR = ROOT / "skills"
 
 # pack -> the copied skills it holds, under skills/<pack>/guides/
 PACKS = {
-    "mstack": ["playwright-cli", "agent-desktop", "agent-desktop-macos", "obsidian-markdown", "obsidian-bases", "json-canvas", "obsidian-cli", "obsidian-headless", "knap", "defuddle", "pdfx"],
-    "architect": ["supabase", "postgresql-table-design", "ai-sdk", "workers-best-practices", "wrangler", "durable-objects", "vercel-optimize", "evals-start", "error-discovery", "eval-audit", "write-code-eval", "write-judge-prompt", "validate-evaluator", "generate-synthetic-data", "build-review-interface", "evaluate-rag"],
+    "mstack": ["playwright-cli", "agent-desktop", "agent-desktop-macos", "obsidian-markdown", "obsidian-bases", "json-canvas", "obsidian-cli", "obsidian-headless", "knap", "defuddle", "pdfx", "git-workflow", "native-debugging", "rust", "geospatial-analysis"],
+    "architect": ["supabase", "postgresql-table-design", "ai-sdk", "workers-best-practices", "wrangler", "durable-objects", "vercel-optimize", "evals-start", "error-discovery", "eval-audit", "write-code-eval", "write-judge-prompt", "validate-evaluator", "generate-synthetic-data", "build-review-interface", "evaluate-rag", "backend", "relational-db", "data-pipelines", "iac-change"],
     "design": ["shadcn", "vercel-react-best-practices", "vercel-composition-patterns", "vercel-react-view-transitions", "vercel-react-native-skills", "narrow-react-prop-types", "animate-expo", "ask-sonner", "astryx", "libraries-dev", "pretext", "modern-web-guidance", "fixing-metadata", "web-performance-audit", "chrome-extensions", "anatomy", "better-ui", "better-typography", "better-colors", "better-layout", "better-motion", "better-accessibility", "better-writing", "better-interface", "interface-review", "variant", "build-design", "state-machine", "explain-interface", "gestures", "animation-performance", "choreograph", "mobile-native", "break-ui", "review-animations", "remove-animations", "learn-taste", "visual-verify", "create-design-md", "create-canvas", "nothing-design", "frontend-design", "jury"],
-    "motion": ["gsap-plugins", "gsap-react", "gsap-scrolltrigger", "manim-video", "p5js", "comfyui", "device-frames", "photographing-software", "filming-software", "ascii-art", "line-art-animation"],
+    "motion": ["gsap-plugins", "gsap-react", "gsap-scrolltrigger", "manim-video", "p5js", "comfyui", "device-frames", "photographing-software", "filming-software", "ascii-art", "line-art-animation", "show-reel"],
     "learn": ["socratic-tutor", "teach"],
-    "ml": ["data-rigor-and-leakage", "backtesting-configuration", "statistical-analysis", "pymc-modeling", "arviz-diagnostics", "analyze-memory-snapshot", "train-sentence-transformers", "trl-training", "mlx-lm-lora", "huggingface-trackio", "reading-logs", "debug-rl-training"],
-    "games": ["game-autoresearch"],
-    "security": ["gdp-ts", "reverse-engineer-anything", "wrdn-authz", "wrdn-data-exfil", "wrdn-code-execution", "wrdn-pii", "wrdn-dos-review", "wrdn-gha-workflows", "attack-classes", "supabase-postgres-best-practices", "security-best-practices"],
+    "ml": ["data-rigor-and-leakage", "backtesting-configuration", "statistical-analysis", "pymc-modeling", "arviz-diagnostics", "analyze-memory-snapshot", "train-sentence-transformers", "trl-training", "mlx-lm-lora", "huggingface-trackio", "reading-logs", "debug-rl-training", "model-compression", "inference-serving"],
+    "games": ["game-autoresearch", "sprite-forge"],
+    "plan": ["release-cut", "mobile-release"],
+    "security": ["gdp-ts", "reverse-engineer-anything", "wrdn-authz", "wrdn-data-exfil", "wrdn-code-execution", "wrdn-pii", "wrdn-dos-review", "wrdn-gha-workflows", "attack-classes", "supabase-postgres-best-practices", "security-best-practices", "data-share-review"],
 }
 PACK_OF = {name: pack for pack, names in PACKS.items() for name in names}
 SKIP_NAMES = {".DS_Store", "node_modules", ".git"}
@@ -83,6 +88,7 @@ REPOS = {
     "ml/repos/meridianlabs-ai_inspect-skills": ("meridianlabs-ai/inspect-skills", "MIT", "LICENSE"),
     "ml/repos/modal-labs_modal-dojo": ("modal-labs/modal-dojo", "MIT", "LICENSE"),
     "games/gameautoresearch": ("gameautoresearch/gameautoresearch.github.io", "MIT", "LICENSE"),
+    "omh/repo": ("rlaope/oh-my-hermes", "MIT", "LICENSE"),
 }
 # clone folder -> NOTICE file that an Apache-2.0 source ships and a copy must keep
 NOTICES = {"ml/repos/huggingface_sentence-transformers": "NOTICE.txt"}
@@ -676,6 +682,255 @@ SKILLS.update({
 })
 
 
+OMH_NOTE = """
+## About this copy
+
+The references come from oh-my-hermes, where one process writes the plan and another runs it. Read "the executor" and "the operator" as whoever runs the command: you, inside what the user asked, or the user. A sentence that says OMH runs nothing describes that project, not you. A name that starts with `omh-` is another skill of that project and is not copied. A record named like `something/v1` is that project's format: keep what it records, not the format.
+"""
+
+
+def omh(folder, head, *edits, changed=""):
+    note = "`GUIDE.md` is written for mstack: the original `SKILL.md` is tied to the oh-my-hermes runtime."
+    return ("omh/repo", f"agent-skills/{folder}", [write("GUIDE.md", head.lstrip("\n") + OMH_NOTE), *edits], f"{note} {changed}".strip())
+
+
+SKILLS.update({
+    "git-workflow": omh("omh-git-workflow", """
+---
+name: git-workflow
+description: Repair git state. A merge or rebase conflict, a bisect for the commit that broke something, a history rewrite, a stack of branches to restack, a lost commit, a committed secret, shared checkouts and worktrees.
+---
+
+# Repairing git state
+
+Read `references/git-repair-method.md`. Its sections go in the order you need them: what is pushed, the recovery point, conflicts, bisect, history rewrite, stacked branches, cherry-pick and lost commits, shared checkouts and worktrees.
+
+- Before you change anything, name what is already pushed: each branch, its local and remote head, and whether others may have fetched it.
+- Before any step that rewrites history, name its recovery point.
+- A force push, a rewrite of a branch others use, or a reset that drops work needs the user's go-ahead.
+- A committed secret is rotated first. The `security` skill covers the leak.
+"""),
+    "native-debugging": omh("omh-native-debugging", """
+---
+name: native-debugging
+description: Debug a native binary. A crash, a hang, a memory fault or corruption, undefined behavior in C, C++, unsafe Rust, or Swift; choosing a sanitizer, Valgrind, rr, or a scripted debugger session; missing symbols.
+---
+
+# Debugging a native binary
+
+Read `references/native-debug-loop.md`: state the fault, three hypotheses on different axes, the instrument for the class of fault, a scripted debugger session, missing symbols, and what counts as evidence.
+
+- It narrows the general loop in the `debugging` module of `mstack`: reproduce the fault first, then choose the instrument.
+- Prefer a scripted debugger run, such as `lldb --batch` or `gdb -batch`, to adding prints.
+"""),
+    "rust": omh("omh-rust", """
+---
+name: rust
+description: Rust work. Ownership and lifetimes, errors and the public API, async and concurrency, command-line binaries, dependencies and the cargo checks, and when `unsafe` or FFI calls for Miri and sanitizers.
+---
+
+# Rust
+
+| When | Read |
+|---|---|
+| Ownership, errors, async, a CLI binary, dependencies, the list of cargo checks | `references/rust-discipline.md` |
+| The change adds or touches `unsafe`, FFI, raw pointers, or `transmute` | `references/ub-escalation.md` |
+
+Check the trigger at the top of `ub-escalation.md` first. It decides whether Miri and the sanitizers are part of the checks.
+"""),
+    "geospatial-analysis": omh("omh-geospatial-analysis", """
+---
+name: geospatial-analysis
+description: Intersect or measure polygon layers in GeoJSON with a checked coordinate system. Overlap areas, coverage, and pairwise sums against the union, with a script that can be replayed and a manifest of what it read.
+---
+
+# Geospatial overlay
+
+Read `toolkit/README.md` and `references/execution-and-qa.md` before you run `toolkit/scripts/analyze.py`. `references/procedure.md` lists the three steps: validate, intersect, reconcile.
+
+- The script needs Python with shapely and pyproj. Installing them needs the user's go-ahead. It reads GeoJSON only; for another format, ask for a GeoJSON export.
+- Never guess a missing coordinate system. Measure areas in a projected system in metres, never in degrees or Web Mercator.
+- When layers overlap, the sum of pairwise areas is not the area of the union. Report both.
+- The fixture in `toolkit/examples/` is synthetic. Use it to test the setup, never as a finding.
+""", rm("references/full-contract.md"), changed="`references/full-contract.md`, the routing contract of that runtime, is not copied."),
+    "backend": omh("omh-backend", """
+---
+name: backend
+description: Design a server or API change. The auth boundary of each route, error paths, response shape, pagination and cursors, idempotency, transactions under concurrency, timeouts and caches, receiving webhooks, consuming queues, connection pools, and the impact on the clients that already use it.
+---
+
+# Backend contracts
+
+| When | Read |
+|---|---|
+| A new or changed endpoint, handler, or service contract | `references/service-contract.md` |
+| Receiving a webhook, consuming a queue, sizing a connection pool | `references/inbound-and-async.md` |
+| A change to something that clients, jobs, or other services already read | `references/consumer-impact.md` |
+
+- Fill `service-contract.md` in its order: the auth boundary, then the error paths, then the response shape, and storage last.
+- A schema migration follows the expand, migrate, contract steps in the `change-impact` module of `mstack`. Locks and indexes are in `guides/relational-db/`.
+- Test the contract through the public interface, as the `testing` module of `mstack` says.
+""", rm("references/schema-migration.md"), rm("references/contract-tests.md"),
+        sub("references/service-contract.md", "Migration order goes in `references/schema-migration.md`.", "Migration order follows the expand, migrate, contract steps in the `change-impact` module of `mstack`."),
+        changed="`references/schema-migration.md` and `references/contract-tests.md` are not copied: mstack's `change-impact` and `testing` modules cover them, and the one pointer to the first is replaced."),
+    "relational-db": omh("omh-relational-db", """
+---
+name: relational-db
+description: Relational database work on PostgreSQL or MySQL. The lock a statement takes, an online migration on a large table, choosing and sizing an index, N+1 queries, isolation and retries after a serialization error, when to partition.
+---
+
+# Relational databases
+
+Read `references/engine-lock-tables.md`: PostgreSQL locks by statement, MySQL online DDL, the order of an online migration, choosing and sizing an index, N+1 queries, partitioning, and concurrency.
+
+- Ask for the engine, its version, and the table sizes before you propose a statement.
+- Give every step of a migration its lock and its rollback.
+- Table design is `guides/postgresql-table-design/`. A statement against a production database goes through the `security` skill first.
+"""),
+    "data-pipelines": omh("omh-data-pipelines", """
+---
+name: data-pipelines
+description: ETL, ELT, or streaming jobs. Reruns that are safe, schema changes with readers you do not know, replay and backfill, data-quality checks, lineage, late data, and what exactly-once means.
+---
+
+# Data pipelines
+
+Read `references/pipeline-method.md`.
+
+- Ask what makes a row unique at the sink before you plan a rerun.
+- Bound the window and the targets before a replay or a backfill.
+- Retries and state that several writers share are in `modules/shared-state.md`.
+"""),
+    "iac-change": omh("omh-iac-change", """
+---
+name: iac-change
+description: An infrastructure-as-code change in Terraform, OpenTofu, Pulumi, CloudFormation, Helm, or Kubernetes manifests. Drift before the change, the blast radius read from the plan, the cost delta, and a staged apply.
+---
+
+# Infrastructure-as-code changes
+
+Read `references/iac-change-method.md`.
+
+- Read the saved plan or the diff before you judge anything, and separate existing drift from the proposed change.
+- An apply, or any command against a cloud account, goes through the `security` skill first and needs the user's go-ahead.
+- A saved plan file can hold secret values. Do not paste it into output.
+"""),
+    "data-share-review": omh("omh-data-share-review", """
+---
+name: data-share-review
+description: Before a dataset, log, ticket export, or database dump leaves the team. Classify the fields, keep only what the destination needs, pseudonymize with a mapping that stays local, count what remains, and record what was shared.
+---
+
+# Data leaving the team
+
+Read `references/data-share-method.md`, then `toolkit/README.md` before you run `toolkit/scripts/residual_scan.py`. The script uses only the Python standard library and no network.
+
+- Ask where the file goes and what the destination needs it for before you touch a field.
+- The script counts pattern hits. Its `redacted` verdict does not count the groups smaller than k that section 4 of the method describes: count those yourself.
+- Section 6 describes what the Hermes agent redacts on its own. Nothing here does that for you.
+"""),
+    "release-cut": omh("omh-release-cut", """
+---
+name: release-cut
+description: Ship a versioned release. What goes in and the version, the cut and tag sequence, a staged rollout with its thresholds, and the rollback trigger and its exact command, decided before the first stage.
+---
+
+# Releases and rollback
+
+Read `references/release-and-rollback-method.md`.
+
+- Name what goes in, what is held back, and the version before the cut.
+- Before the first stage ships, name the rollback trigger, the signals it compares against a baseline taken before the deploy, and the exact rollback command.
+- Tagging, publishing, and deploying are the user's to approve.
+"""),
+    "mobile-release": omh("omh-mobile-release", """
+---
+name: mobile-release
+description: Release an iOS or Android app through the App Store or Google Play. Signing, the privacy manifest and the data safety form, TestFlight and staged rollout, the thresholds that halt a rollout, a hotfix, and a rejected review.
+---
+
+# Store releases
+
+Read `references/mobile-release-method.md`.
+
+- Ask which platforms, which version and build number, and how signing is held.
+- Decide what halts the rollout before the first step.
+- Uploading and submitting are the user's to approve.
+"""),
+    "model-compression": omh("omh-model-compression", """
+---
+name: model-compression
+description: Make a model smaller or cheaper through its weights. Size the target, choose the cheapest method, quantize with llm-compressor, llama.cpp GGUF, GPTQ, AWQ, bitsandbytes, or torchao, and prove the result on the user's task, not only on perplexity.
+---
+
+# Compressing a model
+
+Read `references/compression-method.md`.
+
+- Ask for the hardware, the memory budget, and the runtime that will load the result before you name a method.
+- Score the uncompressed model on held-out examples of the task first, and the compressed one on the same examples. `modules/experiment-rigor.md` applies.
+- The commands carry a date. Check each flag against the installed version.
+"""),
+    "inference-serving": omh("omh-inference-serving", """
+---
+name: inference-serving
+description: Serve an LLM on your own GPUs. Choose the engine, run vLLM in Docker or Kubernetes, size the weights and the KV cache, map a symptom to a flag, decide who may reach the endpoint, and benchmark with the standard metrics.
+---
+
+# Serving a model
+
+| When | Read |
+|---|---|
+| Choosing an engine, deploying, a symptom to fix, exposing the endpoint | `references/serving-runbooks.md` |
+| Measuring throughput and latency | `references/serving-bench.md` |
+| Whether it fits: the weights plus the KV cache for a context length and a batch | `toolkit/README.md`, then `toolkit/scripts/vram_kv_calc.py` |
+
+- The calculator uses only the Python standard library and no network.
+- Bind the server to localhost or to a service inside the cluster until the user decides who may reach it.
+"""),
+    "show-reel": omh("omh-show-reel", """
+---
+name: show-reel
+description: Produce a video from a brief. An explainer, motion graphics, kinetic type, a product or launch film, a reel captured from a game, with concepts, storyboard, art direction, narration and music, rendering, measured checks, and localized versions.
+---
+
+# Show reel
+
+A production method for authored video, from a 20-second explainer to a product film. `references/craft-workflow.md` is the full method, and `toolkit/README.md` explains the renderer and the scripts.
+
+1. Read `references/brief-and-locales.md` and `references/storyboard-and-evidence.md` before you propose visuals. Take the objective, audience, channel, duration, aspect ratio, fps, size cap, permissions, and tools from what the user gave. Ask only for facts you cannot recover, and label creative assumptions.
+2. A UI on screen comes from the product's own render, never a look-alike. Every product fact on screen is copied from its source.
+3. For a product, brand, or work film, compare at least three distinct concepts before you choose one.
+4. Read `references/craft-workflow.md`, `toolkit/README.md`, and `references/renderer-adapter.md` before you choose tools. With no renderer available, say so: the video is not delivered.
+5. Before export and delivery, read `references/assets-and-rights.md`, `references/render-qa-delivery.md`, and `references/source-package.md`. A check that did not run keeps the video on hold.
+
+| The film is | Read before the scenes |
+|---|---|
+| Captured from a game or a simulation | `references/game-capture.md` |
+| Kinetic typography for a launch or a teaser | `references/kinetic-type.md` |
+| A 60 to 120 second launch film of a product you can run | `references/launch-film.md` |
+| A shot list for a builder or a text-to-video model, or a remake of a reference video | `references/cut-sheet.md` |
+
+- `toolkit/scripts/eleven.py` and `narrate.py` call ElevenLabs, and `codex_ref_image.sh` generates images with the Codex CLI. Each one spends the user's credits: name the call and its cost, and get a yes first.
+- Never clone the voice of a real person.
+""", changed="Its toolkit comes from revfactory/showreel, MIT, copyright 2026 Minho Hwang; that license travels in `toolkit/LICENSE.upstream`."),
+    "sprite-forge": omh("omh-sprite-forge", """
+---
+name: sprite-forge
+description: Turn sprite sheets from an image model into aligned frames of equal size for a game, with numeric checks on scale and baseline that decide whether to regenerate the sheet.
+---
+
+# Sprite frames
+
+Read `toolkit/README.md` and `references/execution-and-qa.md` before you run `toolkit/scripts/forge.py`. Fill the record in `references/character-art-direction.md` before you cut frames. `references/procedure.md` lists the steps.
+
+- The script needs Python with Pillow. Installing it needs the user's go-ahead.
+- The source sheet is a grid on flat `#FF00FF` from an image tool. A strip of one row is regenerated as a grid, never processed.
+- The numeric checks decide. A failed check means regenerating the sheet, not fixing frames by hand.
+""", rm("references/full-contract.md"), changed="`references/full-contract.md`, the routing contract of that runtime, is not copied."),
+})
+
+
 def git(clone, *args):
     return subprocess.run(["git", "-C", str(clone), *args], capture_output=True, text=True, check=True).stdout.strip()
 
@@ -757,18 +1012,45 @@ def rewrite_mwg(dst):
     path.write_text(MWG_HEAD + tail.replace(first, ""), encoding="utf-8")
 
 
+def merge_rows(text, rows, notices):
+    """Put each row in place of the row of the same copy, or after the last row; add missing notices."""
+    lines = text.rstrip("\n").split("\n")
+    for row in rows:
+        key = row.split(" | ", 1)[0] + " |"
+        at = [i for i, line in enumerate(lines) if line.startswith(key)]
+        if at:
+            lines[at[0]] = row
+        else:
+            last = max(i for i, line in enumerate(lines) if line.startswith("| `"))
+            lines.insert(last + 1, row)
+    for repo, line in notices:
+        if not any(old.startswith(f"- {repo}:") for old in lines):
+            lines.append(line)
+    return "\n".join(lines) + "\n"
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--src", required=True, type=pathlib.Path)
-    src = parser.parse_args().src.resolve()
+    parser.add_argument("--only", help="comma-separated copies to rebuild; every other copy stays as it is")
+    args = parser.parse_args()
+    src = args.src.resolve()
 
     if sorted(PACK_OF) != sorted(SKILLS):
         sys.exit("PACKS and SKILLS name different skills")
-    for pack in PACKS:
-        shutil.rmtree(SKILLS_DIR / pack / "guides", ignore_errors=True)
+    only = set(args.only.split(",")) if args.only else None
+    if only and only - set(SKILLS):
+        sys.exit(f"not in SKILLS: {', '.join(sorted(only - set(SKILLS)))}")
+    names = [name for name in SKILLS if only is None or name in only]
+    if only is None:
+        for pack in PACKS:
+            shutil.rmtree(SKILLS_DIR / pack / "guides", ignore_errors=True)
 
     info = {}
+    needed = {SKILLS[name][0] for name in names}
     for clone, (repo, spdx, license_file) in REPOS.items():
+        if clone not in needed:
+            continue
         commit, date = git(src / clone, "log", "-1", "--format=%H %cs").split()
         holder = ""
         if license_file:
@@ -784,11 +1066,13 @@ def main():
 
     rows = {pack: [] for pack in PACKS}
     used = {pack: [] for pack in PACKS}
-    for name, (clone, folder, edits, changed) in SKILLS.items():
+    for name in names:
+        clone, folder, edits, changed = SKILLS[name]
         pack = PACK_OF[name]
         dst = SKILLS_DIR / pack / "guides" / name
         if clone not in used[pack]:
             used[pack].append(clone)
+        shutil.rmtree(dst, ignore_errors=True)
         copy_tree(src / clone / folder, dst)
         if edits == "MWG":
             rewrite_mwg(dst)
@@ -808,8 +1092,26 @@ def main():
 
     total = 0
     for pack in PACKS:
+        if only is not None and not rows[pack]:
+            continue
         guides = SKILLS_DIR / pack / "guides"
-        (guides / "licenses").mkdir()
+        (guides / "licenses").mkdir(parents=True, exist_ok=True)
+        notices = []
+        for clone in used[pack]:
+            repo, spdx, _, _, license_name, holder, text = info[clone]
+            (guides / "licenses" / license_name).write_text(text, encoding="utf-8")
+            notice = ""
+            if clone in NOTICES:
+                notice_name = f"NOTICE-{repo.replace('/', '-')}.txt"
+                shutil.copyfile(src / clone / NOTICES[clone], guides / "licenses" / notice_name)
+                notice = f", `licenses/{notice_name}`"
+            notices.append((repo, f"- {repo}: {holder or 'see the license file'}. `licenses/{license_name}`{notice}"))
+        third = guides / "THIRD_PARTY.md"
+        if only is not None and third.is_file():
+            third.write_text(merge_rows(third.read_text(encoding="utf-8"), rows[pack], notices), encoding="utf-8")
+            total += sum(1 for p in guides.rglob("*") if p.is_file())
+            print(f"{pack}: {len(rows[pack])} skills rebuilt")
+            continue
         lines = [
             "# Third-party sources",
             "",
@@ -821,17 +1123,9 @@ def main():
             "",
             "## Copyright notices",
             "",
+            *[line for _, line in notices],
         ]
-        for clone in used[pack]:
-            repo, spdx, _, _, license_name, holder, text = info[clone]
-            (guides / "licenses" / license_name).write_text(text, encoding="utf-8")
-            notice = ""
-            if clone in NOTICES:
-                notice_name = f"NOTICE-{repo.replace('/', '-')}.txt"
-                shutil.copyfile(src / clone / NOTICES[clone], guides / "licenses" / notice_name)
-                notice = f", `licenses/{notice_name}`"
-            lines.append(f"- {repo}: {holder or 'see the license file'}. `licenses/{license_name}`{notice}")
-        (guides / "THIRD_PARTY.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        third.write_text("\n".join(lines) + "\n", encoding="utf-8")
         total += sum(1 for p in guides.rglob("*") if p.is_file())
         print(f"{pack}: {len(rows[pack])} skills")
     print(f"{len(SKILLS)} skills, {total} files")

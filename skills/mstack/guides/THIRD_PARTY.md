@@ -15,6 +15,10 @@ Every folder here is a skill copied from the repository named below, at the comm
 | `knap/` | `plugins/obsidian/skills/knap`, [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) | `9c9560a870fd`, 2026-11-26 | MIT | 1 | `SKILL.md` is renamed `GUIDE.md`. |
 | `playwright-cli/` | `skills/playwright-cli`, [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli) | `dc5f4d5616ab`, 2026-11-24 | Apache-2.0 | 11 | `SKILL.md` is renamed `GUIDE.md`. The pre-approved tool list is removed. |
 | `pdfx/` | `skills/pdfx`, [solisoft/pdfx-skills](https://github.com/solisoft/pdfx-skills) | `6471af542a3c`, 2026-09-07 | MIT | 5 | `SKILL.md` is renamed `GUIDE.md`. |
+| `git-workflow/` | `agent-skills/omh-git-workflow`, [rlaope/oh-my-hermes](https://github.com/rlaope/oh-my-hermes) | `62f7cbd3eda8`, 2026-12-04 | MIT | 2 | `SKILL.md` is renamed `GUIDE.md`. `GUIDE.md` is written for mstack: the original `SKILL.md` is tied to the oh-my-hermes runtime. |
+| `native-debugging/` | `agent-skills/omh-native-debugging`, [rlaope/oh-my-hermes](https://github.com/rlaope/oh-my-hermes) | `62f7cbd3eda8`, 2026-12-04 | MIT | 2 | `SKILL.md` is renamed `GUIDE.md`. `GUIDE.md` is written for mstack: the original `SKILL.md` is tied to the oh-my-hermes runtime. |
+| `rust/` | `agent-skills/omh-rust`, [rlaope/oh-my-hermes](https://github.com/rlaope/oh-my-hermes) | `62f7cbd3eda8`, 2026-12-04 | MIT | 3 | `SKILL.md` is renamed `GUIDE.md`. `GUIDE.md` is written for mstack: the original `SKILL.md` is tied to the oh-my-hermes runtime. |
+| `geospatial-analysis/` | `agent-skills/omh-geospatial-analysis`, [rlaope/oh-my-hermes](https://github.com/rlaope/oh-my-hermes) | `62f7cbd3eda8`, 2026-12-04 | MIT | 9 | `SKILL.md` is renamed `GUIDE.md`. `GUIDE.md` is written for mstack: the original `SKILL.md` is tied to the oh-my-hermes runtime. `references/full-contract.md`, the routing contract of that runtime, is not copied. |
 
 ## Copyright notices
 
@@ -22,3 +26,4 @@ Every folder here is a skill copied from the repository named below, at the comm
 - obsidianmd/obsidian-skills: Copyright (c) 2026 Steph Ango (@kepano). `licenses/MIT-obsidianmd-obsidian-skills.txt`
 - microsoft/playwright-cli: see the license file. `licenses/Apache-2.0-microsoft-playwright-cli.txt`
 - solisoft/pdfx-skills: Copyright (c) 2026 Solisoft. `licenses/MIT-solisoft-pdfx-skills.txt`
+- rlaope/oh-my-hermes: Copyright (c) 2026 oh-my-hermes contributors. `licenses/MIT-rlaope-oh-my-hermes.txt`

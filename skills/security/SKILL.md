@@ -1,6 +1,6 @@
 ---
 name: security
-description: Security work on code. Open it without being asked when a change touches login, sessions, permissions, tokens, secrets, user input that reaches SQL, a shell, HTML or a file path, uploads, webhooks, or dependency versions. Also use to review a repo, some paths, or a diff for vulnerabilities, write the security model of a repo, verify a finding from a scanner or a report, fix a vulnerability and prove the fix, handle a dependency alert, audit a skill, plugin, or MCP server before installing it, run commands against infrastructure, make a private repo public, investigate an incident or a leaked credential, or review an app that uses an LLM or agents. Also holds reference guides by class of bug, for GitHub Actions workflows, Postgres and Supabase, gdp-ts, and REA.
+description: Security work on code. Open it without being asked when a change touches login, sessions, permissions, tokens, secrets, user input that reaches SQL, a shell, HTML or a file path, uploads, webhooks, or dependency versions. Also use to review a repo, some paths, or a diff for vulnerabilities, write the security model of a repo, verify a finding from a scanner or a report, fix a vulnerability and prove the fix, handle a dependency alert, audit a skill, plugin, or MCP server before installing it, run commands against infrastructure, make a private repo public, investigate an incident or a leaked credential, or review an app that uses an LLM or agents. Also holds reference guides by class of bug, for GitHub Actions workflows, Postgres and Supabase, gdp-ts, REA, and data that leaves the team.
 ---
 
 # security
@@ -45,6 +45,7 @@ Each folder under `guides/` is a skill that someone else wrote, copied at the co
 | Postgres or Supabase: schema, indexes, row level security, connections | `guides/supabase-postgres-best-practices/GUIDE.md` | The RLS example is corrected here. See also the `supabase` guide in `architect`. |
 | `gdp-ts` in the dependencies (authorization as compile-time proofs, TypeScript) | `guides/gdp-ts/GUIDE.md` | |
 | Writing or changing code at a security boundary (auth, sessions, input handling, file upload, CORS, cookies) in Django, Flask, FastAPI, Express, Next.js, React, Vue, jQuery, or Go | `guides/security-best-practices/GUIDE.md` | Read only the reference for the framework of the repo. It writes a report file only when the user asks for a report. |
+| A dataset, log, ticket export, or database dump about to leave the team | `guides/data-share-review/GUIDE.md` | Its scan is a floor: zero hits do not prove the file is clean. |
 | Reverse engineering a binary with REA installed, on request | `guides/reverse-engineer-anything/GUIDE.md` | Do not register the server or install engines on your own. |
 
 ## Not copied

@@ -20,6 +20,10 @@ Every folder here is a skill copied from the repository named below, at the comm
 | `generate-synthetic-data/` | `skills/generate-synthetic-data`, [ai-evals-course/evals-skills](https://github.com/ai-evals-course/evals-skills) | `80d5f7b0127c`, 2026-09-24 | Apache-2.0 | 2 | `SKILL.md` is renamed `GUIDE.md`. |
 | `build-review-interface/` | `skills/build-review-interface`, [ai-evals-course/evals-skills](https://github.com/ai-evals-course/evals-skills) | `80d5f7b0127c`, 2026-09-24 | Apache-2.0 | 2 | `SKILL.md` is renamed `GUIDE.md`. |
 | `evaluate-rag/` | `skills/evaluate-rag`, [ai-evals-course/evals-skills](https://github.com/ai-evals-course/evals-skills) | `80d5f7b0127c`, 2026-09-24 | Apache-2.0 | 2 | `SKILL.md` is renamed `GUIDE.md`. |
+| `backend/` | `agent-skills/omh-backend`, [rlaope/oh-my-hermes](https://github.com/rlaope/oh-my-hermes) | `62f7cbd3eda8`, 2026-12-04 | MIT | 4 | `SKILL.md` is renamed `GUIDE.md`. `GUIDE.md` is written for mstack: the original `SKILL.md` is tied to the oh-my-hermes runtime. `references/schema-migration.md` and `references/contract-tests.md` are not copied: mstack's `change-impact` and `testing` modules cover them, and the one pointer to the first is replaced. |
+| `relational-db/` | `agent-skills/omh-relational-db`, [rlaope/oh-my-hermes](https://github.com/rlaope/oh-my-hermes) | `62f7cbd3eda8`, 2026-12-04 | MIT | 2 | `SKILL.md` is renamed `GUIDE.md`. `GUIDE.md` is written for mstack: the original `SKILL.md` is tied to the oh-my-hermes runtime. |
+| `data-pipelines/` | `agent-skills/omh-data-pipelines`, [rlaope/oh-my-hermes](https://github.com/rlaope/oh-my-hermes) | `62f7cbd3eda8`, 2026-12-04 | MIT | 2 | `SKILL.md` is renamed `GUIDE.md`. `GUIDE.md` is written for mstack: the original `SKILL.md` is tied to the oh-my-hermes runtime. |
+| `iac-change/` | `agent-skills/omh-iac-change`, [rlaope/oh-my-hermes](https://github.com/rlaope/oh-my-hermes) | `62f7cbd3eda8`, 2026-12-04 | MIT | 2 | `SKILL.md` is renamed `GUIDE.md`. `GUIDE.md` is written for mstack: the original `SKILL.md` is tied to the oh-my-hermes runtime. |
 
 ## Copyright notices
 
@@ -29,3 +33,4 @@ Every folder here is a skill copied from the repository named below, at the comm
 - cloudflare/skills: see the license file. `licenses/Apache-2.0-cloudflare-skills.txt`
 - vercel-labs/agent-skills: no license file upstream; the README and the skills' `license` field say MIT. `licenses/MIT-vercel-labs-agent-skills.txt`
 - ai-evals-course/evals-skills: see the license file. `licenses/Apache-2.0-ai-evals-course-evals-skills.txt`
+- rlaope/oh-my-hermes: Copyright (c) 2026 oh-my-hermes contributors. `licenses/MIT-rlaope-oh-my-hermes.txt`

@@ -1,11 +1,11 @@
 ---
 name: plan
-description: Before and after the code. Open it without being asked when a request is vague or larger than a few steps. Use to question a plan or an idea, sharpen a vague request, build a throwaway prototype, weigh a product or scope tradeoff, investigate a ticket before coding, split work into tasks, hand work to another agent or session, write a pull request body, get an open pull request ready to merge, or script a manual setup procedure.
+description: Before and after the code. Open it without being asked when a request is vague or larger than a few steps. Use to question a plan or an idea, sharpen a vague request, build a throwaway prototype, weigh a product or scope tradeoff, investigate a ticket before coding, split work into tasks, hand work to another agent or session, write a pull request body, get an open pull request ready to merge, script a manual setup procedure, cut a release, or release a mobile app through a store.
 ---
 
 # plan
 
-Read the one module that matches the request. Each is self-contained.
+Read the one module or guide that matches the request. Each is self-contained.
 
 | When | Read |
 |---|---|
@@ -19,6 +19,8 @@ Read the one module that matches the request. Each is self-contained.
 | Writing or updating the body of a pull request | `modules/pr-body.md` |
 | "Is this PR ready?", a stale base, red CI, open review threads | `modules/pr-ready.md` |
 | A setup or migration with steps only a person can do | `modules/manual-steps.md` |
+| Cutting a versioned release, a staged rollout, a rollback | `guides/release-cut/GUIDE.md` |
+| Releasing an iOS or Android app through a store | `guides/mobile-release/GUIDE.md` |
 
 Three rules hold in every module:
 

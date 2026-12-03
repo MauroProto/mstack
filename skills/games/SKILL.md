@@ -1,17 +1,18 @@
 ---
 name: games
-description: Game AI research. Open it without being asked when the work turns a game into a reinforcement-learning environment, builds a fast simulator or a replay viewer for one, or trains an agent to play it. Use to decompile or wrap a game into a simulator, verify it visually against the real game, benchmark training speed, bootstrap a policy from scripted teachers, and run a research loop under a budget or toward a target score.
+description: Game AI research. Open it without being asked when the work turns a game into a reinforcement-learning environment, builds a fast simulator or a replay viewer for one, or trains an agent to play it, or turns sprite sheets into animation frames. Use to decompile or wrap a game into a simulator, verify it visually against the real game, benchmark training speed, bootstrap a policy from scripted teachers, and run a research loop under a budget or toward a target score.
 ---
 
 # games
 
-One guide, copied whole. Follow it as written: it is a complete workflow with its own rules.
+Two guides. `game-autoresearch` is copied whole: follow it as written, it is a complete workflow with its own rules.
 
 | Signal in the request or the repo | Read |
 |---|---|
 | Turning a game into an RL environment; a fast simulator; a replay viewer built from the game's own assets; training an agent to play; an autonomous research campaign on a game | `guides/game-autoresearch/GUIDE.md` |
+| Character sprite sheets from an image model, cut into aligned frames of equal size | `guides/sprite-forge/GUIDE.md` |
 
-The guide's files, by phase:
+The files of `game-autoresearch`, by phase:
 
 | Phase | File |
 |---|---|
@@ -29,4 +30,4 @@ Three scripts come with it. Their paths are relative to the guide's folder, so c
 
 When the question is about the statistics of a result, a data split, or a training run that misbehaves, the `ml` skill has the guides for that.
 
-The guide is a copy with a date, at the commit named in `guides/THIRD_PARTY.md`. Check prices and library versions against what is current.
+The guides are copies with a date, at the commit named in `guides/THIRD_PARTY.md`. Check prices and library versions against what is current.

@@ -15,6 +15,7 @@ Every folder here is a skill copied from the repository named below, at the comm
 | `filming-software/` | `skills/filming-software`, [ibelick/ui-skills](https://github.com/ibelick/ui-skills) | `49289efa4ce2`, 2026-11-27 | MIT | 1 | `SKILL.md` is renamed `GUIDE.md`. The sentence that tells the agent to film a site without asking who owns it is removed. |
 | `ascii-art/` | `.`, [0xSero/ascii-art](https://github.com/0xSero/ascii-art) | `0968699a97e1`, 2026-10-25 | MIT | 16 | `SKILL.md` is renamed `GUIDE.md`. |
 | `line-art-animation/` | `.`, [JDhruv14/line-art-animation](https://github.com/JDhruv14/line-art-animation) | `c43d698913cf`, 2026-11-10 | MIT | 30 | `SKILL.md` is renamed `GUIDE.md`. The demo media, the lockfile, and the README are not copied. |
+| `show-reel/` | `agent-skills/omh-show-reel`, [rlaope/oh-my-hermes](https://github.com/rlaope/oh-my-hermes) | `62f7cbd3eda8`, 2026-12-04 | MIT | 54 | `SKILL.md` is renamed `GUIDE.md`. `GUIDE.md` is written for mstack: the original `SKILL.md` is tied to the oh-my-hermes runtime. Its toolkit comes from revfactory/showreel, MIT, copyright 2026 Minho Hwang; that license travels in `toolkit/LICENSE.upstream`. |
 
 ## Copyright notices
 
@@ -23,3 +24,4 @@ Every folder here is a skill copied from the repository named below, at the comm
 - ibelick/ui-skills: Copyright (c) 2026 Julien Thibeaut. `licenses/MIT-ibelick-ui-skills.txt`
 - 0xSero/ascii-art: Copyright (c) 2026 Sherif (0xSero). `licenses/MIT-0xSero-ascii-art.txt`
 - JDhruv14/line-art-animation: Copyright (c) 2026 JDhruv14. `licenses/MIT-JDhruv14-line-art-animation.txt`
+- rlaope/oh-my-hermes: Copyright (c) 2026 oh-my-hermes contributors. `licenses/MIT-rlaope-oh-my-hermes.txt`

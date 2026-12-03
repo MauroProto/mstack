@@ -1,6 +1,6 @@
 ---
 name: architect
-description: Structure of a codebase. Open it without being asked when a change adds a module or an interface, crosses packages, or involves retries, concurrency, or shared state. Use to design or restructure modules and their interfaces, enforce boundaries between packages in a TypeScript monorepo, build the domain glossary and record decisions, find what to remove from a codebase, design operations that can be retried or that share state between concurrent actors, stop a mistake that agents keep repeating in a repo, or review a session to improve the agent's environment. Also holds guides for Supabase, Postgres table design, Vercel AI SDK, Cloudflare Workers, Wrangler and Durable Objects, Vercel cost audits, and evals for LLM products.
+description: Structure of a codebase. Open it without being asked when a change adds a module or an interface, crosses packages, or involves retries, concurrency, or shared state. Use to design or restructure modules and their interfaces, enforce boundaries between packages in a TypeScript monorepo, build the domain glossary and record decisions, find what to remove from a codebase, design operations that can be retried or that share state between concurrent actors, stop a mistake that agents keep repeating in a repo, or review a session to improve the agent's environment. Also holds guides for backend contracts (auth, errors, webhooks, queues), locks and migrations in PostgreSQL and MySQL, data pipelines, infrastructure-as-code changes, Supabase, Postgres table design, Vercel AI SDK, Cloudflare Workers, Wrangler and Durable Objects, Vercel cost audits, and evals for LLM products.
 ---
 
 # architect
@@ -34,6 +34,10 @@ Each folder under `guides/` is a skill that someone else wrote for one technolog
 
 | Signal | Read | Care |
 |---|---|---|
+| Designing or changing an endpoint, a handler, or a service contract; receiving a webhook; consuming a queue; a connection pool | `guides/backend/GUIDE.md` | |
+| A slow query, an index, the lock a statement takes, an online migration on a large table, N+1 queries | `guides/relational-db/GUIDE.md` | |
+| An ETL, ELT, or streaming job: a rerun, a backfill, a schema change, late data | `guides/data-pipelines/GUIDE.md` | |
+| A Terraform, OpenTofu, Pulumi, CloudFormation, Helm, or Kubernetes manifest change | `guides/iac-change/GUIDE.md` | An apply runs only with the user's go-ahead. |
 | A `supabase/` folder or `@supabase/*` in the dependencies | `guides/supabase/GUIDE.md` | |
 | Designing or changing Postgres tables | `guides/postgresql-table-design/GUIDE.md` | Overlaps the Supabase guide; its value is the per-version facts (PG15, PG18). |
 | `ai` in the dependencies (Vercel AI SDK) | `guides/ai-sdk/GUIDE.md` | |

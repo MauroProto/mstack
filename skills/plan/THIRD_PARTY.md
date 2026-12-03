@@ -1,6 +1,6 @@
 # Third-party sources
 
-The files in this pack adapt text and code from the projects below. Each row gives the commit that was read, its date, the license, and what was taken. The license texts are in `licenses/`. All sources were reviewed between 2026-11-27 and 2026-11-30.
+The files in this pack adapt text and code from the projects below. Each row gives the commit that was read, its date, the license, and what was taken. The license texts are in `licenses/`. The two copied guides have their own list in `guides/THIRD_PARTY.md`. All sources were reviewed between 2026-11-27 and 2026-11-30.
 
 | File | Source | Commit, date | License | What was taken, and what changed |
 |---|---|---|---|---|

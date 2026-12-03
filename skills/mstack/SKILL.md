@@ -1,6 +1,6 @@
 ---
 name: mstack
-description: Engineering base. Eight rules for coding work, and one module each for shaping new code, debugging a failure, writing or changing tests, judging what a change could break, working through a migration or a sweep of many steps, measuring performance or an eval, checking work or answering a review before calling it done, getting a second review with fresh context, writing a verification skill for a project, cleaning up code, researching an API or a past decision, writing docs or commit messages, auditing always-loaded context, TypeScript, and Swift. Use when the task is any of these, or when the user says mstack. Also holds guides for Playwright CLI, agent-desktop, Obsidian, Defuddle, Knap, and PDFx.
+description: Engineering base. Eight rules for coding work, and one module each for shaping new code, debugging a failure, writing or changing tests, judging what a change could break, working through a migration or a sweep of many steps, measuring performance or an eval, checking work or answering a review before calling it done, getting a second review with fresh context, writing a verification skill for a project, cleaning up code, researching an API or a past decision, writing docs or commit messages, auditing always-loaded context, TypeScript, and Swift. Use when the task is any of these, or when the user says mstack. Also holds guides for repairing git state, debugging native binaries, Rust, geospatial overlays, Playwright CLI, agent-desktop, Obsidian, Defuddle, Knap, and PDFx.
 ---
 
 # mstack
@@ -58,6 +58,10 @@ Each folder under `guides/` is a skill that someone else wrote for one technolog
 
 | Signal | Read | Care |
 |---|---|---|
+| A merge or rebase conflict, a bisect, a history rewrite, stacked branches, a lost commit, a committed secret | `guides/git-workflow/GUIDE.md` | A force push or a rewrite of a branch others use only with the user's go-ahead. |
+| A crash, a hang, or a memory fault in a native binary: C, C++, unsafe Rust, Swift | `guides/native-debugging/GUIDE.md` | |
+| `Cargo.toml` in the repo; ownership, lifetimes, async, or `unsafe` in Rust | `guides/rust/GUIDE.md` | |
+| Intersecting or measuring polygon layers in GeoJSON | `guides/geospatial-analysis/GUIDE.md` | Its script needs shapely and pyproj. Ask before installing them. |
 | Driving a browser from the terminal | `guides/playwright-cli/GUIDE.md` | Global install only with permission. Do not attach screenshots to a PR unless asked. |
 | An Obsidian vault: notes, properties, wikilinks | `guides/obsidian-markdown/GUIDE.md` | |
 | `.base` files | `guides/obsidian-bases/GUIDE.md` | |

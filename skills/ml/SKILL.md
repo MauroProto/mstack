@@ -1,6 +1,6 @@
 ---
 name: ml
-description: Machine learning, statistics, and model training. Open it without being asked when the work splits data, trains or evaluates a model, runs a statistical test, fits a Bayesian model, fine-tunes a language model or an embedding model, debugs GPU memory, or reads evaluation logs.
+description: Machine learning, statistics, and model training. Open it without being asked when the work splits data, trains or evaluates a model, runs a statistical test, fits a Bayesian model, fine-tunes a language model or an embedding model, debugs GPU memory, reads evaluation logs, compresses a model's weights, or serves a model on GPUs.
 ---
 
 # ml
@@ -21,6 +21,8 @@ Read `modules/experiment-rigor.md` before any work that trains a model and repor
 | LoRA on a Mac with Apple Silicon, `mlx_lm.lora` | `guides/mlx-lm-lora/GUIDE.md` | mlx-lm | |
 | Logging or reading training metrics with Trackio | `guides/huggingface-trackio/GUIDE.md` | Trackio | A Space is public by default. Log locally unless the user asks for a hosted dashboard. |
 | An Inspect AI log, a `.eval` file | `guides/reading-logs/GUIDE.md` | inspect_ai 0.3 | |
+| Making a model smaller: quantization to GGUF, GPTQ, AWQ, FP8, or 4-bit | `guides/model-compression/GUIDE.md` | llm-compressor, llama.cpp, Transformers | Its commands carry a date. Check each flag. |
+| Serving an LLM on your own GPUs: the engine, vLLM in Docker or Kubernetes, VRAM and KV cache, a benchmark | `guides/inference-serving/GUIDE.md` | vLLM | Keep the endpoint private until the user decides who may reach it. |
 
 ## Not copied
 
