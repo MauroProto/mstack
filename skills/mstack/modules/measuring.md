@@ -28,6 +28,17 @@ For an eval score, a pass rate, or an accuracy figure, three more checks:
 - **Did every run do the task?** Read a sample of the runs. A run that errored, refused, or was cut short is not a wrong answer and not a right one. Count those apart.
 - **Does the gap hold?** Repeat with other seeds, and with other models when the claim is about more than one. A gap smaller than the spread between repeats is no gap.
 - **Does the scenario matter?** Say which real decision the scenario stands for. A gain on a case nobody meets changes nothing.
+- **Is it the same measurement as the number you compare with?** Before you compare with a published score, match the variant of the metric (for example `acc` against `acc_norm`), the model revision, the number of shots, and the number of samples, and cite the field the number came from. If any of these is unknown, the comparison stays open.
+
+### Does a skill or a prompt help?
+
+That a tool loads a skill says nothing about whether the answers get better. To measure it:
+
+1. Fix the tasks before any run: 5 to 20 that the skill is meant for, each with a scripted check (a test, an exact value, a file that must exist, a grep that must match), and 2 to 5 that it should not change.
+2. Run each task twice in fresh sessions, with the same prompt and model: once told to load the skill, once told not to. Reset the working copy between runs, and repeat each side when the check is noisy.
+3. Report a table of passes over runs for each side, with the model, the date, and the version of the skill. A difference of one task on a small set is noise. A task the skill should not change that now fails is a regression: report it beside the gain.
+
+Ask before you spend paid runs on this.
 
 ## Report
 
@@ -37,4 +48,4 @@ For an eval score, a pass rate, or an accuracy figure, three more checks:
 - Say whether the result clears the margin you wrote down before running.
 
 ---
-Adapted from `benchmark-checklist` and `principle-explain-the-number` (pstack, MIT). See `../THIRD_PARTY.md`.
+Adapted from `benchmark-checklist` and `principle-explain-the-number` (pstack, MIT). The comparison with a published number and the measurement of a skill with and without it are adapted from `omh-repro-audit` and `omh-skill-eval` (rlaope/oh-my-hermes, MIT). See `../THIRD_PARTY.md`.

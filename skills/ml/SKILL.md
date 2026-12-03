@@ -1,6 +1,6 @@
 ---
 name: ml
-description: Machine learning, statistics, and model training. Open it without being asked when the work splits data, trains or evaluates a model, runs a statistical test, fits a Bayesian model, fine-tunes a language model or an embedding model, debugs GPU memory, reads evaluation logs, compresses a model's weights, or serves a model on GPUs.
+description: Machine learning, statistics, and model training. Open it without being asked when the work splits data, trains or evaluates a model, runs a statistical test, fits a Bayesian model, analyzes a table of data, decides whether to fine-tune or fine-tunes a language model or an embedding model, debugs GPU memory, reads evaluation logs, compresses a model's weights, or serves a model on GPUs.
 ---
 
 # ml
@@ -9,6 +9,7 @@ Read `modules/experiment-rigor.md` before any work that trains a model and repor
 
 | Signal in the request or the repo | Read | Targets | Care |
 |---|---|---|---|
+| A question about a CSV, a spreadsheet, a query result, or logs: anomalies, a trend, a difference between groups | `modules/table-analysis.md` | any library | |
 | A train, validation, and test split; cross-validation; an accuracy that looks too high | `guides/data-rigor-and-leakage/GUIDE.md` | any library | |
 | A statistical test, an effect size, a power analysis, a comparison of groups | `guides/statistical-analysis/GUIDE.md` | Pingouin 0.7, SciPy 1.18, statsmodels 0.15 | Ask before creating the environment it describes. APA formatting only when the user wants it. |
 | `import pymc`; a Bayesian model, priors, a hierarchical model | `guides/pymc-modeling/GUIDE.md` | PyMC 6, PyTensor 3 | |
@@ -16,6 +17,7 @@ Read `modules/experiment-rigor.md` before any work that trains a model and repor
 | `skforecast`; backtesting a forecast, `TimeSeriesFold` | `guides/backtesting-configuration/GUIDE.md` | skforecast | |
 | A CUDA out-of-memory error, a memory leak, or a snapshot from `torch.cuda.memory._dump_snapshot()` | `guides/analyze-memory-snapshot/GUIDE.md` | PyTorch | Loading a pickle runs the code inside it. The script opens one only with `TRUST_SNAPSHOT_PICKLE=1`: set it only for a snapshot this machine produced. |
 | Training an embedding model, a reranker, SPLADE, or ColBERT with `sentence-transformers` | `guides/train-sentence-transformers/GUIDE.md` | sentence-transformers 5 and later | The templates push to the Hub only with `PUSH_TO_HUB=1` and report to Trackio only with `REPORT_TO_TRACKIO=1`. Set them, or start an HF Job, only when the user asks. |
+| Whether to fine-tune at all, and SFT, DPO, or training with a checker | `modules/before-finetuning.md` | any library | Read it before the training guides below. |
 | Fine-tuning a language model with TRL: `SFTTrainer`, `DPOTrainer`, `GRPOTrainer` | `guides/trl-training/GUIDE.md` | TRL | |
 | Training with rewards (GRPO and similar) that misbehaves: flat reward, entropy collapse, log-probability drift, an evaluation gap | `guides/debug-rl-training/GUIDE.md` | any framework | Its metric names come from one stack. A diagnosis does not authorize a relaunch. |
 | LoRA on a Mac with Apple Silicon, `mlx_lm.lora` | `guides/mlx-lm-lora/GUIDE.md` | mlx-lm | |

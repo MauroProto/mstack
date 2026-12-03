@@ -27,7 +27,7 @@ Split and link instead of mixing modes.
 - **Reference.** Facts for lookup. Dry, complete, and shaped like the thing it describes.
 - **Explanation.** One bounded topic: design decisions, history, constraints, alternatives. Opinion belongs here and nowhere else.
 
-A PR description or a commit message is a briefing that a reviewer reads in under a minute. Link logs and tables. Do not paste them.
+A PR description or a commit message is a briefing that a reviewer reads in under a minute. Link logs and tables. Do not paste them. Before a commit message, read the last twenty commits that are not merges (`git log -20 --no-merges`) and follow their subject shape and trailers.
 
 ## Sentences
 
@@ -105,4 +105,4 @@ python3 ../scripts/invisible_chars.py --fix FILE...  # remove in place
 The path is relative to this file. The script reads UTF-8 only and refuses anything else. It leaves non-breaking spaces alone, and it keeps joiners and variation selectors that are part of an emoji or of a non-Latin word. It reports direction controls and removes them only with `--strip-bidi`.
 
 ---
-Adapted from `unslop` and `technical-writing` (pstack, MIT), `no-tropes` (OutThisLife/brooklyn-skills, MIT), and `clean-user-facing-text` (guillaumemeyer/watermarks-remover, MIT). The check before documenting is adapted from `technical-writer` (vercel-labs/deepsec, Apache-2.0) and reworded here. See `../THIRD_PARTY.md`.
+Adapted from `unslop` and `technical-writing` (pstack, MIT), `no-tropes` (OutThisLife/brooklyn-skills, MIT), and `clean-user-facing-text` (guillaumemeyer/watermarks-remover, MIT). The check before documenting is adapted from `technical-writer` (vercel-labs/deepsec, Apache-2.0) and reworded here. Reading the log before a commit message is adapted from `omh-commit-pr-authoring` (rlaope/oh-my-hermes, MIT). See `../THIRD_PARTY.md`.

@@ -20,6 +20,12 @@ The files in this pack adapt text and code from the projects below. Each row giv
 | `modules/pr-ready.md` | `pr-ready`, [OutThisLife/brooklyn-skills](https://github.com/OutThisLife/brooklyn-skills) | `99fc2b78d9aa`, 2026-11-19 | MIT | The two blockers and the loop, cut down to the general rules. The notes tied to one toolchain are removed. |
 | `modules/manual-steps.md` | `wizard`, mattpocock/skills | `6f7f7831a625`, 2026-11-25 | MIT | The four steps, shortened. The line that commits a repeatable script is replaced. |
 | `scripts/wizard.template.sh` | `wizard`, mattpocock/skills | `6f7f7831a625`, 2026-11-25 | MIT | The whole script, unchanged. |
+| `modules/pr-body.md` | `omh-commit-pr-authoring`, [rlaope/oh-my-hermes](https://github.com/rlaope/oh-my-hermes) | `62f7cbd3eda8`, 2026-12-04 | MIT | From `references/commit-and-pr-conventions.md`: the repo template, and naming only the checks that ran, with the others on their own line, reworded. |
+| `modules/prototype.md` | `omh-decision-prototype`, [rlaope/oh-my-hermes](https://github.com/rlaope/oh-my-hermes) | `62f7cbd3eda8`, 2026-12-04 | MIT | The observation that would rule out the favored option, the budget and the inconclusive result, variants that differ in structure, faked writes, and the limits of the verdict, from `SKILL.md` and `references/artifact-shapes.md`, reworded. |
+| `modules/tasks.md` | `ulw-plan`, `omh-plan`, `ulw-work`, [rlaope/oh-my-hermes](https://github.com/rlaope/oh-my-hermes) | `62f7cbd3eda8`, 2026-12-04 | MIT | The target state mapped to tasks and scenarios (`ulw-plan`), the review focus and the proportion check (`omh-plan`), and disjoint write scopes with a final checking task (`references/dependency-topology.md` of `ulw-work`), reworded. Planning the full target state when the user asked for less is not included. |
+| `modules/handoff.md` | `ulw-work`, [rlaope/oh-my-hermes](https://github.com/rlaope/oh-my-hermes) | `62f7cbd3eda8`, 2026-12-04 | MIT | The order of a handoff for one piece of a split task (task, deliverable, scope, check, stop state), from `references/dependency-topology.md`, reworded. |
+| `modules/interview.md` | `ulw-interview`, `omh-adversarial-consensus`, [rlaope/oh-my-hermes](https://github.com/rlaope/oh-my-hermes) | `62f7cbd3eda8`, 2026-12-04 | MIT | The ten categories marked before asking, from `references/ambiguity-taxonomy.md` of `ulw-interview`; the attack from several angles and the conceded objection struck out, from `references/consensus-protocol.md` of `omh-adversarial-consensus`. Reworded; the separate agents and the rounds between them are not included. |
+| `modules/new-repo.md` | `omh-idea-to-deploy`, [rlaope/oh-my-hermes](https://github.com/rlaope/oh-my-hermes) | `62f7cbd3eda8`, 2026-12-04 | MIT | From `references/project-bootstrap.md`: the order of the files, the check of each step, and one source for the commands, reworded and shortened. The automatic first commit and the `docs/` seed are not included. |
 
 The pstack copy that was read is the installed plugin at version 0.15.48, which does not record its commit.
 
@@ -34,6 +40,7 @@ The pstack copy that was read is the installed plugin at version 0.15.48, which 
 - OutThisLife/brooklyn-skills: Copyright (c) 2026 Brooklyn Nicholson. `licenses/MIT-brooklyn-skills.txt`
 - getsentry/skills: Copyright 2025 Functional Software, Inc. dba Sentry. `licenses/Apache-2.0-getsentry-skills.txt`
 - jaredpalmer/kev: see the license file. `licenses/Apache-2.0-kev.txt`
+- rlaope/oh-my-hermes: Copyright (c) 2026 oh-my-hermes contributors. `licenses/MIT-rlaope-oh-my-hermes.txt`
 
 The files adapted from Apache-2.0 sources are modified. The last line of each of those files says what changed.
 

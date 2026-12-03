@@ -3,7 +3,7 @@
 [![tests](https://github.com/MauroProto/mstack/actions/workflows/tests.yml/badge.svg)](https://github.com/MauroProto/mstack/actions/workflows/tests.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Nine packs of skills for coding agents, in one plugin: 177 skills in all. It works in Claude Code, Codex, Cursor, Droid, Gemini CLI, Antigravity, and opencode.
+Nine packs of skills for coding agents, in one plugin: 188 skills in all. It works in Claude Code, Codex, Cursor, Droid, Gemini CLI, Antigravity, and opencode.
 
 The base is always on: eight rules for coding work, loaded at the start of every session. The agent opens the other packs by itself when the task calls for one. A change that touches login opens `security`, a new component opens `design`, a vague request opens `plan`. Inside a pack it reads a short index and then only the skill that matches, so the rest costs no context.
 
@@ -63,15 +63,15 @@ Checked in Claude Code with six requests that name no skill. A file download beh
 
 | Pack | Use it for | Skills inside |
 |---|---|---|
-| [`mstack`](skills/mstack/SKILL.md) | The base. Eight rules for coding work, and modules for debugging, tests, code shape, change impact, measuring, closing and review, a second review with fresh context, work of many steps, a verification skill for your project, cleanup, research, and prose; guides for repairing git state, native debugging, and Rust | 31 |
-| [`plan`](skills/plan/SKILL.md) | Interviewing a plan, sharpening a request, prototypes, product and scope choices, splitting work into tasks, handoffs, pull requests, releases and rollback, and store releases of mobile apps | 12 |
-| [`architect`](skills/architect/SKILL.md) | Module design, package boundaries, the domain model, state models, simplification, retries, and shared state; backend contracts, database locks and migrations, data pipelines, and infrastructure-as-code changes | 28 |
+| [`mstack`](skills/mstack/SKILL.md) | The base. Eight rules for coding work, and modules for debugging, production outages, tests, code shape, change impact, measuring, closing and review, a second review with fresh context, work of many steps, a verification skill for your project, cleanup, research, and prose; guides for repairing git state, native debugging, and Rust | 32 |
+| [`plan`](skills/plan/SKILL.md) | Interviewing a plan, sharpening a request, prototypes, product and scope choices, splitting work into tasks, handoffs, setting up a new repository, pull requests, releases and rollback, and store releases of mobile apps | 13 |
+| [`architect`](skills/architect/SKILL.md) | Module design, package boundaries, the domain model, state models, simplification, retries, shared state, and calls to an LLM provider; backend contracts, database locks and migrations, data pipelines, and infrastructure-as-code changes | 29 |
 | [`security`](skills/security/SKILL.md) | A review in four steps (security model, discovery, verification, fix), dependency alerts, auditing a skill or an MCP server, incidents, data that leaves the team, and references by class of bug and by framework | 23 |
-| [`design`](skills/design/SKILL.md) | Typography, color, layout, motion, accessibility, interface copy, gestures, mobile web, building from a design, and reviewing an interface | 47 |
+| [`design`](skills/design/SKILL.md) | Typography, color, layout, motion, accessibility, interface copy, forms and dialogs, component state, gestures, mobile web and phone layouts, terminal interfaces, building from a design, and reviewing an interface | 51 |
 | [`motion`](skills/motion/SKILL.md) | Device frames, product photos and films of software rendered to MP4, ffmpeg cuts, shot direction, breaking down a reference video, and a full production method for videos made from a brief | 16 |
-| [`ml`](skills/ml/SKILL.md) | Experiment rigor (splits without leaks, baselines, seeds), statistics, Bayesian models, forecasting backtests, fine-tuning language and embedding models, GPU memory, evaluation logs, and compressing and serving models | 15 |
-| [`games`](skills/games/SKILL.md) | Game AI research: turning a game into a fast simulator, a replay viewer built from its own assets, and training an agent to play it under a budget; sprite sheets cut into aligned frames | 2 |
-| [`learn`](skills/learn/SKILL.md) | A guided tutoring session, a course over several sessions, and tracing a value through a codebase | 3 |
+| [`ml`](skills/ml/SKILL.md) | Experiment rigor (splits without leaks, baselines, seeds), analyzing a table, statistics, Bayesian models, forecasting backtests, deciding whether to fine-tune and fine-tuning language and embedding models, GPU memory, evaluation logs, and compressing and serving models | 17 |
+| [`games`](skills/games/SKILL.md) | Game AI research: turning a game into a fast simulator, a replay viewer built from its own assets, and training an agent to play it under a budget; sprite sheets cut into aligned frames; checking that a browser game is playable | 3 |
+| [`learn`](skills/learn/SKILL.md) | A guided tutoring session, a course over several sessions, tracing a value through a codebase, and explaining a paper section by section | 4 |
 
 ## How it is built
 

@@ -51,7 +51,7 @@ class SkillFile(unittest.TestCase):
 
     def test_every_module_it_names_exists(self):
         named = re.findall(r"`(modules/[\w-]+\.md)`", SKILL)
-        self.assertEqual(len(named), 15)
+        self.assertEqual(len(named), 16)
         for relative in named:
             self.assertTrue((BASE / relative).is_file(), relative)
 
@@ -70,7 +70,7 @@ class ModuleFiles(unittest.TestCase):
             for relative in re.findall(r"(\.\./[\w./-]+\.\w+)", text):
                 self.assertTrue((MODULES / relative).resolve().is_file(), f"{module.name}: {relative}")
             for sibling in re.findall(r"`([\w-]+\.md)`", text):
-                if sibling not in ("AGENTS.md", "CLAUDE.md", "CONSTRAINTS.md"):
+                if sibling not in ("AGENTS.md", "CLAUDE.md", "GEMINI.md", "CONSTRAINTS.md"):
                     self.assertTrue((MODULES / sibling).is_file(), f"{module.name}: {sibling}")
 
     def test_nothing_orders_what_the_rules_forbid(self):

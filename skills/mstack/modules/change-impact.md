@@ -42,7 +42,9 @@ Additions go first. A drop or a rename goes last and alone. Run the down migrati
 1. Read the changelog for the whole range between the two versions, not only the version number. For a major version, read the migration notes.
 2. Upgrade one dependency per change, or one group that has to move together. When a bulk upgrade breaks the build, you cannot tell which package did it.
 3. Run the suite before and after. If the tests barely cover what the dependency does, that gap is the finding: add a test first.
-4. Read the lockfile diff, including the indirect packages it pulls in. Never edit the lockfile by hand.
+4. Read the lockfile diff, including the indirect packages it pulls in. Never edit the lockfile by hand. The lockfile changes in the same commit as the manifest, regenerated with the project's own package manager and version.
+5. Read the license file at the new version, not the package metadata, which lags. A move from a permissive license to copyleft, to source-available, or to a new attribution duty is the user's decision. New indirect packages show only in the lockfile: check theirs too.
+6. For each breaking change in the range, list the call sites in this repo with `path:line`, or the search you ran and its empty result. Also look for what the migration notes do not say: a different default, a changed error type, a changed ordering. Those pass the type checker and fail in production.
 
 ## Rate the change
 
@@ -68,4 +70,4 @@ Strong tests lower the likelihood and raise the confidence. They never lower the
 - **Before merging.** The cheapest test or repro that catches the real bug, including the script you wrote.
 
 ---
-Adapted from `blast-radius` (pstack, MIT). The rating table is adapted from `assess-patch-risk` (openai/codex-security, Apache-2.0); it is shortened and reworded here. The schema sequence and the upgrade steps are adapted from `deprecation-and-migration` and `code-review-and-quality` (addyosmani/agent-skills, MIT). See `../THIRD_PARTY.md`.
+Adapted from `blast-radius` (pstack, MIT). The rating table is adapted from `assess-patch-risk` (openai/codex-security, Apache-2.0); it is shortened and reworded here. The schema sequence and the upgrade steps are adapted from `deprecation-and-migration` and `code-review-and-quality` (addyosmani/agent-skills, MIT). The license check, the lockfile rules, and the table of breaking changes are adapted from `omh-refactor-plan` (rlaope/oh-my-hermes, MIT). See `../THIRD_PARTY.md`.

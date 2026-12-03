@@ -12,6 +12,8 @@ For passing work to another agent or to a later session. The reader starts with 
 - **Constraints, non-goals, and the condition that means done.**
 - **First action**: the one thing to do on arrival.
 
+When the handoff gives one piece of a split task to another agent, write it in this order: the task in one sentence; the exact deliverable; the scope, with the paths it may read and write and what it must not change; the check, a literal command with a pass or fail result; and the state in which the work stops. Anything it needs from another piece is written into the text, since a dependency between pieces orders them but does not pass results.
+
 ## Rules
 
 - Point to what already exists (a spec, an issue, a commit, a diff) by URL or name. Do not copy its content.
@@ -21,4 +23,4 @@ For passing work to another agent or to a later session. The reader starts with 
 - Save it outside the workspace (the OS temp directory) or give it in the reply, as the user prefers. Do not add it to the repo.
 
 ---
-Adapted from `handoff` (mattpocock/skills, MIT) and `handoff` (openclaw/agent-skills, MIT). The exact revision, what was verified, and the first action are added. See `../THIRD_PARTY.md`.
+Adapted from `handoff` (mattpocock/skills, MIT) and `handoff` (openclaw/agent-skills, MIT). The exact revision, what was verified, and the first action are added. The order for one piece of a split task is adapted from `ulw-work` (rlaope/oh-my-hermes, MIT). See `../THIRD_PARTY.md`.

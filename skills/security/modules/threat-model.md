@@ -9,6 +9,7 @@ Give the model in the chat. Save it as `THREAT_MODEL.md` only when the user asks
 - **System.** What it does, who uses it, how it is deployed and exposed. Keep production apart from admin and release workflows and from tests and examples.
 - **Assets.** The data, identities, privileges, and integrity guarantees worth protecting.
 - **Boundaries.** For each: who is on each side, what data or authority crosses, and the control that enforces it, with the file and line.
+- **The state of each control**: in place, planned, or not verified. Not verified is the default: a diagram that shows a control is not the control. Only configuration you read or a security test that passes moves it to in place. Name the test, and what it observes failing when the control is removed; a test that still passes with the control deleted tests nothing.
 - **Attackers.** What each one starts with (anonymous, a signed-in user of another tenant, a contributor who can open a pull request) and what they do not have.
 - **Invariants.** Properties that must always hold: tenant isolation, authorization before mutation, bounded parsing, failing closed.
 - **Assumptions and open questions.** What you were told and could not check in the code.
@@ -40,4 +41,4 @@ When the owner is there, ask in this order, one question at a time, and ground e
 Review the model when permissions, boundaries, or the deployment change.
 
 ---
-Adapted from `threat-model` and its reference, and the policy sections of `define-security-policy` (openai/codex-security, Apache-2.0), and from `threat-model` (anthropics/defending-code-reference-harness, Apache-2.0): the litmus test and the four questions, which are Shostack's. Shortened and reworded; the caches, schemas, scan artifacts, and reviewers are removed, and the destination file is changed. See `../THIRD_PARTY.md`.
+Adapted from `threat-model` and its reference, and the policy sections of `define-security-policy` (openai/codex-security, Apache-2.0), and from `threat-model` (anthropics/defending-code-reference-harness, Apache-2.0): the litmus test and the four questions, which are Shostack's. Shortened and reworded; the caches, schemas, scan artifacts, and reviewers are removed, and the destination file is changed. The state of each control and its test are adapted from `references/threat-model-method.md` of `omh-application-threat-model` (rlaope/oh-my-hermes, MIT). See `../THIRD_PARTY.md`.

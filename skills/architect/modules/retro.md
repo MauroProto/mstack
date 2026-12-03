@@ -2,7 +2,7 @@
 
 On request. Review one session and propose changes to the agent's environment so that the next run goes better. You propose; the user decides what gets applied.
 
-Read the primary source: the transcript or logs of the session the user names, or the current one. Look for candidates in seven categories, each with the moment in the session that shows it.
+Read the primary source: the transcript or logs of the session the user names, or the current one. Look for candidates in eight categories, each with the moment in the session that shows it.
 
 | Category | Look for | Evidence |
 |---|---|---|
@@ -13,6 +13,7 @@ Read the primary source: the transcript or logs of the session the user names, o
 | Tool cost | An expensive call that could be cheaper, a tool with wasteful output | A call that returned far more than was used |
 | Instructions that change nothing | Lines the agent would follow anyway, or never follows | Behavior is the same with and without them |
 | Access to information | Logs, a read-only view of a service, a doc the agent could not reach | A decision made without a fact that existed |
+| A stuck run | A loop, a drift from the goal, a turn that ends silently | The same call repeated unchanged after an error; the goal changing right after a compaction of the context; a turn that ends with no message after a tool result; a background process nobody waited for |
 
 Two rules:
 
@@ -22,4 +23,4 @@ Two rules:
 Present the candidates in order of what they cost during the session. For each: the evidence, the change, and where it would live.
 
 ---
-Adapted from `retro` (mattpocock/skills, MIT). The call to another skill and the split between an implementing agent and a reviewing agent are removed. See `../THIRD_PARTY.md`.
+Adapted from `retro` (mattpocock/skills, MIT). The call to another skill and the split between an implementing agent and a reviewing agent are removed. The row on a stuck run is adapted from `omh-agent-debug` (rlaope/oh-my-hermes, MIT). See `../THIRD_PARTY.md`.

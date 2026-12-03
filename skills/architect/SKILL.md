@@ -1,6 +1,6 @@
 ---
 name: architect
-description: Structure of a codebase. Open it without being asked when a change adds a module or an interface, crosses packages, or involves retries, concurrency, or shared state. Use to design or restructure modules and their interfaces, enforce boundaries between packages in a TypeScript monorepo, build the domain glossary and record decisions, find what to remove from a codebase, design operations that can be retried or that share state between concurrent actors, stop a mistake that agents keep repeating in a repo, or review a session to improve the agent's environment. Also holds guides for backend contracts (auth, errors, webhooks, queues), locks and migrations in PostgreSQL and MySQL, data pipelines, infrastructure-as-code changes, Supabase, Postgres table design, Vercel AI SDK, Cloudflare Workers, Wrangler and Durable Objects, Vercel cost audits, and evals for LLM products.
+description: Structure of a codebase. Open it without being asked when a change adds a module or an interface, crosses packages, or involves retries, concurrency, or shared state. Use to design or restructure modules and their interfaces, enforce boundaries between packages in a TypeScript monorepo, build the domain glossary and record decisions, find what to remove from a codebase, design operations that can be retried or that share state between concurrent actors, stop a mistake that agents keep repeating in a repo, review a session to improve the agent's environment, or structure the calls an app makes to an LLM provider. Also holds guides for backend contracts (auth, errors, webhooks, queues), locks and migrations in PostgreSQL and MySQL, data pipelines, infrastructure-as-code changes, Supabase, Postgres table design, Vercel AI SDK, Cloudflare Workers, Wrangler and Durable Objects, Vercel cost audits, and evals for LLM products.
 ---
 
 # architect
@@ -17,6 +17,7 @@ Read the one module that matches the request.
 | The same class of agent mistake for the second time, on request | `modules/repeated-mistakes.md` |
 | "Can it get into a bad state?", a flow or protocol with states, a bug shown as a path, on request | `modules/state-models.md` |
 | "Retro", a review of a session to improve how agents work in the repo | `modules/retro.md` |
+| Code that calls an LLM provider: the client, retries, structured output, prompts, streams | `modules/llm-calls.md` |
 
 For the shape of new code inside one module (data before logic, parsing at the boundary, impossible states), see `code-shape.md` in the base.
 

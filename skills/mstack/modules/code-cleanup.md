@@ -44,14 +44,16 @@ if (event.key === "Escape") close()
 - A comment that says why, in three lines at most: a browser bug and the browser, a trade-off, a link to the spec or the test that pins the behavior.
 - Documentation on public fields and exports. Make it say more. Do not delete it.
 - What each caller relies on. When you replace local code with a shared helper, check that the helper keeps the same precedence and accepts the same categories.
+- A symbol with no caller in the repo can still be in use. Before you delete it, rule out a public export of a published package, an entry point or a plugin registered in the manifest, a lookup by name (grep the name as a string too), a name a framework finds on its own (routes, fixtures, models, signal handlers), and callers in another repository.
+- An error the code swallows. Changing it changes what callers receive, so a cleanup reports it and leaves it.
 
 ## Steps
 
-1. List what you will change, by file, before you touch anything.
-2. Make the changes.
+1. List what you will change, by file, before you touch anything. A detector such as `knip` or `vulture` gives candidates, not verdicts: check each one as above.
+2. Make the changes. For a large cleanup, name first the check that goes red if each file's behavior changes, and write one where none exists. Then make one kind of change per pass, in this order: dead code, then duplicates, then names. Run the checks after each pass, and do not start the next one on a red check.
 3. Run the repo's own lint, format, type check, and the tests for what you touched. Check the exit codes.
 4. Read the diff once more. Revert any change that does not make the code easier to read.
 5. If one pattern showed up in three or more files, propose a lint rule for it.
 
 ---
-Adapted from `ui-sdk-unslop` (vercel-labs/ui, Apache-2.0). Changes: the rules tied to that repository's lint scripts and conventions are removed, and the run-time check before deleting a guard is added. The scope, the compatibility pattern, and the check on shared helpers are adapted, with permission, from the `simplify` skill of Factory's Droid CLI. See `../THIRD_PARTY.md`.
+Adapted from `ui-sdk-unslop` (vercel-labs/ui, Apache-2.0). Changes: the rules tied to that repository's lint scripts and conventions are removed, and the run-time check before deleting a guard is added. The scope, the compatibility pattern, and the check on shared helpers are adapted, with permission, from the `simplify` skill of Factory's Droid CLI. The checks before deleting a symbol with no caller and the passes for a large cleanup are adapted from `omh-ai-slop-cleaner` (rlaope/oh-my-hermes, MIT). See `../THIRD_PARTY.md`.

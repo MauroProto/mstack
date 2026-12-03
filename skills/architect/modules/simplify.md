@@ -11,7 +11,7 @@ Focused scope covers the subsystem the user named, thoroughly, before looking ou
 
 ## Where to start
 
-Start with the files that change most: `git log --since="6 months ago" --name-only --pretty=format: | sort | uniq -c | sort -rn | head -30`. Complexity in a file nobody touches costs little. Complexity in a file edited every week is paid every week.
+Start with the files that change most: `git log --since="6 months ago" --name-only --pretty=format: | sort | uniq -c | sort -rn | head -30`. Complexity in a file nobody touches costs little. Complexity in a file edited every week is paid every week. Drop lockfiles, changelogs, snapshots, generated files, and files that no longer exist from the count. A file that changes often, is large, and has few tests is where to look first.
 
 ## Map the contract first
 
@@ -39,5 +39,7 @@ Net effect:   concepts removed, minus the machinery the change adds
 
 A candidate whose net effect is zero or negative is dropped. Report what you did not inspect as a blind spot.
 
+In Survey mode, grade each candidate by severity (critical: a live correctness or security risk; high: it costs every change in the area; medium: some changes; low: contained) and by effort (S: one bounded change; M: a few files and one review; L: a change in phases). Report the top fixes by severity, the quick wins (medium or higher, effort S), and a short list of what looks bad and is fine, such as a deliberate duplicate or a documented workaround, with the reason. Give each row an id made of the path and a short slug. When the user runs the survey again over a saved list, mark each old row as resolved, still open, or changed, before you add new rows.
+
 ---
-Adapted from `simplify-codebase` (tt-a1i/archify, MIT, the skill's own license). The two modes, the contract map, and the proof record are shortened; its reference files are not included. Starting from the files that change most is new. See `../THIRD_PARTY.md`.
+Adapted from `simplify-codebase` (tt-a1i/archify, MIT, the skill's own license). The two modes, the contract map, and the proof record are shortened; its reference files are not included. Starting from the files that change most is new. The filtered count of changes, the grades, the quick wins, the list of what is fine, and the comparison with an earlier survey are adapted from `omh-tech-debt-audit` (rlaope/oh-my-hermes, MIT). See `../THIRD_PARTY.md`.

@@ -1,16 +1,17 @@
 ---
 name: games
-description: Game AI research. Open it without being asked when the work turns a game into a reinforcement-learning environment, builds a fast simulator or a replay viewer for one, or trains an agent to play it, or turns sprite sheets into animation frames. Use to decompile or wrap a game into a simulator, verify it visually against the real game, benchmark training speed, bootstrap a policy from scripted teachers, and run a research loop under a budget or toward a target score.
+description: Game AI research. Open it without being asked when the work turns a game into a reinforcement-learning environment, builds a fast simulator or a replay viewer for one, or trains an agent to play it, or turns sprite sheets into animation frames, or before saying a browser game works. Use to decompile or wrap a game into a simulator, verify it visually against the real game, benchmark training speed, bootstrap a policy from scripted teachers, and run a research loop under a budget or toward a target score.
 ---
 
 # games
 
-Two guides. `game-autoresearch` is copied whole: follow it as written, it is a complete workflow with its own rules.
+Two guides and one module. `game-autoresearch` is copied whole: follow it as written, it is a complete workflow with its own rules.
 
 | Signal in the request or the repo | Read |
 |---|---|
 | Turning a game into an RL environment; a fast simulator; a replay viewer built from the game's own assets; training an agent to play; an autonomous research campaign on a game | `guides/game-autoresearch/GUIDE.md` |
 | Character sprite sheets from an image model, cut into aligned frames of equal size | `guides/sprite-forge/GUIDE.md` |
+| Before saying a browser game or an interactive scene works | `modules/playable.md` |
 
 The files of `game-autoresearch`, by phase:
 

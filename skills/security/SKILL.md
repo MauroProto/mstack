@@ -13,7 +13,7 @@ A full review follows four steps in order: the security model, discovery, verifi
 | Looking for vulnerabilities in a repo, in paths, or in a diff | `modules/discovery.md` |
 | A finding from a scanner, an advisory, a report, or your own review, before calling it real | `modules/verify-finding.md` |
 | Fixing a vulnerability, or checking that a fix works | `modules/fix-and-prove.md` |
-| A dependency alert, a new package, install scripts | `modules/dependencies.md` |
+| A dependency alert, a new package or its license, install scripts | `modules/dependencies.md` |
 | A skill, a plugin, or an MCP server, before installing or using it | `modules/skill-audit.md` |
 | A command that changes a cloud account, a cluster, a database, or a deployment | `modules/infra-commands.md` |
 | Making a private repo public | `modules/publishing-a-repo.md` |

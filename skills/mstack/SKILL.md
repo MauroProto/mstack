@@ -1,6 +1,6 @@
 ---
 name: mstack
-description: Engineering base. Eight rules for coding work, and one module each for shaping new code, debugging a failure, writing or changing tests, judging what a change could break, working through a migration or a sweep of many steps, measuring performance or an eval, checking work or answering a review before calling it done, getting a second review with fresh context, writing a verification skill for a project, cleaning up code, researching an API or a past decision, writing docs or commit messages, auditing always-loaded context, TypeScript, and Swift. Use when the task is any of these, or when the user says mstack. Also holds guides for repairing git state, debugging native binaries, Rust, geospatial overlays, Playwright CLI, agent-desktop, Obsidian, Defuddle, Knap, and PDFx.
+description: Engineering base. Eight rules for coding work, and one module each for shaping new code, debugging a failure, handling a production outage, writing or changing tests, judging what a change could break, working through a migration or a sweep of many steps, measuring performance or an eval, checking work or answering a review before calling it done, getting a second review with fresh context, writing a verification skill for a project, cleaning up code, researching an API or a past decision, writing docs or commit messages, auditing always-loaded context, TypeScript, and Swift. Use when the task is any of these, or when the user says mstack. Also holds guides for repairing git state, debugging native binaries, Rust, geospatial overlays, Playwright CLI, agent-desktop, Obsidian, Defuddle, Knap, and PDFx.
 ---
 
 # mstack
@@ -26,6 +26,7 @@ Paths are relative to this file.
 |---|---|
 | Writing new logic with state, branches, or outside data; designing a type or a signature; replacing an internal API | `modules/code-shape.md` |
 | Something is broken, failing, flaky, or slow and the cause is unknown | `modules/debugging.md` |
+| Production is down, wrong, or degraded right now | `modules/outage.md` |
 | Writing or changing a test, or fixing a bug that has a cheap test path | `modules/testing.md` |
 | "What could this break", a diff you do not trust, a changed contract, a schema migration, or a dependency upgrade | `modules/change-impact.md` |
 | A sweep, a migration, a rewrite in phases, or the same edit across many files | `modules/long-work.md` |
@@ -36,7 +37,7 @@ Paths are relative to this file.
 | Asked to clean up code or trim comments | `modules/code-cleanup.md` |
 | Asked to research or look something up, or to explain why code is the way it is | `modules/research.md` |
 | Writing docs, a README, a PR description, or a commit message | `modules/prose.md` |
-| Asked to audit what the agent loads in every session | `modules/context-audit.md` |
+| Asked to audit what the agent loads in every session, or to write `AGENTS.md`, `CLAUDE.md`, or a rules file | `modules/context-audit.md` |
 | Editing a `.ts` or `.tsx` file | `modules/typescript.md` |
 | Writing, reviewing, or migrating Swift | `modules/swift.md` |
 

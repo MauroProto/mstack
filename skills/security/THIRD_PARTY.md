@@ -14,6 +14,9 @@ The modules in this pack adapt text from the projects below. Each row gives the 
 | `modules/infra-commands.md` | `gcloud`, [google/skills](https://github.com/google/skills) | `10c799ee69bc`, 2026-11-27 | Apache-2.0 | The procedure only, rewritten for any CLI. |
 | `modules/incidents.md` | `dnr-hunt`, `dnr-respond`, anthropics/defending-code-reference-harness | `d3bea6b5793b`, 2026-08-06 | Apache-2.0 | The hard rules, reworded. The practice environment and its files are removed. The steps for a leaked credential are new. |
 | `modules/owasp-reference.md` | `owasp-security`, [agamm/claude-code-owasp](https://github.com/agamm/claude-code-owasp) | `1ae29cb22518`, 2026-11-03 | MIT | The two Top 10 lists for 2026 and the ASVS 5.0 requirements. Level 3 is labeled as a partial selection, and two pointers to a file that is not included are removed. |
+| `modules/incidents.md` | `omh-security-event-response`, `omh-security-safety-review`, [rlaope/oh-my-hermes](https://github.com/rlaope/oh-my-hermes) | `62f7cbd3eda8`, 2026-12-04 | MIT | From `references/event-containment-order.md`: compromised or contained, the order of rotation, revocation proven by a refused call, persistence, and history rewritten only after the rotation (`references/event-containment-order.md` of `omh-security-event-response`); the planned rotation and its overlap window (`references/credential-rotation.md` of `omh-security-safety-review`). Reworded. |
+| `modules/threat-model.md` | `omh-application-threat-model`, [rlaope/oh-my-hermes](https://github.com/rlaope/oh-my-hermes) | `62f7cbd3eda8`, 2026-12-04 | MIT | From `references/threat-model-method.md`: the state of each control and the test that fails when the control is removed, reworded. |
+| `modules/dependencies.md` | `omh-security-event-response`, [rlaope/oh-my-hermes](https://github.com/rlaope/oh-my-hermes) | `62f7cbd3eda8`, 2026-12-04 | MIT | The license table and the verdict, from `references/event-containment-order.md`, reworded. |
 
 `modules/publishing-a-repo.md` and `modules/llm-apps.md` were written for mstack.
 
@@ -23,6 +26,7 @@ The modules in this pack adapt text from the projects below. Each row gives the 
 - anthropics/defending-code-reference-harness: Copyright 2026 Anthropic PBC. `licenses/Apache-2.0-anthropics-defending-code-reference-harness.txt`
 - google/skills: see the license file. `licenses/Apache-2.0-google-skills.txt`
 - agamm/claude-code-owasp: Copyright (c) 2026. `licenses/MIT-claude-code-owasp.txt`
+- rlaope/oh-my-hermes: Copyright (c) 2026 oh-my-hermes contributors. `licenses/MIT-rlaope-oh-my-hermes.txt`
 
 The files adapted from Apache-2.0 sources are modified. The last line of each of those files says what changed.
 
