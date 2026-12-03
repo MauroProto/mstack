@@ -50,6 +50,12 @@ run() {
   "$@" </dev/null >/dev/null 2>&1
 }
 
+run_yes() { # for a command that asks one confirmation and has no flag to skip it
+  echo "    $*"
+  [ "$dry" -eq 1 ] && return 0
+  printf 'Y\n' | "$@" >/dev/null 2>&1
+}
+
 report() { # report <tool> <status>
   if [ "$2" -eq 0 ]; then done_list="$done_list $1"; else failed_list="$failed_list $1"; fi
 }
@@ -92,7 +98,7 @@ do_gemini() {
     run gemini extensions uninstall mstack
     return 0
   fi
-  run gemini extensions install "$URL" --consent --auto-update || run gemini extensions update mstack
+  run gemini extensions install "$URL" --consent --auto-update || run_yes gemini extensions update mstack
 }
 
 do_antigravity() {
