@@ -281,4 +281,4 @@ Use when: two image cards are dragged into each other (compare, merge, combine).
 - Move, bend and melt physics knobs (springiness, wobble, bow, content bend, reach, marbling and more).
 - Core customization: rebuild the liquid's SVG filter chain with the agent.
 
-Tune it visually in the Studio at https://libraries.dev/studio, or install the Pro skill.
+Tune it visually in the Studio at https://libraries.dev/studio.

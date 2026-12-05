@@ -19,7 +19,7 @@ mstack has one skill for each subject. When the work shows a signal below, open 
 | The request is vague or larger than a few steps; a plan or an idea to question; a product or scope tradeoff; work to split into tasks or hand to another session; a pull request to write or get ready; a release | `plan` |
 | A new module or interface; a change that crosses packages; the terms of the domain; retries, concurrency, or state that several actors write; an API, a queue, a database lock or migration, a data pipeline, an infrastructure-as-code change; code that calls an LLM provider; "simplify this codebase" | `architect` |
 | Login, sessions, permissions, tokens, or secrets; user input that reaches SQL, a shell, HTML, or a file path; uploads; webhooks; a new or flagged dependency; a command against a cloud account or a production database; a skill or an MCP server to install; data about to leave the team | `security` |
-| Any user interface: a component, a page, styles, layout, animation, accessibility, interface copy | `design` |
+| Any user interface: a component, a page, styles, layout, animation, accessibility, interface copy. Also a report, a slide deck, a social card, or a chart or table of data | `design` |
 | A video, a product film, a device frame, motion graphics | `motion` |
 | A data split, a model to train or evaluate, a table of data to analyze, a statistical test, a fine-tune, GPU memory, compressing or serving a model | `ml` |
 | A game to turn into an RL environment, a game simulator or replay viewer, an agent that learns to play a game, sprite sheets for a game, a browser game to check before calling it done | `games` |

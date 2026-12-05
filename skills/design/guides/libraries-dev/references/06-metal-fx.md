@@ -259,4 +259,4 @@ const reduce = typeof window !== 'undefined' && window.matchMedia('(prefers-redu
 - Engine-wide tuning: glow intensity and timing, cursor bend strength and reach, cursor reflection distance and falloff.
 - React Native and SwiftUI snippets generated from the same tuned values.
 
-Tune it visually in the Studio at https://libraries.dev/studio, or install the Pro skill.
+Tune it visually in the Studio at https://libraries.dev/studio.

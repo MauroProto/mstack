@@ -1,11 +1,11 @@
 ---
 name: mobile-native
-description: Make a web app feel native on a phone — the small CSS and meta-tag fixes that separate "a website in a browser" from something that feels installed. Covers sticky hover states, tap highlight flashes, the 100vh bug, inputs that zoom the page, laggy taps, pull-to-refresh hijacking scroll, content under the notch, long-press selecting button text, carousels that scroll the wrong way, mismatched status bars, and the rule that you test on real hardware. Use when a web app is being built for or reviewed on mobile, when something "works in Chrome but feels wrong on my phone", when building a PWA, a bottom sheet, a carousel, a full-screen layout, or any touch interaction. For motion itself use animate; for React Native use animate-expo.
+description: Make a web app feel native on a phone — the small CSS and meta-tag fixes that separate "a website in a browser" from something that feels installed. Covers sticky hover states, tap highlight flashes, the 100vh bug, inputs that zoom the page, laggy taps, pull-to-refresh hijacking scroll, content under the notch, long-press selecting button text, carousels that scroll the wrong way, mismatched status bars, and the rule that you test on real hardware. Use when a web app is being built for or reviewed on mobile, when something "works in Chrome but feels wrong on my phone", when building a PWA, a bottom sheet, a carousel, a full-screen layout, or any touch interaction. For motion itself use better-motion; for React Native use animate-expo.
 ---
 
 # Feeling Native On Mobile
 
-A fix-it skill. It does ONE thing: take a web app that feels like a website on a phone and remove, one by one, the tells that give it away. It does not design motion (that's `animate`), review motion (that's `review-animations`), or build for React Native (that's `animate-expo`). The rules here are about the platform layer — viewport, touch, scroll, safe areas, the browser chrome — where a handful of lines decide whether the app feels installed or embedded.
+A fix-it skill. It does ONE thing: take a web app that feels like a website on a phone and remove, one by one, the tells that give it away. It does not design or review motion (that's `better-motion`), or build for React Native (that's `animate-expo`). The rules here are about the platform layer — viewport, touch, scroll, safe areas, the browser chrome — where a handful of lines decide whether the app feels installed or embedded.
 
 ## Operating Posture
 
@@ -133,11 +133,13 @@ button, a, [role="button"], .tappable {
 }
 ```
 
-Keep press feedback at 100–160ms and `ease-out`. If the codebase uses the `animate` skill's tokens, use them; don't fork a new curve.
+Keep press feedback at 100–160ms and `ease-out`. If the codebase already has motion tokens, use them; don't fork a new curve.
 
 ### 6. Pull-to-refresh hijacks scroll
 
 Scrolling past the top of the page triggers pull-to-refresh on Android Chrome and the whole-page rubber band on iOS. Fine on a document. Wrong in an app with its own scroll containers, a drawer the user drags down, or a canvas.
+
+In an app that never scrolls as a document, such as a map, a canvas, or a fixed shell, turn it off at the root:
 
 ```css
 html, body {
@@ -145,7 +147,7 @@ html, body {
 }
 ```
 
-Then, on any inner scrollable — a sheet's content, a chat list, a sidebar — stop scroll from chaining to the page when it hits the end:
+In every other app, leave the root alone. On any inner scrollable — a sheet's content, a chat list, a sidebar — stop scroll from chaining to the page when it hits the end:
 
 ```css
 .sheet-content {
@@ -154,7 +156,7 @@ Then, on any inner scrollable — a sheet's content, a chat list, a sidebar — 
 }
 ```
 
-`contain` keeps the container's own bounce (which feels native) but stops the page behind it from moving. Use `none` on the root, `contain` on children. Never reach for a `touchmove` + `preventDefault()` listener for this — it blocks scrolling entirely and makes the listener non-passive, which costs frames.
+`contain` keeps the container's own bounce (which feels native) but stops the page behind it from moving. `contain` on the scroll containers is the default; `none` on the root is only for the app that never scrolls as a document. Never reach for a `touchmove` + `preventDefault()` listener for this — it blocks scrolling entirely and makes the listener non-passive, which costs frames.
 
 ### 7. Content stops at the notch
 
@@ -249,7 +251,6 @@ When starting a mobile-facing app, this is the floor. Ship it before the first c
 html {
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%; /* no font inflation in landscape */
-  overscroll-behavior: none;
 }
 
 input, textarea, select {
@@ -260,17 +261,12 @@ button, a, [role="button"] {
   touch-action: manipulation;
 }
 
-button, [role="button"] {
-  user-select: none;
-  -webkit-user-select: none;
-}
-
 @media (hover: hover) and (pointer: fine) {
   /* all :hover rules live here */
 }
 ```
 
-`interactive-widget=resizes-content` makes the software keyboard shrink the layout viewport on Android Chrome, so `100dvh` and bottom-pinned inputs react to it. Drop `overscroll-behavior: none` from `html` if the app is a scrolling document where pull-to-refresh is welcome.
+`interactive-widget=resizes-content` makes the software keyboard shrink the layout viewport on Android Chrome, so `100dvh` and bottom-pinned inputs react to it. Add `overscroll-behavior: none` to `html` only in an app that never scrolls as a document.
 
 ## Never Ship
 

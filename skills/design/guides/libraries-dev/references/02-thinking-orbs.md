@@ -255,4 +255,4 @@ Pinned theme on a fixed dark surface. Use when: the orb sits on a dark panel ins
 - Per-state effect settings (orbit paths, scan, wiring, plait, sash, a held shape) and the full Cursor gravity tuning.
 - Rebuilding a state's geometry with the Studio agent.
 
-Tune it visually in the Studio at https://libraries.dev/studio, or install the Pro skill.
+Tune it visually in the Studio at https://libraries.dev/studio.

@@ -230,4 +230,4 @@ Only animate while working. Use when: the card stays mounted after the job ends.
 - A stronger-than-default intensity range.
 - Rebuilding the effect's shader (cell shape, mosaic layout, colour field) through the agent.
 
-Tune it visually in the Studio at https://libraries.dev/studio, or install the Pro skill.
+Tune it visually in the Studio at https://libraries.dev/studio.

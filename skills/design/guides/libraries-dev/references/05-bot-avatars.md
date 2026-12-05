@@ -239,4 +239,4 @@ Job header. Use for the header of a long-running agent task.
 - Motion: speed, blink seed, side turn, pointer following and a whirl ring round a spin.
 - A full Jump group: height, air time, squash and stretch, ground and rise timing with easings.
 
-Tune it visually in the Studio at https://libraries.dev/studio, or install the Pro skill.
+Tune it visually in the Studio at https://libraries.dev/studio.

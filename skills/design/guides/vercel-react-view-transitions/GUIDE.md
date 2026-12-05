@@ -15,7 +15,7 @@ Animate between UI states using the browser's native `document.startViewTransiti
 
 Every `<ViewTransition>` should communicate a spatial relationship or continuity. If you can't articulate what it communicates, don't add it.
 
-Implement **all** applicable patterns from this list, in this order:
+When the user asks for several of these patterns, build them in this order:
 
 | Priority | Pattern | What it communicates |
 |----------|---------|---------------------|
@@ -50,7 +50,7 @@ Reserve directional slides for hierarchical navigation (list → detail) and ord
 
 ## Implementation Workflow
 
-When adding view transitions to an existing app, **follow [references/implementation.md](references/implementation.md) step by step.** Start with the audit — do not skip it. Use [references/css-recipes.md](references/css-recipes.md) for the applicable CSS and adapt it to the app.
+When adding view transitions to an existing app, **follow [references/implementation.md](references/implementation.md) step by step**, for the patterns the user asked for. Start with the audit — do not skip it — and list what it finds for the other patterns as proposals. Use [references/css-recipes.md](references/css-recipes.md) for the applicable CSS and adapt it to the app.
 
 ---
 
@@ -326,7 +326,3 @@ Always add the reduced motion CSS from [references/css-recipes.md](references/cs
 - **[references/troubleshooting.md](references/troubleshooting.md)** — Symptom-driven debugging and runtime limitations.
 - **[references/css-recipes.md](references/css-recipes.md)** — Ready-to-use CSS animation recipes.
 - **[references/nextjs.md](references/nextjs.md)** — Next.js App Router patterns and Server Component details.
-
-## Full Compiled Document
-
-For the complete guide with all reference files expanded: `AGENTS.md`

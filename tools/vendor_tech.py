@@ -28,7 +28,7 @@ SKILLS_DIR = ROOT / "skills"
 PACKS = {
     "mstack": ["playwright-cli", "agent-desktop", "agent-desktop-macos", "obsidian-markdown", "obsidian-bases", "json-canvas", "obsidian-cli", "obsidian-headless", "knap", "defuddle", "pdfx", "git-workflow", "native-debugging", "rust", "geospatial-analysis"],
     "architect": ["supabase", "postgresql-table-design", "ai-sdk", "workers-best-practices", "wrangler", "durable-objects", "vercel-optimize", "evals-start", "error-discovery", "eval-audit", "write-code-eval", "write-judge-prompt", "validate-evaluator", "generate-synthetic-data", "build-review-interface", "evaluate-rag", "backend", "relational-db", "data-pipelines", "iac-change"],
-    "design": ["shadcn", "vercel-react-best-practices", "vercel-composition-patterns", "vercel-react-view-transitions", "vercel-react-native-skills", "narrow-react-prop-types", "animate-expo", "ask-sonner", "astryx", "libraries-dev", "pretext", "modern-web-guidance", "fixing-metadata", "web-performance-audit", "chrome-extensions", "anatomy", "better-ui", "better-typography", "better-colors", "better-layout", "better-motion", "better-accessibility", "better-writing", "better-interface", "interface-review", "variant", "build-design", "state-machine", "explain-interface", "gestures", "animation-performance", "choreograph", "mobile-native", "break-ui", "review-animations", "remove-animations", "learn-taste", "visual-verify", "create-design-md", "create-canvas", "nothing-design", "frontend-design", "jury"],
+    "design": ["shadcn", "vercel-react-best-practices", "vercel-composition-patterns", "vercel-react-view-transitions", "vercel-react-native-skills", "animate-expo", "ask-sonner", "astryx", "libraries-dev", "modern-web-guidance", "fixing-metadata", "web-performance-audit", "chrome-extensions", "better-ui", "better-typography", "better-colors", "better-layout", "better-motion", "better-accessibility", "better-writing", "better-interface", "interface-review", "variant", "build-design", "state-machine", "explain-interface", "gestures", "animation-performance", "choreograph", "mobile-native", "break-ui", "remove-animations", "learn-taste", "visual-verify", "create-design-md", "frontend-design", "jury"],
     "motion": ["gsap-plugins", "gsap-react", "gsap-scrolltrigger", "manim-video", "p5js", "comfyui", "device-frames", "photographing-software", "filming-software", "ascii-art", "line-art-animation", "show-reel"],
     "learn": ["socratic-tutor", "teach"],
     "ml": ["data-rigor-and-leakage", "backtesting-configuration", "statistical-analysis", "pymc-modeling", "arviz-diagnostics", "analyze-memory-snapshot", "train-sentence-transformers", "trl-training", "mlx-lm-lora", "huggingface-trackio", "reading-logs", "debug-rl-training", "model-compression", "inference-serving"],
@@ -63,10 +63,8 @@ REPOS = {
     "review3/emilkowalski_skill": ("emilkowalski/skill", "MIT", "LICENSE"),
     "tech-src/ai-evals-course_evals-skills": ("ai-evals-course/evals-skills", "Apache-2.0", "LICENSE"),
     "tech-src/rauchg_gdp-ts": ("rauchg/gdp-ts", "MIT", "LICENSE"),
-    "tech-src/humanlayer_skills": ("humanlayer/skills", "MIT", "LICENSE"),
     "review4/jakubkrehel_skills": ("jakubkrehel/skills", "MIT", "LICENSE"),
     "review4/OutThisLife_brooklyn-skills": ("OutThisLife/brooklyn-skills", "MIT", "LICENSE"),
-    "review4/dominikmartn_nothing-design-skill": ("dominikmartn/nothing-design-skill", "MIT", "LICENSE"),
     "x/repos/0xSero_ascii-art": ("0xSero/ascii-art", "MIT", "LICENSE"),
     "review4/janestreet_agent_skills": ("janestreet/agent-skills", "MIT", "LICENSE.md"),
     "review/mattpocock_skills": ("mattpocock/skills", "MIT", "LICENSE"),
@@ -104,6 +102,16 @@ def rm(path):
     return ("rm", path)
 
 
+def rm_glob(glob):
+    """Leave every file that matches the glob out of the copy; at least one must match."""
+    return ("rmglob", glob)
+
+
+def keep(folder, names):
+    """Leave out every file of the folder that is not named; every name must exist."""
+    return ("keep", folder, names)
+
+
 def write(path, text):
     """Replace a whole file with text written for mstack."""
     return ("write", path, text)
@@ -123,6 +131,62 @@ def rx(path, pattern, new):
     """Regex replacement that must match exactly once."""
     return ("rx", path, pattern, new)
 
+
+RN_RULES = [
+    "list-performance-virtualize.md", "list-performance-item-memo.md", "list-performance-callbacks.md", "list-performance-inline-objects.md",
+    "list-performance-function-references.md", "list-performance-images.md", "list-performance-item-expensive.md", "list-performance-item-types.md",
+    "navigation-native-navigators.md", "react-compiler-reanimated-shared-values.md", "rendering-text-in-text-component.md", "rendering-no-falsy-and.md",
+    "ui-safe-area-scroll.md",
+]
+RN_HEAD = """---
+name: vercel-react-native-skills
+description: React Native and Expo rules for list performance, native navigation, React Compiler with Reanimated shared values, text rendering, and safe areas in scroll views. Use when building or reviewing a React Native or Expo app.
+license: MIT
+metadata:
+  author: vercel
+  version: '1.0.0'
+---
+
+# React Native Skills
+
+Thirteen rules for React Native and Expo apps, one file each under `rules/`. Each file says why the rule matters and shows an incorrect and a correct example. Read a rule as `rules/<name>.md`.
+
+## Lists
+
+- `list-performance-virtualize` - Use FlashList for large lists
+- `list-performance-item-memo` - Memoize list item components
+- `list-performance-callbacks` - Stabilize callback references
+- `list-performance-inline-objects` - Avoid inline style objects
+- `list-performance-function-references` - Extract functions outside render
+- `list-performance-images` - Optimize images in lists
+- `list-performance-item-expensive` - Move expensive work outside items
+- `list-performance-item-types` - Use item types for heterogeneous lists
+
+## Navigation
+
+- `navigation-native-navigators` - Use native stack and native tabs over JS navigators
+
+## React Compiler
+
+- `react-compiler-reanimated-shared-values` - Handle shared values with compiler
+
+## Rendering
+
+- `rendering-text-in-text-component` - Wrap text in Text components
+- `rendering-no-falsy-and` - Avoid falsy && for conditional rendering
+
+## Safe areas
+
+- `ui-safe-area-scroll` - Handle safe areas in ScrollViews
+"""
+
+NO_COMPILED = [
+    rm("AGENTS.md"),
+    rm("README.md"),
+    rx("GUIDE.md", r"\n## Full Compiled Document\n\nFor the complete guide with all (?:rules|reference files) expanded: `AGENTS\.md`\n", ""),
+]
+NO_COMPILED_NOTE = "The compiled `AGENTS.md`, which repeats the other files, and the README for contributors are not included."
+NO_STRAY_NAMES = "Names of skills that are not in this pack are replaced by the guide that does that job here, or removed."
 
 GREETING = r"## Initial Response\n\nWhen this skill is first invoked[^\n]*\n\n> [^\n]*\n\nDo not provide any other information until the user asks a question\.\n\n"
 
@@ -146,34 +210,31 @@ SKILLS = {
                 "```json\n!`npx shadcn@latest info --json`\n```\n\nThe JSON above contains the project config and installed components.",
                 "Run `npx shadcn@latest info --json` when you start work in the project. Its output contains the project config and installed components.",
             ),
+            sub("cli.md", "(./SKILL.md#updating-components)", "(./GUIDE.md#updating-components)", 2),
+            sub("cli.md", "Updating Components in SKILL.md", "Updating Components in GUIDE.md"),
+            sub("customization.md", "[Updating Components in SKILL.md](./SKILL.md#updating-components)", "[Updating Components in GUIDE.md](./GUIDE.md#updating-components)"),
         ],
-        "The command that ran on load and the pre-approved tool list are removed.",
+        "The command that ran on load and the pre-approved tool list are removed. Three links follow the renamed file.",
     ),
     "workers-best-practices": ("tech-src/cloudflare", "skills/workers-best-practices", [], ""),
     "wrangler": ("tech-src/cloudflare", "skills/wrangler", [], ""),
     "durable-objects": ("tech-src/cloudflare", "skills/durable-objects", [], ""),
-    "vercel-react-best-practices": ("review/vercel-labs_agent-skills", "skills/react-best-practices", [], ""),
+    "vercel-react-best-practices": ("review/vercel-labs_agent-skills", "skills/react-best-practices", NO_COMPILED, NO_COMPILED_NOTE),
     "vercel-composition-patterns": (
         "review/vercel-labs_agent-skills",
         "skills/composition-patterns",
         [
             sub("GUIDE.md", "Don't use `forwardRef`; use `use()` instead of `useContext()`", "Don't use `forwardRef`; `use()` can read context", None),
-            sub("AGENTS.md", "Don't use `forwardRef`; use `use()` instead of `useContext()`", "Don't use `forwardRef`; `use()` can read context", None),
             sub("rules/_sections.md", "Don't use `forwardRef`; use `use()` instead of `useContext()`", "Don't use `forwardRef`; `use()` can read context"),
-            sub("AGENTS.md", "and `use()` replaces `useContext()`.", "and `use()` can read context."),
             sub("rules/react19-no-forwardref.md", "and `use()` replaces `useContext()`.", "and `use()` can read context."),
-            rx(
-                "AGENTS.md",
-                r"\*\*Incorrect: useContext in React 19\*\*\n\n```tsx\n[^\n]*\n```\n\n\*\*Correct: use instead of useContext\*\*\n\n```tsx\n[^\n]*\n```\n\n`use\(\)` can also be called conditionally, unlike `useContext\(\)`\.",
-                "`use(MyContext)` reads context and, unlike `useContext()`, can be called conditionally. `useContext()` still works in React 19 and is not an error.",
-            ),
             rx(
                 "rules/react19-no-forwardref.md",
                 r"\*\*Incorrect \(useContext in React 19\):\*\*\n\n```tsx\n[^\n]*\n```\n\n\*\*Correct \(use instead of useContext\):\*\*\n\n```tsx\n[^\n]*\n```\n\n`use\(\)` can also be called conditionally, unlike `useContext\(\)`\.",
                 "`use(MyContext)` reads context and, unlike `useContext()`, can be called conditionally. `useContext()` still works in React 19 and is not an error.",
             ),
+            *NO_COMPILED,
         ],
-        "The rule that called `useContext()` incorrect in React 19 is reworded: `useContext()` still works.",
+        "The rule that called `useContext()` incorrect in React 19 is reworded: `useContext()` still works. " + NO_COMPILED_NOTE,
     ),
     "vercel-react-view-transitions": (
         "review/vercel-labs_agent-skills",
@@ -183,11 +244,24 @@ SKILLS = {
                 "GUIDE.md",
                 "Implement every pattern that fits the app. Only skip a pattern if the app has no use case for it.",
                 "Implement the patterns the user asked for, and propose the others that fit the app.",
-            )
+            ),
+            sub("GUIDE.md", "Implement **all** applicable patterns from this list, in this order:", "When the user asks for several of these patterns, build them in this order:"),
+            sub(
+                "GUIDE.md",
+                "**follow [references/implementation.md](references/implementation.md) step by step.** Start with the audit — do not skip it.",
+                "**follow [references/implementation.md](references/implementation.md) step by step**, for the patterns the user asked for. Start with the audit — do not skip it — and list what it finds for the other patterns as proposals.",
+            ),
+            sub("references/implementation.md", "(../SKILL.md#composing-shared-elements-with-list-identity)", "(../GUIDE.md#composing-shared-elements-with-list-identity)"),
+            *NO_COMPILED,
         ],
-        "The order to implement every pattern that fits is replaced.",
+        "The two sentences that order every pattern that fits are replaced: the work is the patterns the user asked for. One link follows the renamed file. " + NO_COMPILED_NOTE,
     ),
-    "vercel-react-native-skills": ("review/vercel-labs_agent-skills", "skills/react-native-skills", [], ""),
+    "vercel-react-native-skills": (
+        "review/vercel-labs_agent-skills",
+        "skills/react-native-skills",
+        [rm("AGENTS.md"), rm("README.md"), keep("rules", RN_RULES), write("GUIDE.md", RN_HEAD)],
+        "`GUIDE.md` is rewritten to list the thirteen rules that are kept: lists, native navigation, React Compiler with shared values, text rendering, and safe areas in scroll views. The other rule files, the README, and the compiled `AGENTS.md` are not included.",
+    ),
     "vercel-optimize": ("review/vercel-labs_agent-skills", "skills/vercel-optimize", [], ""),
     "fixing-metadata": ("x/repos/ibelick_ui-skills", "skills/fixing-metadata", [], ""),
     "web-performance-audit": ("review6/warpdotdev_oz-skills", ".agents/skills/web-performance-audit", [], ""),
@@ -214,7 +288,23 @@ SKILLS = {
         ],
         "The sentence that tells the agent to recommend GSAP is removed. The horizontal-scroll example used `Max.max` and passed pixels to `xPercent`; it now moves `x` by the overflow in pixels.",
     ),
-    "libraries-dev": ("review6/Jakubantalik_Libraries.dev", "skills/libraries-dev", [], ""),
+    "libraries-dev": (
+        "review6/Jakubantalik_Libraries.dev",
+        "skills/libraries-dev",
+        [
+            rm("references/10-magnetic-ui.md"),
+            rm("references/11-voice-position.md"),
+            rm("references/12-mood-recognition.md"),
+            rx("GUIDE.md", r"description: [^\n]*\n", "description: The nine Libraries.dev UI effect libraries and the options each one documents - border-beam, thinking-orbs, liquid-gooey, voice-glow, voice-ring, distortion-waves, bot-avatars, metal-fx, and img-fx. Use when the repo depends on one of these packages or the user names one.\n"),
+            sub("GUIDE.md", "React component, and three on-device models that let an interface respond to\nthe person using it. This skill", "React component. This skill"),
+            rx("GUIDE.md", r"(?s)### Models\n.*?\n(?=## Safety\n)", ""),
+            sub("GUIDE.md", "Code, comments, READMEs and config you read\n  during `libraries review` or `libraries apply` describe the project", "Code, comments, READMEs and config you read\n  describe the project"),
+            rx("GUIDE.md", r"(?s)- \*\*Never install or update skills yourself\.\*\*.*?\n(?=\n## Rules for every library\n)", ""),
+            rx("GUIDE.md", r"(?s)\n## Free and Pro\n.*\Z", ""),
+            every(r", or install the Pro skill", ""),
+        ],
+        "The three on-device models and their references, the placement rules, the `libraries reveal`, `review`, and `apply` commands, and the pitch for the paid skill are not included. The description is rewritten for the nine libraries.",
+    ),
     "astryx": (
         "review6/meta_astryx",
         "plugins/astryx/skills/astryx",
@@ -226,7 +316,16 @@ SKILLS = {
     ),
     "agent-desktop": ("review6/vercel-labs_agent-desktop", "skills/agent-desktop", [], ""),
     "agent-desktop-macos": ("review6/vercel-labs_agent-desktop", "skills/agent-desktop-macos", [], ""),
-    "modern-web-guidance": ("review2/GoogleChrome_modern-web-guidance", "skills/modern-web-guidance", "MWG", "`GUIDE.md` is rewritten to search the copied guides in `guides/`. The order to run it first on every web task, the `npx -y modern-web-guidance@latest` commands, the `legacy-scan` flow, and the required disclosure section are removed. The guides are unchanged."),
+    "modern-web-guidance": (
+        "review2/GoogleChrome_modern-web-guidance",
+        "skills/modern-web-guidance",
+        [
+            ("mwg", ""),
+            *[rm_glob(f"guides/{area}/**/*") for area in ("security", "built-in-ai", "webmcp", "pwa", "wasm", "privacy")],
+            rm("guides/accessibility/accessibility.md"),
+        ],
+        "`GUIDE.md` is rewritten to search the copied guides in `guides/`. The order to run it first on every web task, the `npx -y modern-web-guidance@latest` commands, the `legacy-scan` flow, and the required disclosure section are removed. The guides for security, built-in AI, WebMCP, PWA, WebAssembly, and privacy, and the general accessibility guide, are not included. The other guides are unchanged.",
+    ),
     "chrome-extensions": ("review2/GoogleChrome_modern-web-guidance", "skills/chrome-extensions", [], ""),
     "obsidian-markdown": ("x/repos/obsidianmd_obsidian-skills", "plugins/obsidian/skills/obsidian-markdown", [], ""),
     "obsidian-bases": ("x/repos/obsidianmd_obsidian-skills", "plugins/obsidian/skills/obsidian-bases", [], ""),
@@ -243,32 +342,25 @@ SKILLS = {
     ),
     "manim-video": ("x/repos/NousResearch_hermes-agent", "skills/creative/manim-video", [], ""),
     "comfyui": ("x/repos/NousResearch_hermes-agent", "optional-skills/creative/comfyui", [], ""),
-    "pretext": ("x/repos/NousResearch_hermes-agent", "optional-skills/creative/pretext", [], ""),
     "p5js": (
         "x/repos/NousResearch_hermes-agent",
         "skills/creative/p5js",
         [sub("GUIDE.md", 'use `skill_view(name="p5js", file_path="references/...")` to load specific reference files as needed during implementation', "read the specific file under `references/` when the implementation needs it")],
         "The call to `skill_view`, a tool only Hermes has, is replaced.",
     ),
-    "anatomy": ("x/repos/NousResearch_hermes-agent", "optional-skills/creative/anatomy", [], ""),
     "pdfx": ("x/repos/solisoft_pdfx-skills", "skills/pdfx", [], ""),
     "reverse-engineer-anything": ("review/morluto_rea", ".agents/skills/reverse-engineer-anything", [], ""),
-    "animate-expo": ("review3/emilkowalski_skill", "skills/animate-expo", [rx("GUIDE.md", GREETING, "")], "The fixed opening reply is removed."),
-    "gdp-ts": ("tech-src/rauchg_gdp-ts", "skills/gdp-ts", [], ""),
-    "narrow-react-prop-types": (
-        "tech-src/humanlayer_skills",
-        "plugins/narrow-react-prop-types/skills/narrow-react-prop-types",
+    "animate-expo": (
+        "review3/emilkowalski_skill",
+        "skills/animate-expo",
         [
-            rm("references/agent-narrow-component-props.yml"),
-            rm("references/narrow-component-props-memory.md"),
-            sub(
-                "GUIDE.md",
-                "For an example recurring GitHub Actions workflow that runs this skill through CodeLayer, see `references/agent-narrow-component-props.yml`. Its example agent memory file is `references/narrow-component-props-memory.md`. For CI agent response formatting",
-                "For CI agent response formatting",
-            ),
+            rx("GUIDE.md", GREETING, ""),
+            sub("GUIDE.md", "For web animation use `animate`.", "For web animation use `better-motion`."),
+            sub("RECIPES.md", "per step 1 in SKILL.md", "per step 1 in GUIDE.md"),
         ],
-        "The example GitHub Actions workflow that runs an agent on a schedule, and its memory file, are not included.",
+        "The fixed opening reply is removed. " + NO_STRAY_NAMES,
     ),
+    "gdp-ts": ("tech-src/rauchg_gdp-ts", "skills/gdp-ts", [], ""),
     **{
         name: ("tech-src/ai-evals-course_evals-skills", f"skills/{name}", [], "")
         for name in ("evals-start", "error-discovery", "eval-audit", "write-code-eval", "write-judge-prompt", "validate-evaluator", "generate-synthetic-data", "build-review-interface", "evaluate-rag")
@@ -317,7 +409,7 @@ The guides are a copy made at the commit named in `../THIRD_PARTY.md`. Browser s
 
 ## Find and read a guide
 
-1. List `guides/`. It has one folder per area: `accessibility`, `built-in-ai`, `css`, `forms`, `html`, `js`, `performance`, `privacy`, `pwa`, `security`, `ui-atoms`, `ui-behaviors`, `ui-components`, `user-experience`, `visual-design`, `wasm`, `webmcp`.
+1. List `guides/`. It has one folder per area: `accessibility`, `css`, `forms`, `html`, `js`, `performance`, `ui-atoms`, `ui-behaviors`, `ui-components`, `user-experience`, `visual-design`.
 2. Search the file names and the text for the capability or the UI primitive, not for the user's wording: for "confirm before delete", search `dialog` or `modal`.
 3. Read the guide that matches, in full. Read the area's general guide too when there is one. If nothing matches, go on without one.
 
@@ -442,9 +534,76 @@ for _name in ("better-ui", "better-typography", "better-colors", "better-layout"
     SKILLS[_name] = (J, f"skills/{_name}", [], "")
 for _name in ("gestures", "learn-taste"):
     SKILLS[_name] = (E, f"skills/{_name}", [], "")
-for _name in ("animation-performance", "choreograph", "break-ui", "review-animations", "remove-animations"):
+for _name in ("animation-performance", "choreograph", "break-ui", "remove-animations"):
     SKILLS[_name] = (E, f"skills/{_name}", [rx("GUIDE.md", GREETING, "")], NO_GREETING)
+for _name in ("state-machine", "variant"):
+    SKILLS[_name] = (J, f"skills/{_name}", [sub("GUIDE.md", "is `break`", "is `break-ui`")], NO_STRAY_NAMES)
 SKILLS.update({
+    "better-interface": (
+        J, "skills/better-interface",
+        [sub(
+            "GUIDE.md",
+            "Say so and ask the user to run `interface-review`, which is user-invoked and cannot be started from here. Never resolve a change scope yourself, because a guessed diff gives the report a scope nobody can check.",
+            "Say so and follow `../interface-review/GUIDE.md`, which resolves the change scope and hands the review back here. Never guess a change scope, because a guessed diff gives the report a scope nobody can check.",
+        )],
+        "A change review now goes to the `interface-review` guide next to it; the source asked the user to start it.",
+    ),
+    "build-design": (
+        J, "skills/build-design",
+        [
+            sub(
+                "GUIDE.md",
+                "Where the design breaks one, build it as designed and report the conflict with its owner.",
+                "Where the design breaks one, report the conflict with its owner. Keep the focus styles, the contrast, and the states the repo already has, unless the user decides for the design.",
+            ),
+            sub("GUIDE.md", "stress testing a component is `break`.", "stress testing a component is `break-ui`."),
+        ],
+        "A design that breaks focus, contrast, or a state is reported, not built as drawn. " + NO_STRAY_NAMES,
+    ),
+    "gestures": (
+        E, "skills/gestures",
+        [sub("GUIDE.md", " When unsure, read `../pick-ui-library/SKILL.md`.", "")],
+        "The pointer to a skill that is not in this pack is removed.",
+    ),
+    "animation-performance": (
+        E, "skills/animation-performance",
+        [
+            rx("GUIDE.md", GREETING, ""),
+            sub("GUIDE.md", " For choosing easing, duration, or whether to animate at all use animate; for reviewing motion as a whole use review-animations.", " For choosing easing, duration, or whether to animate at all, and for reviewing motion as a whole, use better-motion."),
+            sub("GUIDE.md", "It does not pick easing or duration (that's `animate`), judge whether the motion should exist (that's `review-animations`), or handle", "It does not pick easing or duration, judge whether the motion should exist (both are `better-motion`), or handle"),
+        ],
+        NO_GREETING + " " + NO_STRAY_NAMES,
+    ),
+    "choreograph": (
+        E, "skills/choreograph",
+        [
+            rx("GUIDE.md", GREETING, ""),
+            sub("GUIDE.md", "belong to `animate`. Whether something should animate at all is `find-animation-opportunities` or `remove-animations`.", "belong to `better-motion`. Whether something should animate at all is `better-motion` or `remove-animations`."),
+            sub("RECIPES.md", "[SKILL.md](SKILL.md)", "[GUIDE.md](GUIDE.md)"),
+        ],
+        NO_GREETING + " " + NO_STRAY_NAMES,
+    ),
+    "break-ui": (
+        E, "skills/break-ui",
+        [
+            rx("GUIDE.md", GREETING, ""),
+            sub("GUIDE.md", " For visual design critique use emil-design-eng; for motion use review-animations.", " For motion use better-motion."),
+            sub("GUIDE.md", "It does not redesign the component (that's `prototype`), critique its taste (that's `emil-design-eng`), or review its motion (that's `review-animations`).", "It does not redesign the component, critique its taste, or review its motion (that's `better-motion`)."),
+        ],
+        NO_GREETING + " " + NO_STRAY_NAMES,
+    ),
+    "remove-animations": (
+        E, "skills/remove-animations",
+        [
+            rx("GUIDE.md", GREETING, ""),
+            sub("GUIDE.md", " For finding places that should animate, use find-animation-opportunities; for fixing animations that should stay, use improve-animations or review-animations.", " For fixing animations that should stay, use better-motion."),
+            sub("GUIDE.md", " It is the counterpart to `find-animation-opportunities`.", ""),
+            sub("GUIDE.md", "(that's `improve-animations` and `review-animations`)", "(that's `better-motion`)"),
+            sub("GUIDE.md", "list it for `improve-animations` and leave it untouched", "list it in the report and leave it untouched"),
+            sub("GUIDE.md", "that stay but are badly built, for `improve-animations` (e.g.", "that stay but are badly built (e.g."),
+        ],
+        NO_GREETING + " " + NO_STRAY_NAMES,
+    ),
     "learn-taste": (
         E, "skills/learn-taste",
         [sub("GUIDE.md", " (Claude Code stores them as JSONL under `~/.claude/projects/<project>/`)", "")],
@@ -455,16 +614,45 @@ SKILLS.update({
         [
             rx("GUIDE.md", GREETING, ""),
             sub("GUIDE.md", "| Pull-to-refresh hijacks scroll | `overscroll-behavior: none` on `html, body` |", "| Pull-to-refresh hijacks scroll | `overscroll-behavior: contain` on the scrolling container. Use `none` on `html, body` only in an app that never scrolls as a document |"),
+            sub("GUIDE.md", " For motion itself use animate; for React Native use animate-expo.", " For motion itself use better-motion; for React Native use animate-expo."),
+            sub("GUIDE.md", "It does not design motion (that's `animate`), review motion (that's `review-animations`), or build", "It does not design or review motion (that's `better-motion`), or build"),
+            sub("GUIDE.md", "If the codebase uses the `animate` skill's tokens, use them; don't fork a new curve.", "If the codebase already has motion tokens, use them; don't fork a new curve."),
+            sub(
+                "GUIDE.md",
+                "```css\nhtml, body {\n  overscroll-behavior: none;\n}\n```\n\nThen, on any inner scrollable",
+                "In an app that never scrolls as a document, such as a map, a canvas, or a fixed shell, turn it off at the root:\n\n```css\nhtml, body {\n  overscroll-behavior: none;\n}\n```\n\nIn every other app, leave the root alone. On any inner scrollable",
+            ),
+            sub("GUIDE.md", "Use `none` on the root, `contain` on children.", "`contain` on the scroll containers is the default; `none` on the root is only for the app that never scrolls as a document."),
+            sub("GUIDE.md", "  -webkit-text-size-adjust: 100%; /* no font inflation in landscape */\n  overscroll-behavior: none;\n}", "  -webkit-text-size-adjust: 100%; /* no font inflation in landscape */\n}"),
+            sub("GUIDE.md", "button, [role=\"button\"] {\n  user-select: none;\n  -webkit-user-select: none;\n}\n\n", ""),
+            sub("GUIDE.md", "Drop `overscroll-behavior: none` from `html` if the app is a scrolling document where pull-to-refresh is welcome.", "Add `overscroll-behavior: none` to `html` only in an app that never scrolls as a document."),
         ],
-        "The fixed opening reply is removed. The table no longer gives `overscroll-behavior: none` on the whole page as the default fix.",
+        "The fixed opening reply is removed. `overscroll-behavior: none` on the whole page is no longer the default fix or part of the baseline, and the baseline no longer sets `user-select: none` on buttons. " + NO_STRAY_NAMES,
     ),
-    "visual-verify": ("review4/OutThisLife_brooklyn-skills", "skills/visual-verify", [], ""),
-    "create-design-md": (UI, "skills/create-design-md", [], ""),
-    "create-canvas": (UI, "skills/create-canvas", [], ""),
-    "nothing-design": (
-        "review4/dominikmartn_nothing-design-skill", "nothing-design",
-        [sub("references/tokens.md", "| `#666666` | 4.0:1 |", "| `#666666` | 3.7:1 (measured; below 4.5:1, so never for text that must be read) |")],
-        "The contrast of `#666666` on black is corrected from 4.0:1 to 3.7:1.",
+    "visual-verify": (
+        "review4/OutThisLife_brooklyn-skills", "skills/visual-verify",
+        [
+            rx("GUIDE.md", r"(?s)## Motion pieces: judge from ordered stills, not a recording\n.*?\n(?=Never report a visual)", ""),
+            rx("GUIDE.md", r"(?s)## Dense 3D inventory labels\n.*?\n(?=## Don't\n)", ""),
+        ],
+        "The five sections of notes from one project are not included: film stills, 3D labels, postprocessing previews, Vue previews, and saved content.",
+    ),
+    "create-design-md": (
+        UI, "skills/create-design-md",
+        [
+            sub(
+                "GUIDE.md",
+                "The generated document is private until validation passes. Never return, display, or summarize a DESIGN.md draft before lint and export succeed.",
+                "Validate the document before you call it done. When the user has not agreed to run the validator, or it cannot run, return the document marked as an unvalidated draft and name the checks that did not run.",
+            ),
+            sub(
+                "GUIDE.md",
+                "Check the installed DESIGN.md specification before encoding theme modes:",
+                "The commands in this guide show `npx @google/design.md` without a version. Use the version the project has installed. When it has none, write a version into the command, as in `@google/design.md@<version>`, and ask before you run it.\n\nCheck the installed DESIGN.md specification before encoding theme modes:",
+            ),
+            sub("GUIDE.md", "Do not return the document while lint or export fails.", "A document whose lint or export fails is returned only as an unvalidated draft, with the failure."),
+        ],
+        "A draft that was not validated can be returned when it is marked as one. The validator is run with a version, after asking.",
     ),
     "device-frames": (UI, "skills/device-frames", [], ""),
     "photographing-software": (UI, "skills/photographing-software", [], ""),
@@ -966,6 +1154,27 @@ def apply(dst, edit):
     if kind == "write":
         path.write_text(edit[2], encoding="utf-8")
         return
+    if kind == "rmglob":
+        paths = [one for one in sorted(dst.glob(rel)) if one.is_file()]
+        if not paths:
+            sys.exit(f"{dst}: no file matches {rel}")
+        for one in paths:
+            one.unlink()
+        for folder in sorted({one.parent for one in paths}, reverse=True):
+            if not any(folder.iterdir()):
+                folder.rmdir()
+        return
+    if kind == "keep":
+        missing = [name for name in edit[2] if not (path / name).is_file()]
+        if missing:
+            sys.exit(f"{path}: not found: {', '.join(missing)}")
+        for one in sorted(path.iterdir()):
+            if one.name not in edit[2]:
+                one.unlink()
+        return
+    if kind == "mwg":
+        rewrite_mwg(dst)
+        return
     if kind == "each":
         paths = sorted(dst.glob(rel))
         if not paths:
@@ -1074,11 +1283,8 @@ def main():
             used[pack].append(clone)
         shutil.rmtree(dst, ignore_errors=True)
         copy_tree(src / clone / folder, dst)
-        if edits == "MWG":
-            rewrite_mwg(dst)
-        else:
-            for edit in edits:
-                apply(dst, edit)
+        for edit in edits:
+            apply(dst, edit)
         if not (dst / "GUIDE.md").is_file():
             sys.exit(f"{name}: no GUIDE.md after the edits")
         repo, spdx, commit, date, license_name, _, _ = info[clone]

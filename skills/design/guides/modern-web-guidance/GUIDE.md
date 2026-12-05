@@ -11,7 +11,7 @@ The guides are a copy made at the commit named in `../THIRD_PARTY.md`. Browser s
 
 ## Find and read a guide
 
-1. List `guides/`. It has one folder per area: `accessibility`, `built-in-ai`, `css`, `forms`, `html`, `js`, `performance`, `privacy`, `pwa`, `security`, `ui-atoms`, `ui-behaviors`, `ui-components`, `user-experience`, `visual-design`, `wasm`, `webmcp`.
+1. List `guides/`. It has one folder per area: `accessibility`, `css`, `forms`, `html`, `js`, `performance`, `ui-atoms`, `ui-behaviors`, `ui-components`, `user-experience`, `visual-design`.
 2. Search the file names and the text for the capability or the UI primitive, not for the user's wording: for "confirm before delete", search `dialog` or `modal`.
 3. Read the guide that matches, in full. Read the area's general guide too when there is one. If nothing matches, go on without one.
 
@@ -33,4 +33,4 @@ Before you finish, compare the code with the guide: the modern pattern and the f
 * **Reactive Policy Discovery**: Suggest documenting a policy in `AGENTS.md` or `CLAUDE.md` (e.g., `**Browser Support:** Allow Newly Available features, but only adopt custom fallback code that adds <= 20 lines and no external dependencies`) if the developer targets a restricted runtime (Electron/Tauri), excludes specific browsers, hesitates over polyfill size/complexity, or asks if a feature is safe without fallbacks.
 
 ---
-Modified by mstack from GoogleChrome/modern-web-guidance (Apache-2.0). `GUIDE.md` is rewritten to search the copied guides in `guides/`. The order to run it first on every web task, the `npx -y modern-web-guidance@latest` commands, the `legacy-scan` flow, and the required disclosure section are removed. The guides are unchanged. See `../THIRD_PARTY.md`.
+Modified by mstack from GoogleChrome/modern-web-guidance (Apache-2.0). `GUIDE.md` is rewritten to search the copied guides in `guides/`. The order to run it first on every web task, the `npx -y modern-web-guidance@latest` commands, the `legacy-scan` flow, and the required disclosure section are removed. The guides for security, built-in AI, WebMCP, PWA, WebAssembly, and privacy, and the general accessibility guide, are not included. The other guides are unchanged. See `../THIRD_PARTY.md`.

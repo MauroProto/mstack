@@ -7,11 +7,16 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PACKS = [p for p in ("plan", "architect", "security", "design", "motion", "learn", "ml", "games") if (ROOT / "skills" / p / "SKILL.md").is_file()]
 
 
+def index_of(base):
+    """The text an agent is routed by: SKILL.md, and TECH.md in a pack that splits its index in two."""
+    return "".join(path.read_text(encoding="utf-8") for path in (base / "SKILL.md", base / "TECH.md") if path.is_file())
+
+
 class Packs(unittest.TestCase):
     def test_index_and_modules_agree(self):
         for pack in PACKS:
             base = ROOT / "skills" / pack
-            index = (base / "SKILL.md").read_text(encoding="utf-8")
+            index = index_of(base)
             named = sorted(set(re.findall(r"`modules/([a-z0-9-]+\.md)`", index)))
             present = sorted(p.name for p in (base / "modules").glob("*.md"))
             self.assertEqual(named, present, pack)

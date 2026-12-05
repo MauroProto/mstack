@@ -55,7 +55,7 @@ role → value → source → scope → recurrence → confidence
 
 Never let repository or URL evidence introduce a second token schema. The same flat token names, mapping-shaped typography, omission rules, and export gates apply to both modes.
 
-The generated document is private until validation passes. Never return, display, or summarize a DESIGN.md draft before lint and export succeed. If validation reports an invalid shape or missing export category, rewrite the frontmatter and rerun; if the category cannot be repaired, remove it and report it as omitted.
+Validate the document before you call it done. When the user has not agreed to run the validator, or it cannot run, return the document marked as an unvalidated draft and name the checks that did not run. If validation reports an invalid shape or missing export category, rewrite the frontmatter and rerun; if the category cannot be repaired, remove it and report it as omitted.
 
 ## 2. Trace the evidence
 
@@ -107,6 +107,8 @@ Map source values into DESIGN.md schema fields. Preserve semantic token names, n
 Resolve framework utilities through the active theme or configuration before writing exact values.
 
 Identify the repository's export target before writing frontmatter: `css-tailwind` for Tailwind v4, `json-tailwind` for Tailwind v3, and `dtcg` otherwise. Token names must be valid for that target.
+
+The commands in this guide show `npx @google/design.md` without a version. Use the version the project has installed. When it has none, write a version into the command, as in `@google/design.md@<version>`, and ask before you run it.
 
 Check the installed DESIGN.md specification before encoding theme modes:
 
@@ -229,7 +231,7 @@ Then run one compatibility export using the target selected above:
 npx @google/design.md export --format <format> DESIGN.md
 ```
 
-Inspect the output. Every populated frontmatter category supported by the target must emit its corresponding token category; an empty or missing category is a schema failure even when the command exits successfully. Rewrite the frontmatter and rerun validation until the category is emitted, unless the target genuinely cannot represent it. Do not report success while any populated category is missing from the export. Do not return the document while lint or export fails. Do not remove supported design information solely to satisfy an exporter limitation; report that limitation instead. Do not create or retain exported files.
+Inspect the output. Every populated frontmatter category supported by the target must emit its corresponding token category; an empty or missing category is a schema failure even when the command exits successfully. Rewrite the frontmatter and rerun validation until the category is emitted, unless the target genuinely cannot represent it. Do not report success while any populated category is missing from the export. A document whose lint or export fails is returned only as an unvalidated draft, with the failure. Do not remove supported design information solely to satisfy an exporter limitation; report that limitation instead. Do not create or retain exported files.
 
 For `css-tailwind`, verify these output families: `colors` → `--color-*`, `typography.<name>.fontFamily` → `--font-*`, `typography.<name>.fontSize` → `--text-*`, `rounded` → `--radius-*`, and `spacing` → `--spacing-*`. Typography entries are named scales; put `fontFamily`, `fontSize`, and `lineHeight` inside each scale, never under arbitrary source nesting such as `font-family`. If `typography` is populated but the export contains neither `--font-*` nor `--text-*`, the document is invalid and must be rewritten before reporting.
 

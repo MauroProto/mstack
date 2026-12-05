@@ -282,4 +282,4 @@ Use when: the voice UI is visible but not the focus.
 - The band, the distortion warp, the glow's geometry, and the processing sweep's timing.
 - The recording-pill host, and rebuilding the effect's stylesheet with the Studio agent.
 
-Tune it visually in the Studio at https://libraries.dev/studio, or install the Pro skill.
+Tune it visually in the Studio at https://libraries.dev/studio.

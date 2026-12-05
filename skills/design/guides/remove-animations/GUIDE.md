@@ -1,11 +1,11 @@
 ---
 name: remove-animations
-description: Find the animations an interface doesn't need and remove them — motion on keyboard actions, high-frequency surfaces, functional data, and decoration with no purpose — then clean up what they leave behind. Edits code, but only to subtract; it never adds or retunes motion. Use when the user says the app "feels slow", "has too much animation", "feels over-animated", wants to "tone down the motion", or asks what animations to remove. For finding places that should animate, use find-animation-opportunities; for fixing animations that should stay, use improve-animations or review-animations.
+description: Find the animations an interface doesn't need and remove them — motion on keyboard actions, high-frequency surfaces, functional data, and decoration with no purpose — then clean up what they leave behind. Edits code, but only to subtract; it never adds or retunes motion. Use when the user says the app "feels slow", "has too much animation", "feels over-animated", wants to "tone down the motion", or asks what animations to remove. For fixing animations that should stay, use better-motion.
 ---
 
 # Removing Animations
 
-A subtraction skill. It does ONE thing: put every existing animation on trial, then delete or reduce the ones that can't defend themselves. It is the counterpart to `find-animation-opportunities`. It does not add motion, and it does not fix easing, origin, or interruptibility on animations that stay (that's `improve-animations` and `review-animations`).
+A subtraction skill. It does ONE thing: put every existing animation on trial, then delete or reduce the ones that can't defend themselves. It does not add motion, and it does not fix easing, origin, or interruptibility on animations that stay (that's `better-motion`).
 
 ## Operating Posture
 
@@ -17,7 +17,7 @@ Deleting everything is also wrong. Motion that bridges a jarring change — a to
 
 ## Hard Rules
 
-1. **Only subtract.** Every edit deletes an animation, reduces it, or removes code it left orphaned. Never add motion, change an easing curve, or retune a spring. If an animation should stay but is badly built, list it for `improve-animations` and leave it untouched.
+1. **Only subtract.** Every edit deletes an animation, reduces it, or removes code it left orphaned. Never add motion, change an easing curve, or retune a spring. If an animation should stay but is badly built, list it in the report and leave it untouched.
 2. **Check what depends on the animation before deleting it** (see "Removal Hazards"). A removal that leaves an element invisible or breaks unmount timing is a regression, not a cleanup.
 3. **Ask before removing a dependency.** Uninstalling a motion library touches the lockfile and other people's work; propose it, don't do it.
 4. **Respect documented decisions.** If a comment or design doc explains why a specific animation exists, keep it and note it.
@@ -145,7 +145,7 @@ List up to 5 animations you considered and deliberately kept, each with the purp
 - `Toast.tsx:41` — enter from bottom edge. **Kept: prevents a jarring change; occasional frequency.**
 - `Onboarding.tsx:88` — success confetti. **Kept: rare, first-time moment.**
 
-Also list animations that stay but are badly built, for `improve-animations` (e.g. "`Dropdown.tsx:12` — `ease-in` on enter, kept but should be `ease-out`").
+Also list animations that stay but are badly built (e.g. "`Dropdown.tsx:12` — `ease-in` on enter, kept but should be `ease-out`").
 
 This section is what separates this skill from deleting every transition in the codebase.
 

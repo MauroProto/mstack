@@ -15,7 +15,7 @@ class Guides(unittest.TestCase):
             self.skipTest("base class")
         global TECH
         TECH = ROOT / "skills" / self.pack / "guides"
-        self.index = (TECH.parent / "SKILL.md").read_text(encoding="utf-8")
+        self.index = "".join(path.read_text(encoding="utf-8") for path in (TECH.parent / "SKILL.md", TECH.parent / "TECH.md") if path.is_file())
         self.third = (TECH / "THIRD_PARTY.md").read_text(encoding="utf-8")
         self.folders = sorted(p.name for p in TECH.iterdir() if p.is_dir() and p.name != "licenses")
 
@@ -26,7 +26,10 @@ class Guides(unittest.TestCase):
 
     def test_every_path_in_the_index_exists(self):
         paths = re.findall(r"`(guides/[a-z0-9-]+/GUIDE\.md)`", self.index)
-        self.assertEqual(len(paths), len(set(paths)))
+        # The table of tasks names guides a second time on purpose; every other table gives a guide one row.
+        tables = "".join(section for section in re.split(r"(?m)^## ", self.index) if not section.startswith("Start from the task"))
+        listed = re.findall(r"(?m)^\| [^|\n]+ \| `(guides/[a-z0-9-]+/GUIDE\.md)` \|", tables)
+        self.assertEqual(len(listed), len(set(listed)), "a guide has two rows")
         for path in paths:
             self.assertTrue((TECH.parent / path).is_file(), path)
 
@@ -79,7 +82,7 @@ class Whole(unittest.TestCase):
     def test_every_copied_skill_is_in_exactly_one_pack(self):
         names = [p.name for pack in PACKS for p in (ROOT / "skills" / pack / "guides").iterdir() if p.is_dir() and p.name != "licenses"]
         self.assertEqual(len(names), len(set(names)))
-        self.assertEqual(len(names), 122)
+        self.assertEqual(len(names), 116)
         self.assertFalse((ROOT / "skills" / "tech").exists())
 
 

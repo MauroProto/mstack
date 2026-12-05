@@ -242,4 +242,4 @@ function usePrefersReducedMotion() {
 - An Agent tab that tunes the beam from a description and can rewrite the beam's stylesheet itself.
 - Saved presets per theme, and exported React, React Native and SwiftUI snippets that match the tuning.
 
-Tune it visually in the Studio at https://libraries.dev/studio, or install the Pro skill.
+Tune it visually in the Studio at https://libraries.dev/studio.
