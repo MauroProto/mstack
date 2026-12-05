@@ -17,15 +17,16 @@ Find the task, read the first file, and read the next ones when the work reaches
 
 | Task | Read first | Then |
 |---|---|---|
-| A new page or an explicit redesign, when the brief leaves the look open | `guides/frontend-design/GUIDE.md` | `modules/page-floor.md`, then the owner of each topic you touch |
+| A new page or an explicit redesign, when the brief leaves the look open | `guides/frontend-design/GUIDE.md` | `modules/page-floor.md`, then the owner of each topic you touch. For a landing page or a launch page, also the row below |
 | A new screen or component in an app that exists | The module of its topic: `modules/forms.md`, `modules/ui-state.md`. When none fits, `guides/better-layout/GUIDE.md` | The owner of each topic you touch |
 | Polishing a screen that exists and looks rough | `guides/better-layout/GUIDE.md` | `guides/better-typography/GUIDE.md`, then `guides/better-ui/GUIDE.md` |
 | Reviewing a screen, a flow, or a whole interface | `guides/better-interface/GUIDE.md` | The seven owners it names, before you report. Say which ones you did not open. |
 | Animating something in an interface | `guides/better-motion/GUIDE.md` | The motion rows under "Support" |
 | A screen people use on a phone | `modules/phone-density.md` | `guides/mobile-native/GUIDE.md` |
-| A report, a proposal, a benchmark, a comparison, or a calculator page | `modules/reader-and-evidence.md` | `modules/report.md`, and `modules/data-charts.md` for its charts and tables |
-| A slide deck | `modules/reader-and-evidence.md` | `modules/slide-deck.md` |
-| A social card, a link preview, or a title card | `modules/reader-and-evidence.md` | `modules/social-card.md` |
+| A landing page or a launch page | `modules/reader-and-evidence.md` | `modules/visual-system.md`, then `modules/landing-page.md` |
+| A report, a proposal, a benchmark, a comparison, or a calculator page | `modules/reader-and-evidence.md` | `modules/visual-system.md`, then `modules/report.md`, and `modules/data-charts.md` for its charts and tables |
+| A slide deck | `modules/reader-and-evidence.md` | `modules/visual-system.md`, then `modules/slide-deck.md` |
+| A social card, a link preview, or a title card | `modules/reader-and-evidence.md` | `modules/visual-system.md`, then `modules/social-card.md` |
 | A chart, a table of data, or a diagram | `modules/data-charts.md` |  |
 | Checking that a visual change looks right | `guides/visual-verify/GUIDE.md` |  |
 | The repo or the request names a technology: React, Next.js, React Native, Expo, shadcn/ui, Sonner, Astryx, a Libraries.dev effect, a web platform feature, page metadata, page speed, a Chrome extension | `TECH.md` |  |
@@ -34,6 +35,7 @@ Which file wins when two disagree:
 
 - In the interface of a product and in a report, the seven owners of a topic, listed below, set the rules and the values.
 - In a slide deck or a social card, the sizes and margins of its module win.
+- In a landing page, `frontend-design` sets the look when the brief leaves it open. The rules of `modules/landing-page.md` about the first screen, the actions, and the proof hold under any look.
 - Contrast, focus, and text alternatives never yield.
 - The other guides defer to the owners where they overlap.
 
@@ -79,7 +81,7 @@ Open one of these only when its row matches. "On request" means: when the user a
 
 ## Modules
 
-The modules for a report, a deck, a card, a chart, and a phone screen are in the table of tasks at the top. The others:
+The modules for a landing page, a report, a deck, a card, a chart, and a phone screen are in the table of tasks at the top. The others:
 
 | When | Read |
 |---|---|
@@ -96,7 +98,7 @@ The guides for one technology, and the module for React prop types, are listed i
 
 These were reviewed and are worth using, but they are not carried here. Install them from their source.
 
-- `design.md`, from Vercel (https://vercel.com/design.md): no license, and it is the brand guide of one company. Open it only for a piece that Vercel signs, or that someone signs with Vercel's written permission, and ask before you fetch it. For "in the style of Vercel" under another name, use `modules/reader-and-evidence.md` and the module of the piece, which take its ideas without its text, and sign the piece with its real author.
+- `design.md`, from Vercel (https://vercel.com/design.md): no license, and it is the brand guide of one company. Open it only for a piece that Vercel signs, or that someone signs with Vercel's written permission, and ask before you fetch it. For "in the style of Vercel" under another name, use `modules/reader-and-evidence.md`, `modules/visual-system.md`, and the module of the piece, which hold all of its rules without its brand or its text, and sign the piece with its real author.
 - `diagram-design`, [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design): MIT, 52 kinds of SVG diagram with a geometry checker. It is 326 files, too large to carry here. Install it when the user wants a designed diagram.
 - `anatomy`, [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy): isometric SVG figures that explain a technical idea, a kit with its own build scripts. The copy that was here was a port that depends on another agent's tools. Check the license of the original before you install it.
 - `next-best-practices`, from Vercel: no license in any published copy.

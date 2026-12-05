@@ -1,6 +1,6 @@
 # A report, a proposal, a benchmark, a calculator page
 
-A document that someone reads alone, at a desk, and may check line by line. Read `reader-and-evidence.md` first. Charts and tables follow `data-charts.md`. A report uses the same type scale and spacing as an interface: the project's system or, with none, `guides/better-typography/GUIDE.md` and `guides/better-layout/GUIDE.md`.
+A document that someone reads alone, at a desk, and may check line by line. Read `reader-and-evidence.md` and `visual-system.md` first. Charts and tables follow `data-charts.md`. A report uses the type roles and the spacing scale unchanged: those of the project's system or, with none, the default values in `visual-system.md`.
 
 ## The document
 

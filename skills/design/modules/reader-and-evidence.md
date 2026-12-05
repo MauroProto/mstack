@@ -1,6 +1,6 @@
 # A piece that argues: the reader, the answer, the evidence
 
-For anything made to inform or persuade someone outside the product: a report, a proposal, a benchmark, a comparison, a calculator page, a landing page, a slide deck, a social card. Read this first, then the module of the piece. For a screen of a product, use the `better-*` guides instead.
+For anything made to inform or persuade someone outside the product: a report, a proposal, a benchmark, a comparison, a calculator page, a landing page, a slide deck, a social card. Read this first, then `visual-system.md`, then the module of the piece. For a screen of a product, use the `better-*` guides instead.
 
 ## Five questions before any design
 
@@ -20,7 +20,7 @@ Ask the user only when a guess could change the meaning: money, a legal or secur
 |---|---|---|---|
 | Report, proposal, brief, benchmark, comparison | Alone, at a desk, to decide from evidence and sometimes to check it | The answer and the evidence that decides it | `report.md` |
 | Calculator or planning page | Alone, to test assumptions | The working tool | `report.md` |
-| Landing page or launch page | A visitor arrives cold and decides in seconds | What the product does, the main action, one proof | `page-floor.md` |
+| Landing page or launch page | A visitor arrives cold and decides in seconds | What the product does, the main action, one proof | `landing-page.md` |
 | Slide deck | A room follows a speaker; each slide is seen for seconds, from far away | One point per slide | `slide-deck.md` |
 | Social card, link preview, title card | Small, in a feed, next to competing content | One statement | `social-card.md` |
 
@@ -85,22 +85,19 @@ Then:
 
 Two tests before you build. Squint: the main claim or evidence is obvious and the reading path is stable. Blur the words: the layout still shows what leads, what belongs together, and what follows. If every block weighs the same, redesign.
 
+## Fit the project
+
+- Keep the framework, the file structure, the routes, the component conventions, the build system, and the output form of the project. Edit the files that naturally own the experience.
+- Do not force a filename, a single-file deliverable, raw HTML, or a new framework.
+- When there is no project, choose the smallest web implementation that runs. Semantic HTML, CSS, and a little JavaScript are the fallback.
+- The output form follows the request and the host: a web page, an HTML deck, a presentation file, or an image.
+- In a project that has a design system, use its installed tokens, components, controls, and theme API. Do not add a parallel layer of classes or a second theme.
+- In a project with a component library such as shadcn/ui, keep its stack and its configuration. Use its components only for behavior the piece needs, and check the scope, the theme, and the states of anything rendered in a portal. Keep a report rendered on the server, except for the controls that hold state.
+- Do not add third-party JavaScript, a chart library, an icon kit, stock assets, analytics, or any other dependency without the user's agreement.
+
 ## The look
 
-The values for type, color, and spacing come from the project's own system. With none, they come from the `better-*` guides, except in a deck or a card, where the module of the piece sets sizes and margins. This kind of piece adds:
-
-- **Authorship is real.** The piece carries the real name or mark of whoever signs it, once per view, where the eye starts or ends. Never redraw, recolor, or box a logo, never set another name beside it, and never imitate the look of a brand that is not the author.
-- **Type before surfaces.** Build the hierarchy with size, weight, and space before boxes or color. Use few sizes. Peers share size, weight, and number format; never shrink one because its text is longer. Headings are in sentence case and state the claim or the reader's question, not the genre. Rewrite before you shrink. Monospace is for code, commands, paths, and identifiers.
-- **Distance shows structure.** What belongs together sits closer. A heading sits nearer to what follows than to what precedes. A caption or a source sits next to what it qualifies. The same relationship gets the same distance everywhere. The values are in `guides/better-layout/GUIDE.md`.
-- **Everything aligns** to a shared edge, baseline, or column line. Gutters are wide enough that two columns never read as one line. An empty rectangle left by a row that is not full is a layout fault, not breathing room.
-- **Monochrome first.** Use color only when it carries meaning, such as a state, an action, or a data series, and pair it with a second cue. A number is not green because it is good news. No decorative gradients, glows, blobs, textures, glass, or shadows. A gradient is fine as a labeled data scale.
-- **Few surfaces.** One continuous background. A box or a border is for selection, interaction, a warning, or a grouping that spacing cannot show. No card around every section, and no card inside a card.
-- **Busy and loud are different faults.** When the piece is busy, remove, merge, or reorder content. When it is loud, lower the competing color, size, weight, and borders. Keep one anchor.
-- **Still by default.** Motion only explains a change of state, keeps continuity, or confirms an action. Nothing waits for an animation to be readable, and the piece is complete with motion off.
-- **Media is evidence.** Use a screenshot, a diagram, or a customer logo only when it was supplied and it proves or explains something. No stock images, decorative illustrations, or icons in colored tiles. When a visual is needed and none exists, show the thing itself from the supplied facts: the real command, a diff, a diagram of the mechanism. Never invent an interface state, terminal output, a metric, a flag, or a date to fill a picture.
-- **Plain copy.** Concrete nouns and active verbs. Name every action with a verb and its object. No hype words, no rhetorical questions, no exclamation marks.
-
-A strict modular grid, on request, is in `grid.md`.
+The shared visual system is in `visual-system.md`: authorship, the grid, type, vertical rhythm, words, color and surfaces, motion, media, access, and the default values. Read it before you build any of these pieces. A strict modular grid, on request, is in `grid.md`.
 
 ## When requirements compete
 
@@ -116,35 +113,55 @@ Protect them in this order:
 
 ## Habits to catch
 
-When one of these appears, rewrite so that the element is no longer needed. Do not shrink it or mute it.
+Do not ship any of these. When you catch one, rewrite so that the element is no longer needed; do not shrink it, mute it, or restyle it.
 
-- An all-caps label above every heading, or decorative section numbers.
-- A centered hero followed by a grid of cards, or a headline over a row of equal boxes, section after section.
-- Metric boxes where one composed comparison would say more.
-- A pill or a badge for ordinary metadata.
-- Borders that repair a weak hierarchy, or a dark rounded box around every chart.
-- Tiny grey text that makes the density fit.
-- A chart that decorates, or that repeats what a number already said.
-- Sections that restate the summary, the rationale, and the conclusion.
-- Copy that narrates how the piece was made.
+- All-caps or tracked labels above headings, kickers, overlines, and decorative section numbers.
+- Em dashes.
+- Decorative gradients, glows, blobs, stripes, textures, glass, or ornamental shadows.
+- A generic centered hero followed by a grid of cards.
+- Repeated metric boxes where one composed relationship would be clearer.
+- A badge, a pill, or a rounded capsule for ordinary metadata, chart notes, or editorial labels.
+- Cards inside cards, or borders that repair a weak hierarchy.
+- A dark rounded rectangle around every chart or calculator.
+- Arbitrary icon tiles, oversized icons, or mixed icon styles.
+- Tiny muted prose, arbitrary font sizes, peers with different values of type, or baselines that do not align.
+- A narrow table floating in a wide section, or a wide table squeezed into broken words.
+- Decorative charts, visualizations that repeat each other, a legend in place of direct labels, or color without meaning.
+- Repeated full-width bars that share no scale or show no visible difference.
+- The same silhouette for every section, whatever question it answers.
+- Recommendation, summary, rationale, and conclusion sections that say the same thing.
+- Copy that narrates the process: how the page was organized, why a chart was chosen, how the fields of the source were renamed. Keep the short captions that state a takeaway or a limit.
+- Visible theme controls, interface that exists only for print, stock imagery, fake screenshots, or brand marks used as decoration.
+- The author's name typed beside a drawn symbol in place of the real mark.
+- The name of a product, a team, or an event set beside the mark as an improvised lockup.
+- Rounded bars, columns, tracks, or legend swatches in a chart.
+- Arrowheads that differ in size or shape, sit off their line, or let the stroke show past the tip.
+- Invented commands, interface states, dates, labels, or metrics that fill a visual.
+- Hype words, rhetorical questions, and the cadence of a rebuttal.
+- A report cut into slides: small type, paragraphs, a document header on every frame, or a table the room cannot read.
+- A slide whose content is small and floats in the frame, with empty bands above and below, or with an empty lower half.
+- A headline over a row of equal boxes, slide after slide or section after section.
+- A landing page that reads as a memo, or a document that reads as a campaign.
 
-The opposite fault also counts: a sterile page of thin rules and empty margins. Restraint here means precise hierarchy, good type, clear evidence, strong alignment, and one deliberate tension.
+Do not answer these by producing a sterile template of the opposite kind. Restraint here means precise hierarchy, excellent type, clear evidence, strong alignment, and one deliberate tension. It is not only black, white, thin rules, and large empty margins.
 
 ## Check
 
-Render the real result at the size it ships: a page at desktop and phone widths in both themes, every slide at its frame, every card at its pixel size and again at one third. Then review in this order, and fix the largest fault that affects the whole piece before the small ones:
+Render the real result when the tooling exists, at the size it ships: a page at desktop and phone widths in both themes, every slide at its fixed frame, and every card at its pixel size and again at one third. Look at the first screen, at the whole page, and at both themes, and check that the layout reflows.
 
-1. The first read: does the opening carry the argument?
-2. The fit to the piece, with the checks at the end of its module.
-3. The language: could the least specialized reader explain the answer from the headings and captions? Did every qualifier survive?
-4. The composition: one dominant object, no accidental empty space.
-5. The type and the distances.
-6. The evidence, with the checks in `data-charts.md`.
-7. Restraint: what can be removed without losing meaning?
-8. Themes and narrow widths.
-9. Access: semantics, focus, labels, text alternatives.
+Review in this order:
 
-Tell the user what you checked, what you could not render, and what is still open. Do not save the review to a file unless asked.
+1. **The first read.** Is the author clear at once? If the reader saw only the first screen, would they remember the main relationship, the decision, or the tool, and not only the title or the mood?
+2. **The fit to the piece.** Would a deck read from the back of a room, with one point per slide and nothing under the minimum size? On every slide, does the evidence cover at least two thirds of the height between the headline and the footer, and is anything still at its minimum size while the slide has room? Does a landing page show its headline, its action, and its proof on the first screen? Does a card carry one statement that survives at one third of its size? Did the frame, the density, or the type scale of another piece leak in?
+3. **The language.** Can the least specialized reader named in the brief explain the answer after reading the headings and the captions? Is every unfamiliar term defined in plain words? Did the simplification keep every qualifier that matters, and avoid a claim broader than the source supports? Does the method describe the method that was chosen and its limits, not a diary of the work?
+4. **The composition.** Is there one dominant object? Does each section move the argument forward? Is any empty space accidental?
+5. **The type.** Are the roles consistent, the values of peers equal, the baselines aligned, the prose readable, the gutters unmistakable, and the vertical rhythm built on relationships instead of one uniform gap? Does each visible gap have one owner? Can you name the relationship behind every vertical distance, and is every heading closer to its own content than to the block above?
+6. **The evidence.** Does the geometry prove the claim? Are the chart marks square, is every note centered on its mark, does every arrow sit centered between what it joins, and do all the arrowheads match? Do repeated rows share the exact lines of the label, the plot, the value, and the note? Are tables at full width? Does each header align like the cells of its column? Does a short row label wrap while another column has room? Does a repeated category waste a column? Is the default subset of an audit table neutral and declared? Are the chart labels clear? Is anything repeated without a new task for the reader?
+7. **Restraint.** Can a surface, a border, a pill, an icon, a label, a color, a paragraph, or a section be removed without losing meaning, an affordance, or rhythm? Then remove it.
+8. **Themes and reflow.** Do light and dark have the same hierarchy and contrast? Does the page recompose with no overflow and no wrapping letter by letter? At 390 px wide, is any table, command, or code block cut off instead of scrolling inside its own box?
+9. **Trust and access.** Are the semantics, the focus, the labels, the text alternatives, the sources, the caveats, and the behavior of the interaction sound?
+
+Fix the systemic fault with the highest impact, render again, and repeat until no known fault of look or use remains. Deliver the piece that was asked for, not a score, a diary of the process, a comparison log, or a critique of your own work. Tell the user what you checked, what you could not render, and what is still open. Do not save the review to a file unless asked.
 
 ---
 Written for mstack. The ideas come from Vercel's public `design.md`, version 2.3.0 (https://vercel.com/design.md). No text is copied, and nothing here speaks for that brand.

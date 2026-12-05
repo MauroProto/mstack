@@ -13,11 +13,11 @@ The modules in this pack adapt text from the project below. The copied guides ha
 | `modules/react-prop-types.md` | `narrow-react-prop-types`, [humanlayer/skills](https://github.com/humanlayer/skills) | `4d69d20f6e9b`, 2026-11-01 | MIT | The classification of props by their live calls, the order of the work, and the list of fallbacks, reworded and shortened into one page. The limit to components the repo owns is added. The copied guide it replaces is removed. |
 | `SKILL.md`, the Care column | `omh-accessibility-audit`, `omh-localization-review`, `omh-visual-qa`, [rlaope/oh-my-hermes](https://github.com/rlaope/oh-my-hermes) | `62f7cbd3eda8`, 2026-12-04 | MIT | The split between fixes the markup decides and fixes that need a person (`references/a11y-rules.md` of `omh-accessibility-audit`), the checklist for each translated string (`omh-localization-review`), and judging the image yourself (`omh-visual-qa`), reworded. |
 
-`modules/reader-and-evidence.md`, `modules/report.md`, `modules/slide-deck.md`, `modules/social-card.md`, `modules/data-charts.md`, and `modules/grid.md` were written for mstack.
+`modules/reader-and-evidence.md`, `modules/visual-system.md`, `modules/landing-page.md`, `modules/report.md`, `modules/slide-deck.md`, `modules/social-card.md`, `modules/data-charts.md`, and `modules/grid.md` were written for mstack.
 
 ## Ideas without text
 
-The four modules for a piece that argues (`reader-and-evidence`, `report`, `slide-deck`, `social-card`), most of `data-charts`, and the section on the opening of a landing page in `page-floor` take their ideas from Vercel's public `design.md`, version 2.3.0, read on 2026-12-05 at https://vercel.com/design.md. That file has no license, so none of its text is copied: the modules are written in other words, without its brand, its assets, or its stylesheet. Each of them says so in its last line.
+The six modules for a piece that argues (`reader-and-evidence`, `visual-system`, `landing-page`, `report`, `slide-deck`, `social-card`) and most of `data-charts` hold every rule of Vercel's public `design.md`, version 2.3.0, read on 2026-12-05 at https://vercel.com/design.md, except the rules about that company's brand, assets, and stylesheet. That file has no license, so none of its text is copied: the modules are written in other words. Each of them says so in its last line.
 
 ## Removed from the pack
 

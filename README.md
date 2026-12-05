@@ -3,7 +3,7 @@
 [![tests](https://github.com/MauroProto/mstack/actions/workflows/tests.yml/badge.svg)](https://github.com/MauroProto/mstack/actions/workflows/tests.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Nine packs of skills for coding agents, in one plugin: 187 skills in all. It works in Claude Code, Codex, Cursor, Droid, Gemini CLI, Antigravity, and opencode.
+Nine packs of skills for coding agents, in one plugin: 189 skills in all. It works in Claude Code, Codex, Cursor, Droid, Gemini CLI, Antigravity, and opencode.
 
 The base is always on: eight rules for coding work, loaded at the start of every session. The agent opens the other packs by itself when the task calls for one. A change that touches login opens `security`, a new component opens `design`, a vague request opens `plan`. Inside a pack it reads a short index and then only the skill that matches, so the rest costs no context.
 
@@ -67,7 +67,7 @@ Checked in Claude Code with six requests that name no skill. A file download beh
 | [`plan`](skills/plan/SKILL.md) | Interviewing a plan, sharpening a request, prototypes, product and scope choices, splitting work into tasks, handoffs, setting up a new repository, pull requests, releases and rollback, and store releases of mobile apps | 13 |
 | [`architect`](skills/architect/SKILL.md) | Module design, package boundaries, the domain model, state models, simplification, retries, shared state, and calls to an LLM provider; backend contracts, database locks and migrations, data pipelines, and infrastructure-as-code changes | 29 |
 | [`security`](skills/security/SKILL.md) | A review in four steps (security model, discovery, verification, fix), dependency alerts, auditing a skill or an MCP server, incidents, data that leaves the team, and references by class of bug and by framework | 23 |
-| [`design`](skills/design/SKILL.md) | Typography, color, layout, motion, accessibility, interface copy, forms and dialogs, component state, gestures, mobile web and phone layouts, terminal interfaces, building from a design, and reviewing an interface; reports, slide decks, social cards, and charts of data | 50 |
+| [`design`](skills/design/SKILL.md) | Typography, color, layout, motion, accessibility, interface copy, forms and dialogs, component state, gestures, mobile web and phone layouts, terminal interfaces, building from a design, and reviewing an interface; landing pages, reports, slide decks, social cards, and charts of data | 52 |
 | [`motion`](skills/motion/SKILL.md) | Device frames, product photos and films of software rendered to MP4, ffmpeg cuts, shot direction, breaking down a reference video, and a full production method for videos made from a brief | 16 |
 | [`ml`](skills/ml/SKILL.md) | Experiment rigor (splits without leaks, baselines, seeds), analyzing a table, statistics, Bayesian models, forecasting backtests, deciding whether to fine-tune and fine-tuning language and embedding models, GPU memory, evaluation logs, and compressing and serving models | 17 |
 | [`games`](skills/games/SKILL.md) | Game AI research: turning a game into a fast simulator, a replay viewer built from its own assets, and training an agent to play it under a budget; sprite sheets cut into aligned frames; checking that a browser game is playable | 3 |

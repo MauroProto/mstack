@@ -13,6 +13,7 @@ For a chart, a table of data, or a diagram in a page, a report, or a slide, when
 - **Numbers are aligned and formatted:** tabular figures, the same number of decimals, thousands separators, and dates the reader's locale expects.
 - **It works without color:** a second cue (position, a label, a dash pattern) and enough contrast against the background.
 - **It has a text equivalent:** a sentence with the finding, and the data in a table when it matters.
+- **Its text reads in both themes.**
 - **The caption says what to notice,** and what the chart does not show.
 - **The main proof gets the room.** When a chart carries the argument, give it the width, the height, and the contrast for the first read. The decisive series, exception, or threshold has the strongest emphasis in both themes.
 

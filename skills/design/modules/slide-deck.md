@@ -2,7 +2,7 @@
 
 Slides support a speaker. Each one is seen for seconds, from the back of a room, while someone talks. So: fewer words, larger type, one point at a time. What the audience has to study goes in an appendix or in a document.
 
-Read `reader-and-evidence.md` first. In a deck, the sizes and margins below win over the `better-*` guides; contrast and text alternatives still hold. When the repo or the user has a deck template, its frame and its type win, and the rules about content still apply.
+Read `reader-and-evidence.md` and `visual-system.md` first. In a deck, the sizes and margins below win over the `better-*` guides; contrast and text alternatives still hold. When the repo or the user has a deck template, its frame and its type win, and the rules about content still apply.
 
 ## The deck
 
@@ -28,7 +28,7 @@ Read `reader-and-evidence.md` first. In a deck, the sizes and margins below win 
 | Code | Monospace, 28 px or more. Show only the lines that matter. Put before and after on separate slides when both do not fit |
 | Footer, slide number, source line | 20 to 24 px. Nothing smaller appears on a slide |
 
-The sizes are ranges. The lower end is for a slide that is full; when the body has room, use the upper end. Large type needs tighter letter spacing and a line height near 1: check it against the typeface. For a frame of another size, scale every value with it.
+The sizes are ranges. The lower end is for a slide that is full; when the body has room, use the upper end. Headlines use the heading weight and tight letter spacing, about -0.06em in a geometric sans. Type above 96 px and large numerals use -0.02em to -0.04em. Check it against the typeface. For a frame of another size, scale every value with it.
 
 ## Check
 
