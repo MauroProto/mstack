@@ -17,13 +17,13 @@ Find the task, read the first file, and read the next ones when the work reaches
 
 | Task | Read first | Then |
 |---|---|---|
-| A new page or an explicit redesign, when the brief leaves the look open | `guides/frontend-design/GUIDE.md` | `modules/page-floor.md`, then the owner of each topic you touch. For a landing page or a launch page, also the row below |
+| A new page or an explicit redesign, when the brief leaves the look open | `modules/visual-system.md` | `guides/frontend-design/GUIDE.md` for the direction, `modules/page-floor.md`, then the owner of each topic you touch. For a landing page or a launch page, use the row below |
 | A new screen or component in an app that exists | The module of its topic: `modules/forms.md`, `modules/ui-state.md`. When none fits, `guides/better-layout/GUIDE.md` | The owner of each topic you touch |
 | Polishing a screen that exists and looks rough | `guides/better-layout/GUIDE.md` | `guides/better-typography/GUIDE.md`, then `guides/better-ui/GUIDE.md` |
 | Reviewing a screen, a flow, or a whole interface | `guides/better-interface/GUIDE.md` | The seven owners it names, before you report. Say which ones you did not open. |
 | Animating something in an interface | `guides/better-motion/GUIDE.md` | The motion rows under "Support" |
 | A screen people use on a phone | `modules/phone-density.md` | `guides/mobile-native/GUIDE.md` |
-| A landing page or a launch page | `modules/reader-and-evidence.md` | `modules/visual-system.md`, then `modules/landing-page.md` |
+| A landing page or a launch page | `modules/reader-and-evidence.md` | `modules/visual-system.md`, then `modules/landing-page.md`, then `guides/frontend-design/GUIDE.md` for the direction, and `modules/page-floor.md` |
 | A report, a proposal, a benchmark, a comparison, or a calculator page | `modules/reader-and-evidence.md` | `modules/visual-system.md`, then `modules/report.md`, and `modules/data-charts.md` for its charts and tables |
 | A slide deck | `modules/reader-and-evidence.md` | `modules/visual-system.md`, then `modules/slide-deck.md` |
 | A social card, a link preview, or a title card | `modules/reader-and-evidence.md` | `modules/visual-system.md`, then `modules/social-card.md` |
@@ -35,7 +35,8 @@ Which file wins when two disagree:
 
 - In the interface of a product and in a report, the seven owners of a topic, listed below, set the rules and the values.
 - In a slide deck or a social card, the sizes and margins of its module win.
-- In a landing page, `frontend-design` sets the look when the brief leaves it open. The rules of `modules/landing-page.md` about the first screen, the actions, and the proof hold under any look.
+- In a new page or a landing page, use both `modules/visual-system.md` and `frontend-design`. `visual-system` is the base: the grid, the type roles, the vertical rhythm, the words, the restraint, the default values, and the check. `frontend-design` adds what is specific to this brief: the subject, the idea of the hero, the typeface, and the one bold element. Where they disagree, `visual-system` wins.
+- When the user asks for a style, a color, or a personality of its own, `frontend-design` sets the palette and the typefaces, and the rules of `visual-system` and `modules/landing-page.md` about structure, rhythm, the first screen, the actions, and the proof still hold.
 - Contrast, focus, and text alternatives never yield.
 - The other guides defer to the owners where they overlap.
 
@@ -55,7 +56,7 @@ Seven of them own a topic: open the owner of the topic you are working on. The l
 | Accessibility: keyboard, focus, ARIA, names, forms, announcements, zoom (WCAG 2.2) | `guides/better-accessibility/GUIDE.md` | It does not yet cover consistent help (3.2.6) or redundant entry (3.3.7), and covers accessible authentication (3.3.8) only as not blocking paste. Fix by yourself only what the markup decides, such as empty alt text for an image inside a labeled control. Alt text, a link's purpose, or a field's label that depends on what the content means goes to a person as a list. |
 | Interface copy: labels, errors, empty states, confirmations | `guides/better-writing/GUIDE.md` | For translated strings, check each one: placeholders intact, the plural forms of the target language, longer or cut text, date, number, and currency formats, the register, and brand names and commands left as written. |
 | Reviewing a screen, a flow, or a whole interface: one ranked report | `guides/better-interface/GUIDE.md` | Open the seven owners before you report, or say which topics were not reviewed. |
-| The look of a new page or an explicit redesign, when the brief leaves it open | `guides/frontend-design/GUIDE.md` | Not for a screen in an app that has a look already. Spend the boldness in one place. Review the plan against the brief before building. |
+| The look of a new page or an explicit redesign, when the brief leaves it open | `guides/frontend-design/GUIDE.md` | Not for a screen in an app that has a look already. Read `modules/visual-system.md` before it: that module is the base, and this guide adds the direction. Spend the boldness in one place. Review the plan against the brief before building. |
 
 ## Support
 

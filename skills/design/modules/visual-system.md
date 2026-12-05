@@ -2,6 +2,8 @@
 
 The visual system shared by a report, a landing page, a slide deck, and a card. Read `reader-and-evidence.md` first. The module of the piece sets the scale, the frame, and the density, and it wins where it disagrees with this file.
 
+On a new page with the look left open, this file is the base and `guides/frontend-design/GUIDE.md` adds the direction: what the page is about, the idea of its hero, its typeface, and the one bold element. Keep everything around that element inside the rules below. When the user asks for a style, a color, or a personality of its own, that guide sets the palette and the typefaces, and the rules below about the grid, the rhythm, the hierarchy, the evidence, and access still hold.
+
 In a repo with its own design system, use its tokens, components, type, and theme API instead of the values at the end of this file. Do not add a second system next to it. The rules about relationships still apply: alignment, rhythm, restraint, and honest evidence.
 
 All the pieces speak one visual language: one type family, a neutral palette, one grid, the real product and the real evidence as the imagery, and restraint. Between a report, a landing page, a deck, and a card, what changes is the scale, the density, and the pacing. The language does not change. None of them should look like the interface of a product, a generic SaaS template, or a stock slide theme.

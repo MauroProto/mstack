@@ -1,6 +1,6 @@
 {
   "name": "mstack",
   "displayName": "mstack",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Skills for coding agents: an engineering base, planning, architecture, security, and guides for specific technologies."
 }

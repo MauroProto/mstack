@@ -2,7 +2,7 @@
 
 A visitor arrives cold and decides in seconds whether the page is for them. The page makes what the product does unmistakable, proves it, and makes the next action obvious. It stays neutral, typographic, and exact: the energy comes from scale, from proof, and from the product itself, never from adjectives or effects.
 
-Read `reader-and-evidence.md` and `visual-system.md` first. The minimum checks of any new page are in `page-floor.md`. When the brief leaves the look open and `guides/frontend-design/GUIDE.md` sets it, the rules below about the first screen, the actions, and the proof still hold, and the sizes become defaults.
+Read `reader-and-evidence.md` and `visual-system.md` first. The minimum checks of any new page are in `page-floor.md`. Then read `guides/frontend-design/GUIDE.md` for the direction: the subject, the idea of the hero, the typeface, and the one bold element. The rules here and in `visual-system.md` are the base, and they win where that guide disagrees. When the user asks for a style, a color, or a personality of its own, that guide sets the palette and the typefaces, the sizes below become defaults, and the rules about the first screen, the actions, and the proof still hold.
 
 ## The page
 
