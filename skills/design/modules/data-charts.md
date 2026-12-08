@@ -13,7 +13,7 @@ For a chart, a table of data, or a diagram in a page, a report, or a slide, when
 - **Numbers are aligned and formatted:** tabular figures, the same number of decimals, thousands separators, and dates the reader's locale expects.
 - **It works without color:** a second cue (position, a label, a dash pattern) and enough contrast against the background.
 - **It has a text equivalent:** a sentence with the finding, and the data in a table when it matters.
-- **Its text reads in both themes.**
+- **Its text reads in both themes.** A caption names a bar by its label, not by a shade such as "the darkest bar", because the shades swap between themes.
 - **The caption says what to notice,** and what the chart does not show.
 - **The main proof gets the room.** When a chart carries the argument, give it the width, the height, and the contrast for the first read. The decisive series, exception, or threshold has the strongest emphasis in both themes.
 
@@ -28,6 +28,8 @@ For a chart, a table of data, or a diagram in a page, a report, or a slide, when
 ## Rows of bars
 
 Lay out the set as one grid, not row by row. One lane holds the labels, one holds the plot, and one holds each column of values or notes. Every track starts and ends on the same lines, and only the fill changes. Use a parent grid or a subgrid, not columns sized by the content of each row. A row whose label changes the width of its plot is a bug.
+
+On a narrow screen, the rows reflow before they scroll. Put the label and the value on one line and the bar under them, or drop a secondary column, so that every value is on screen at 390 px without scrolling sideways. Scroll the set inside its own box only when the reader has to look up many columns. The caption and the notes stay outside the box that scrolls, so that they wrap and are never cut.
 
 ## Marks and notes
 
@@ -69,7 +71,7 @@ Look at the result rendered, at the narrowest width the page supports, with the 
 
 - Does the geometry prove the claim in the title?
 - Does every length start at zero, or say that it does not?
-- Do rows of bars share the lines of the label, the plot, and the values?
+- Do rows of bars share the lines of the label, the plot, and the values? At 390 px, is every value on screen, and does the caption wrap?
 - Does each header align like its cells, and is any short label wrapped while another column has room?
 - Do all the arrowheads and marker lines match?
 - Does anything repeat a number that the reader already has?

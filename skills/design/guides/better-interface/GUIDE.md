@@ -41,19 +41,19 @@ A documented convention settles matters of taste but never excuses a trigger or 
 
 ## 4. Use domain skills as the sources of truth
 
-Load every owning skill below and complete each domain review before consolidation. Review in this order so foundational failures are not hidden by polish:
+Read every owning guide below, each one in full, and complete each domain review before consolidation. They are files next to this one, so they are always available. Review in this order so foundational failures are not hidden by polish:
 
-1. `better-accessibility`
-2. `better-layout`
-3. `better-writing`
-4. `better-typography`
-5. `better-colors`
-6. `better-ui`
-7. `better-motion`
+1. `../better-accessibility/GUIDE.md`
+2. `../better-layout/GUIDE.md`
+3. `../better-writing/GUIDE.md`
+4. `../better-typography/GUIDE.md`
+5. `../better-colors/GUIDE.md`
+6. `../better-ui/GUIDE.md`
+7. `../better-motion/GUIDE.md`
 
 From each, take its principles, its references and its verification checks. Its severity ladder and its format are for standalone use; the ones in this file replace them.
 
-If an owning skill is unavailable, mark that domain `Not reviewed`, name it and continue with the rest. Do not recreate its rules from memory, substitute a neighbour or claim holistic coverage.
+Skip a guide only when the interface has nothing in its domain, such as no motion at all. Mark that domain `Not reviewed`, name it and continue with the rest. Saving time is not a reason to skip one. Do not recreate its rules from memory, substitute a neighbour or claim holistic coverage.
 
 When two skills appear to cover one issue, assign it to the owner of the underlying rule and note secondary effects in the **Why** cell.
 

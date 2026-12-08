@@ -60,6 +60,7 @@ Where the mark sits, and what goes with it, is set by the module of the piece.
 - Build the hierarchy with type before surfaces or color.
 - Separate paragraphs with space. No indent on the first line.
 - Look at the important line breaks. Fix a word stranded in a large heading or a lede by improving the copy or the measure, not by shrinking that one element.
+- A number stays on one line with its unit, and a version or a product name stays whole. Join them with a non-breaking space: `65&nbsp;MB`.
 
 ## Vertical rhythm
 
@@ -132,6 +133,7 @@ Test it: list the vertical distances from top to bottom. If you cannot name the 
 - Keep type and controls at readable sizes on a narrow screen.
 - A short comparison may stack. A long ledger may scroll inside its own box when reordering and simplifying cannot keep the lookup.
 - On a narrow screen, a table, a code block, or a command scrolls inside its own container with its content whole. The page or a parent never clips it.
+- Only the table or the code scrolls. Its caption, its notes, and its heading stay outside the box that scrolls. Evidence the reader needs at a glance, such as the values of a row of bars, reflows so that it is on screen without scrolling sideways.
 - A slide or a card keeps real text in reading order, enough contrast for its fixed theme, and a text alternative for every chart.
 
 ## Default values

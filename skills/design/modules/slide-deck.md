@@ -13,7 +13,7 @@ Read `reader-and-evidence.md` and `visual-system.md` first. In a deck, the sizes
 - **Kinds of slide.** Title, statement, single number, evidence, comparison, quote, code, section break, closing. Change the kind with the content and hold the grid. A deck where every slide is a headline over a row of boxes has one kind.
 - **One theme for the whole deck,** chosen from the room, because a deck cannot follow its viewer. A dark background with light type for a stage or a dim room. A light background for a bright room, a shared screen, or a deck that will be read or printed. When the setting is unknown, ask; without an answer, use dark. One inverted slide may mark a turn, such as a section break or the ask. An accent color appears only when it carries meaning.
 - **Authorship.** The title slide carries the author's name or mark. Every other slide carries one small mark in the same corner of a quiet footer. The deck title and the slide number, if shown, sit together in the opposite corner. Never two marks on one slide, and no document header on a slide.
-- **Evidence.** One chart or comparison per slide, with about six marks at most, labeled directly, and the unit and basis in one caption line. Simplify the chart for the room and keep the exact values in the appendix. The caveat that changes how to read a claim stays on the same slide as the claim.
+- **Evidence.** Charts and tables follow `data-charts.md`: the bar or the series that the slide is about leads, and the rest is grey. One chart or comparison per slide, with about six marks at most, labeled directly, and the unit and basis in one caption line. Simplify the chart for the room and keep the exact values in the appendix. The caveat that changes how to read a claim stays on the same slide as the claim.
 - **The build.** Use the output the user asked for: an HTML deck, a presentation file, or images. In HTML, each slide is a frame of fixed size that scales to the window as a whole, not a page that reflows. Slides are still. Reveal in steps only to pace an argument.
 
 ## Sizes at 1920 × 1080
@@ -35,7 +35,7 @@ The sizes are ranges. The lower end is for a slide that is full; when the body h
 Render every slide at its frame.
 
 - Read the headlines alone, in order. Is the argument whole?
-- Does each slide make one point, with a headline of two lines at most and about 40 words at most?
+- Does each slide make one point, with a headline of two lines at most and about 40 words at most? Is any number split from its unit at a line break?
 - Is anything smaller than 20 px, or any chart or table text smaller than 28 px?
 - Does the evidence cover two thirds of the body? Is anything at its minimum size while the slide has room?
 - Flip through quickly. Do the titles and footers stay in place?

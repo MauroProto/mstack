@@ -545,8 +545,8 @@ SKILLS.update({
             "GUIDE.md",
             "Say so and ask the user to run `interface-review`, which is user-invoked and cannot be started from here. Never resolve a change scope yourself, because a guessed diff gives the report a scope nobody can check.",
             "Say so and follow `../interface-review/GUIDE.md`, which resolves the change scope and hands the review back here. Never guess a change scope, because a guessed diff gives the report a scope nobody can check.",
-        )],
-        "A change review now goes to the `interface-review` guide next to it; the source asked the user to start it.",
+        ), sub("GUIDE.md", 'Load every owning skill below and complete each domain review before consolidation.', 'Read every owning guide below, each one in full, and complete each domain review before consolidation. They are files next to this one, so they are always available.'), sub("GUIDE.md", '1. `better-accessibility`\n2. `better-layout`\n3. `better-writing`\n4. `better-typography`\n5. `better-colors`\n6. `better-ui`\n7. `better-motion`', '1. `../better-accessibility/GUIDE.md`\n2. `../better-layout/GUIDE.md`\n3. `../better-writing/GUIDE.md`\n4. `../better-typography/GUIDE.md`\n5. `../better-colors/GUIDE.md`\n6. `../better-ui/GUIDE.md`\n7. `../better-motion/GUIDE.md`'), sub("GUIDE.md", 'If an owning skill is unavailable, mark that domain `Not reviewed`, name it and continue with the rest.', 'Skip a guide only when the interface has nothing in its domain, such as no motion at all. Mark that domain `Not reviewed`, name it and continue with the rest. Saving time is not a reason to skip one.')],
+        "A change review now goes to the `interface-review` guide next to it; the source asked the user to start it. The seven owning guides are named by path and are read in full; the source named them as skills that might be unavailable.",
     ),
     "build-design": (
         J, "skills/build-design",
