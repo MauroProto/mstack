@@ -1,6 +1,6 @@
 ---
 name: mstack
-description: Engineering base. Eight rules for coding work, and one module each for shaping new code, debugging a failure, handling a production outage, writing or changing tests, judging what a change could break, working through a migration or a sweep of many steps, measuring performance or an eval, checking work or answering a review before calling it done, getting a second review with fresh context, writing a verification skill for a project, cleaning up code, researching an API or a past decision, writing docs or commit messages, auditing always-loaded context, TypeScript, and Swift. Use when the task is any of these, or when the user says mstack. Also holds guides for repairing git state, debugging native binaries, Rust, geospatial overlays, Playwright CLI, agent-desktop, Obsidian, Defuddle, Knap, and PDFx.
+description: Engineering base for code shape, debugging, production outages, tests, change impact, migrations, bulk edits, performance and evals. Use for requested code reviews, high-risk changes, review feedback, second opinions and project verification skills. Also covers cleanup, API and history research, docs, commit messages, context audits, Git recovery, TypeScript, Swift, Rust, native debugging, geospatial overlays, Playwright CLI, agent-desktop, Obsidian, Defuddle, Knap and PDFx. Open when the user names mstack.
 ---
 
 # mstack
@@ -14,32 +14,32 @@ Eight rules apply to all work. Each module is a separate file: read it when its 
 3. When two fixes built on the same premise have failed, test the premise before trying a third.
 4. Fix the cause, not the symptom. A guard, retry, or default that hides the failure is not a fix.
 5. Before stating how an API behaves or why a decision was made, read the installed version, its documentation, or the history.
-6. After a change, run the real artifact before saying it is done, and say what you did not verify.
+6. After a change, compare the diff with the request, exercise the real artifact and say what you verified and what you could not. This quick check is enough for routine work.
 7. Inside the request and reversible: go ahead, and say what you assumed. Commit, push, open a PR, install, or start a subagent only when asked. Before you undo, clean, or delete, find out which changes were already there, and do not destroy state you did not create without permission. Keep secrets out of commands and output.
 8. The second time the same correction comes up, propose a type, lint rule, or test that prevents it, and delete the duplicated instruction.
 
 ## Modules
 
-Paths are relative to this file.
+Paths are relative to this file. For routine changes, finish with rule 6 alone. Choose a full review by risk, even for a one-line change.
 
 | Trigger | Read |
 |---|---|
 | Writing new logic with state, branches, or outside data; designing a type or a signature; replacing an internal API | `modules/code-shape.md` |
-| Something is broken, failing, flaky, or slow and the cause is unknown | `modules/debugging.md` |
+| A bug, flaky failure, recurring regression or unexplained slowdown. Start with the smallest check that distinguishes the cause | `modules/debugging.md` |
 | Production is down, wrong, or degraded right now | `modules/outage.md` |
 | Writing or changing a test, or fixing a bug that has a cheap test path | `modules/testing.md` |
 | "What could this break", a diff you do not trust, a changed contract, a schema migration, or a dependency upgrade | `modules/change-impact.md` |
 | A sweep, a migration, a rewrite in phases, or the same edit across many files | `modules/long-work.md` |
 | Producing or reporting a performance number or an eval score | `modules/measuring.md` |
-| About to report work as finished, reviewing a diff, or answering review comments | `modules/closing.md` |
+| A requested code review, review feedback, or risk to authentication, permissions, money, stored data, public contracts or concurrency. Also use when the impact is unclear or rollback is hard | `modules/closing.md` |
 | The user asks for a second agent or another model to review the change, or a high-risk change is about to be reported as done | `modules/second-review.md` |
 | Asked for a way to let the agent start the app and check its own work, or the same manual check keeps falling to the user | `modules/verify-skill.md` |
 | Asked to clean up code or trim comments | `modules/code-cleanup.md` |
 | Asked to research or look something up, or to explain why code is the way it is | `modules/research.md` |
 | Writing docs, a README, a PR description, or a commit message | `modules/prose.md` |
 | Asked to audit what the agent loads in every session, or to write `AGENTS.md`, `CLAUDE.md`, or a rules file | `modules/context-audit.md` |
-| Editing a `.ts` or `.tsx` file | `modules/typescript.md` |
-| Writing, reviewing, or migrating Swift | `modules/swift.md` |
+| TypeScript logic, data validation, contracts or type errors in `.ts` or `.tsx` | `modules/typescript.md` |
+| Swift code, review or migration. Pick the relevant topic from the index | `modules/swift.md` |
 
 Two more modules are external skills. mstack does not copy them. If the skill is installed, use it; if not, name it and go on without it.
 

@@ -5,7 +5,13 @@
 
 Nine packs of skills for coding agents, in one plugin: 189 skills in all. It works in Claude Code, Codex, Cursor, Droid, Gemini CLI, Antigravity, and opencode.
 
-The base is always on: eight rules for coding work, loaded at the start of every session. The agent opens the other packs by itself when the task calls for one. A change that touches login opens `security`, a new component opens `design`, a vague request opens `plan`. Inside a pack it reads a short index and then only the skill that matches, so the rest costs no context.
+The agent starts with eight base rules and opens packs as needed. Each pack has an index that points to the files for the task. A login change opens `security`. A new component opens `design`, which follows the project's visual identity and checks accessibility.
+
+For an open-ended improvement, the agent automatically uses [sharpen](skills/plan/modules/sharpen.md) from `plan`. It turns your request into a concrete goal and a check, then carries out the changes you asked for. Questions and audits stay read-only.
+
+Routine changes finish with a quick check of the diff and the actual result. A requested code review, a risky change or an unclear impact calls for a [full review](skills/mstack/modules/closing.md), even for a one-line edit.
+
+For a ticket, [kickoff](skills/plan/modules/kickoff.md) follows the requested scope. Ask for a diagnosis to get findings or ask for a fix to get implementation and verification. [Debugging](skills/mstack/modules/debugging.md) starts with a focused reproduction and expands for complex or recurring failures. [Swift](skills/mstack/modules/swift.md) and [TypeScript](skills/mstack/modules/typescript.md) open examples by topic.
 
 ## Install
 
@@ -19,6 +25,7 @@ The script finds the supported tools on the machine and installs mstack in each 
 |---|---|
 | `--only claude,codex` | Installs only in the tools named |
 | `--dry-run` | Prints what it would run and changes nothing |
+| `--check` | Checks local skill files, cache versions and managed instructions without installing or changing anything |
 | `--uninstall` | Removes mstack from the tools |
 | `--no-rules` | Does not add the base rules to a tool's global instructions file |
 
@@ -39,13 +46,15 @@ Pass an option after `bash -s --`, for example `... | bash -s -- --dry-run`. The
 
 Inside Claude Code: `/plugin marketplace add MauroProto/mstack`, then `/plugin install mstack@mstack`. To try a local clone without installing it: `claude --plugin-dir /path/to/mstack`.
 
-For Cursor and opencode, the script does not replace a skill folder that already exists. It leaves the folder and reports it.
+For Cursor and opencode, the script leaves other skill folders and links alone. It reports incomplete folders and broken links as failures. It also preserves instruction files with unmatched or repeated mstack markers and reports the conflict.
 
 Any other agent that reads `SKILL.md` files can use the folders under `skills/` directly.
 
 </details>
 
 ## How the base stays loaded
+
+From a checkout, run `bash install.sh --check` to inspect the files for all detected tools. Use `--only cursor,codex` to narrow the check. For versioned caches it inspects the highest version on disk, or the most recent Droid cache. This checks files only. A host may have a different version active or the plugin disabled.
 
 The base rules and the table that says which pack to open are one short file, [`skills/mstack/RULES.md`](skills/mstack/RULES.md). Each tool loads it in its own way:
 
@@ -81,6 +90,7 @@ Inside a pack there are two kinds of skill. A **module** is written or adapted f
 skills/<pack>/
   SKILL.md          the index: which signal opens which file
   modules/          text written or adapted for mstack
+  references/       optional supporting material for a module
   THIRD_PARTY.md    where each module comes from
   licenses/
   guides/<name>/    a third-party skill, with SKILL.md renamed GUIDE.md
@@ -93,7 +103,7 @@ skills/<pack>/
 - **The copies are rebuilt by a script.** `tools/vendor_tech.py` copies each guide from its source and applies the listed edits, so a change is never made by hand.
 - **One hook, and it only prints.** The plugin's single hook runs `cat` on the rules file when a session starts. There is no MCP server and nothing runs per message.
 - **Nothing publishes or spends by default.** Where a copied skill uploaded a model, created a public page, or started a paid job on its own, the copy does it only when the user asks. The change is listed.
-- **What could not be copied is named.** Each index has a "Not copied" section with the reason: a license that does not mix, telemetry on by default, or size.
+- **What could not be copied is named.** A pack can list external references in its index or link to the reasons in its source notes, as [design does](skills/design/THIRD_PARTY.md#not-copied).
 
 ## Licenses
 

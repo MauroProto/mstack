@@ -3,8 +3,7 @@ name: game-autoresearch
 description: >-
   General, model-agnostic workflow and toolkit for autonomous game AI research:
   locally decompile a game into a fast Rust simulator, assess and wrap an
-  existing web or native/open-source game, or bring your own environment; spawn
-  a parallel subagent to build a game-native local HTML visual replay verifier
+  existing web or native/open-source game, or bring your own environment; build a game-native local HTML visual replay verifier
   using 100% original in-game assets; optimize and benchmark training speed
   early on Modal (L40S and H100 defaults); bootstrap with PPO + scripted
   teachers / behavioral cloning (letting the agent adapt methods to the game);
@@ -15,6 +14,10 @@ description: >-
 ---
 
 # Game Autoresearch
+
+Work locally in one session by default. Delegate only when the user explicitly
+requests other agents. A budget or score target alone does not authorize paid
+runs, installs, uploads, commits or pushes. Use only authorized assets.
 
 A general, model-agnostic framework for turning any game into a high-throughput
 AI research environment, verifying it visually with real in-game assets,
@@ -37,8 +40,8 @@ disciplinedly until a budget or performance target is met.
    and **`$/1M steps`** across Modal **`L40S` vs `H100`** on a 2-minute
    micro-benchmark. Early throughput optimization routinely buys **5×–25×**
    more experience per dollar.
-4. **Build the real-asset visual replay verifier in parallel.** Right after
-   decompilation (or env setup), spawn a parallel subagent to build a local
+4. **Build the real-asset visual replay verifier early.** Right after
+   decompilation (or env setup), build a local
    HTML5 Canvas replay verifier using **100% original in-game assets** (zero
    hand-drawn placeholders) styled like the game's own UI, and verify it live
    in a browser.
@@ -60,12 +63,12 @@ disciplinedly until a budget or performance target is met.
 Phase 0: Contract & Scaffold (env path, budget/target, loop mode, adapter, workspace)
    │
    ▼
-Phase 1: Environment + Parallel Visual Replay Verifier
-   ├── Path A: Local Decompile (.game_data/) ──┬─► Subagent A: Fast Rust Sim + Live Oracle
-   │                                           └─► Subagent B: Local HTML Replay Verifier (100% real assets, game UI, browser check)
-   ├── Path B: Bring Your Own Env (BYOG) ──────┬─► Subagent A: Fast Vectorized Bridge + Parity
-   │                                           └─► Subagent B: Local HTML Replay Verifier
-   └── Path C: Existing Web / Native Game ─────► Assess headless speed → Wrap natively OR port to Rust (+ Parallel Visual Verifier)
+Phase 1: Environment + Visual Replay Verifier
+   ├── Path A: Local Decompile (.game_data/) ──┬─► Step 1: Fast Rust Sim + Live Oracle
+   │                                           └─► Step 2: Local HTML Replay Verifier (100% real assets, game UI, browser check)
+   ├── Path B: Bring Your Own Env (BYOG) ──────┬─► Step 1: Fast Vectorized Bridge + Parity
+   │                                           └─► Step 2: Local HTML Replay Verifier
+   └── Path C: Existing Web / Native Game ─────► Assess headless speed → Wrap natively OR port to Rust (+ Visual Verifier)
    │
    ▼
 Phase 2: $0 Local Smoke, Live Browser Replay Check & 3-Tier Eval Setup
@@ -99,8 +102,7 @@ Confirm these inputs upfront:
   - `campaign`: multi-phase hypothesis loop across sim, rewards, teachers, and
     models (`NOTES.md` + `budget_ledger.json`).
   - `git-ratchet`: fast single-file overnight loop (`train.py` + `results.tsv`,
-    fixed short timeboxes, keep improvements/simplifications, `git reset`
-    regressions) once simulator and eval are frozen.
+    fixed short timeboxes, keep improvements/simplifications, undo only your isolated experiment changes on regressions) once simulator and eval are frozen.
 - **Compute default:** **Modal (`L40S` and `H100`)** for cloud training and
   speed comparisons, plus local CPU/MPS for `$0` smoke checks. Do not add other
   cloud providers unless there is a strong reason.
@@ -117,12 +119,12 @@ python3 scripts/init_autoresearch_project.py \
 
 ---
 
-## Phase 1 — Environment + Parallel Visual Replay Verifier
+## Phase 1 — Environment + Visual Replay Verifier
 
 Read [references/decompile-and-rust-sim.md](references/decompile-and-rust-sim.md)
 and [references/visual-replay-verifier.md](references/visual-replay-verifier.md).
 
-### Choose the Environment Track (Subagent Track A)
+### Choose the Environment Track
 - **Path A — Local Decompile → Clean-Room Rust Simulator:**
   1. Decompile locally into gitignored `.game_data/` (`ilspycmd` for Unity
      Mono / XNA `.NET`; direct parse for Lua/XML/JSON/VPK) and measure the
@@ -152,9 +154,9 @@ and [references/visual-replay-verifier.md](references/visual-replay-verifier.md)
      state, extract its rules/data tables into a clean Rust sim and use the
      original game as the differential parity oracle.
 
-### Parallel Subagent Track — Visual Replay Verifier ("Replay Built for All")
+### Visual Replay Verifier ("Replay Built for All")
 **Immediately after Phase 1A decompilation (or native/web asset discovery)**
-and once the compact replay/frame schema is frozen, spawn a parallel subagent:
+and once the compact replay/frame schema is frozen, continue in this session:
 1. **Extract 100% original in-game assets locally** into gitignored
    `.game_data/Textures/` via a user-side script (`scripts/extract_textures.py`).
    Never commit extracted assets.
@@ -267,6 +269,10 @@ Read [references/research-loop-adapters-and-pitfalls.md](references/research-loo
    python3 scripts/budget_ledger.py \
      --ledger budget_ledger.json check --planned-usd 5.50 --planned-hours 0.8
    ```
+   Use a unique job ID per run. Reserve with `hold --job ID --usd USD --hours HOURS`
+   before starting. Close with `settle` and the actual cost and time. Reuse the
+   same ID and payload on retry. Reconcile any conflict before proceeding.
+   Keep the ledger and its sibling lock file together on local storage.
 2. **Run your chosen outer loop until budget or target stops it:**
    - *Multi-Phase Hypothesis Campaign (`NOTES.md`):* One clear hypothesis per
      round, check live logs at minute 5–15 (cancel early if broken, keep Volume
@@ -275,7 +281,7 @@ Read [references/research-loop-adapters-and-pitfalls.md](references/research-loo
      Modal apps/volumes if running parallel tracks.
    - *Fast Single-File Git-Ratchet (`results.tsv`):* Once simulator and eval
      are frozen, iterate on one training file in short fixed timeboxes, keep
-     improvements or neutral simplifications, `git reset` regressions.
+     improvements or neutral simplifications, undo only your isolated experiment changes on regressions.
 3. **Final evaluation:** Grade the selected checkpoint(s) on the **locked
    held-out final test seeds** (reporting composite metrics, not a single
    hackable scalar). For competitive or multi-policy campaigns, end with a

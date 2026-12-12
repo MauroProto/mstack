@@ -26,10 +26,7 @@ class Guides(unittest.TestCase):
 
     def test_every_path_in_the_index_exists(self):
         paths = re.findall(r"`(guides/[a-z0-9-]+/GUIDE\.md)`", self.index)
-        # The table of tasks names guides a second time on purpose; every other table gives a guide one row.
-        tables = "".join(section for section in re.split(r"(?m)^## ", self.index) if not section.startswith("Start from the task"))
-        listed = re.findall(r"(?m)^\| [^|\n]+ \| `(guides/[a-z0-9-]+/GUIDE\.md)` \|", tables)
-        self.assertEqual(len(listed), len(set(listed)), "a guide has two rows")
+        self.assertCountEqual(paths, set(paths), "a guide appears twice in the index")
         for path in paths:
             self.assertTrue((TECH.parent / path).is_file(), path)
 
@@ -60,6 +57,10 @@ class Guides(unittest.TestCase):
             "modern-web-guidance/GUIDE.md": ["retrieve \"<id>\"", "MANDATORY", "legacy-scan <path>"],
             "gsap-react/GUIDE.md": ["recommend GSAP", "Recommend GSAP"],
             "gsap-scrolltrigger/GUIDE.md": ["recommend GSAP", "Max.max"],
+            "build-design/GUIDE.md": ["Revert them", "Remove it, keep the default", "Restore the design and report"],
+            "game-autoresearch/GUIDE.md": ["spawn a parallel subagent", "Parallel Subagent Track", "`git reset`"],
+            "game-autoresearch/references/visual-replay-verifier.md": ["spawn parallel subagents"],
+            "game-autoresearch/references/decompile-and-rust-sim.md": ["spawn a parallel subagent"],
         }
         for path, phrases in banned.items():
             if not (TECH / path).is_file():
@@ -79,6 +80,25 @@ for _pack in PACKS:
 
 
 class Whole(unittest.TestCase):
+    def test_internal_descriptions_quote_colons(self):
+        for path in (ROOT / "skills").glob("*/guides/*/GUIDE.md"):
+            text = path.read_text(encoding="utf-8")
+            if text.startswith("---\n"):
+                for line in text.split("---\n", 2)[1].splitlines():
+                    if line.startswith("description: ") and ": " in line[len("description: "):]:
+                        self.assertRegex(line, r"""^description: (['"]).*\1\s*$""", path)
+
+    def test_relative_links_in_guides_resolve(self):
+        for path in (ROOT / "skills").glob("*/guides/**/*.md"):
+            text = path.read_text(encoding="utf-8")
+            text = re.sub(r"(?ms)^\s*(`{3,}|~{3,})[^\n]*\n.*?^\s*\1\s*$", "", text)
+            text = re.sub(r"`[^`\n]*`", "", text)
+            for link in re.findall(r"\]\(([^()\s]+)\)", text):
+                if ":" in link or link.startswith(("#", "/", "<", "{")):
+                    continue
+                target = link.partition("#")[0]
+                self.assertTrue((path.parent / target).exists(), f"{path}: {target}")
+
     def test_every_copied_skill_is_in_exactly_one_pack(self):
         names = [p.name for pack in PACKS for p in (ROOT / "skills" / pack / "guides").iterdir() if p.is_dir() and p.name != "licenses"]
         self.assertEqual(len(names), len(set(names)))

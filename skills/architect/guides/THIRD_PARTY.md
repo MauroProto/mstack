@@ -10,7 +10,7 @@ Every folder here is a skill copied from the repository named below, at the comm
 | `workers-best-practices/` | `skills/workers-best-practices`, [cloudflare/skills](https://github.com/cloudflare/skills) | `ff191de7d903`, 2026-11-24 | Apache-2.0 | 5 | `SKILL.md` is renamed `GUIDE.md`. |
 | `wrangler/` | `skills/wrangler`, [cloudflare/skills](https://github.com/cloudflare/skills) | `ff191de7d903`, 2026-11-24 | Apache-2.0 | 2 | `SKILL.md` is renamed `GUIDE.md`. |
 | `durable-objects/` | `skills/durable-objects`, [cloudflare/skills](https://github.com/cloudflare/skills) | `ff191de7d903`, 2026-11-24 | Apache-2.0 | 5 | `SKILL.md` is renamed `GUIDE.md`. |
-| `vercel-optimize/` | `skills/vercel-optimize`, [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | `5a37a6329fba`, 2026-11-20 | MIT | 156 | `SKILL.md` is renamed `GUIDE.md`. |
+| `vercel-optimize/` | `skills/vercel-optimize`, [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | `5a37a6329fba`, 2026-11-20 | MIT | 156 | `SKILL.md` is renamed `GUIDE.md`. Both links in the cross-agent index follow the renamed file. |
 | `evals-start/` | `skills/evals-start`, [ai-evals-course/evals-skills](https://github.com/ai-evals-course/evals-skills) | `80d5f7b0127c`, 2026-09-24 | Apache-2.0 | 2 | `SKILL.md` is renamed `GUIDE.md`. |
 | `error-discovery/` | `skills/error-discovery`, [ai-evals-course/evals-skills](https://github.com/ai-evals-course/evals-skills) | `80d5f7b0127c`, 2026-09-24 | Apache-2.0 | 3 | `SKILL.md` is renamed `GUIDE.md`. |
 | `eval-audit/` | `skills/eval-audit`, [ai-evals-course/evals-skills](https://github.com/ai-evals-course/evals-skills) | `80d5f7b0127c`, 2026-09-24 | Apache-2.0 | 2 | `SKILL.md` is renamed `GUIDE.md`. |

@@ -1,26 +1,25 @@
 # Sharpen a request
 
-For a request that is vague, or bigger than it needs to be, before any work starts. The aim is a deeper task, not a larger one.
+Use this automatically for vague goals, overly broad tasks and open-ended improvements. Carry out precise requests as written.
 
-## If it could be two problems
+## Improve the working brief
 
-When the description fits more than one problem, list the two or three it could be. For each, give the one term that names it and the sign in the user's files or words that would tell it apart from the others. Say which you think it is and why, and let the user correct you. Start from their own files, code, and description, not from a summary.
+Start with the user's words and original material. If two problems fit, find the observation that distinguishes them.
 
-## Four questions
+1. What result would improve the user's experience?
+2. Which source, file or behavior shows the current problem?
+3. What useful step or method would an expert add within this scope?
+4. What independent check would show that the change worked?
 
-Answer these before you rewrite anything:
+Rewrite the task as an outcome, constraints and a check. Improve the method and correct mistaken premises with evidence. Preserve the user's intent, explicit choices and requested output.
 
-1. What would a top professional in this field do here that the request does not ask for?
-2. What is the rawest material they would start from, instead of what has already been digested?
-3. Which specific methods and tools would they use?
-4. What, other than you or the user, would show that the result is right?
+## Continue without a new approval step
 
-## Rewrite
+For a change request, state any important assumption in one sentence and proceed with reversible work. Make and verify the authorized changes. Resolve technical uncertainty with the smallest useful check. Ask only for an unresolved consequential choice or missing permission.
 
-Rewrite the request so that it asks for exactly that, and show it to the user before you start. In the rewritten request:
+Questions and audits alone stay read-only. If asked only for a rewritten prompt, return it and stop.
 
-- every choice that an experiment can settle is settled by a prototype, with a recommendation based on what was observed (see `prototype.md`);
-- every choice of product or taste that no experiment can settle is left for the user, as a question.
+For “make search feel faster”, time the request and the delay before results appear. If results wait for every thumbnail, refine the task to “Show matches as soon as the response arrives, reserve space for images and keep ranking intact.” Make the change and check it with slow images.
 
 ---
 Adapted from `sharpen` and `reframe` (pstack, MIT). See `../THIRD_PARTY.md`.

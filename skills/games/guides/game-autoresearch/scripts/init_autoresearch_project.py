@@ -110,9 +110,9 @@ def build_instructions(name: str, mode: str, loop_mode: str, goal_type: str, ada
 
 ## Mandatory Gates
 1. If targeting an existing web or native game, assess native headless throughput BEFORE deciding whether to wrap or rewrite in Rust.
-2. Spawn a parallel subagent right after decompilation/asset discovery to build the game-native local HTML visual replay verifier using **100% original in-game assets** (zero hand-drawn placeholders) and verify it live in a browser.
+2. Work in this session unless the user requests delegation. After setup, build the game-native local HTML visual replay verifier using **100% original in-game assets** (zero hand-drawn placeholders) and verify it live in a browser.
 3. Pass `$0` local smoke checks (both BC if used + step-1 training update, legal masks, checkpoint export/reload, 100-episode speed soak) before any cloud GPU run.
-4. Run a 2-minute Modal `L40S` vs `H100` throughput micro-benchmark and `profile_bottleneck.py` BEFORE launching long training runs.
+4. Only with user authorization for paid compute, run a 2-minute Modal `L40S` vs `H100` throughput micro-benchmark and `profile_bottleneck.py` BEFORE launching long training runs.
 5. Keep Train / Validation / Locked Final Test seeds strictly disjoint; log every hypothesis and result in `NOTES.md` (and `results.tsv` in `git-ratchet` mode).
 6. Never commit `.game_data/`, decompiled game source, game binaries, extracted sprites, credentials, or private evaluation seeds.
 """
@@ -128,7 +128,7 @@ def build_program_md(name: str) -> str:
 - After each run:
   1. Redirect full logs to `runs/<run_id>.log` (do not flood context).
   2. Append `(commit, val_metric, cost_usd, status, description)` to `results.tsv`.
-  3. Keep the commit if validation improves (or if a simplification deletes complexity with neutral metric); on regressions, verify you are on the `research/<tag>` branch and that `HEAD` is your experiment commit before reverting (`git revert --no-edit HEAD` or `git reset --hard HEAD~1`).
+  3. Keep improvements. For a regression, restore only your isolated experiment edits. Preserve unrelated changes. Commit only on request.
   4. Stop automatically when `budget_ledger.py check` exits non-zero.
 """
 

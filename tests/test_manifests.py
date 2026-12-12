@@ -46,6 +46,11 @@ class Manifests(unittest.TestCase):
             head = skill.read_text(encoding="utf-8").split("---")[1]
             self.assertIn(f"name: {skill.parent.name}", head, skill)
             self.assertIn("description: ", head, skill)
+            description = head.partition("description: ")[2].partition("\n")[0].strip()
+            self.assertTrue(description, skill)
+            # A colon followed by a space breaks an unquoted YAML description.
+            if ": " in description:
+                self.assertRegex(description, r"""^(['"]).*\1$""", skill)
 
 
 if __name__ == "__main__":

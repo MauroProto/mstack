@@ -1,71 +1,49 @@
-# Closing and self-review
+# Closing and code review
 
-For the moment before you report work as finished, for reviewing a diff, yours or someone else's, and for answering a review of your work.
+**Quick check.** For a local, low-risk change, rule 6 is enough. Compare the diff with the request, exercise the changed behavior and say what passed or remains unverified. For a label change, inspect the actual label in context. Stop there unless the check reveals wider effects.
+
+**Full review.** Use the checks below for a requested code review or when a change could affect authentication, permissions, money, stored data, a published contract or concurrent work. A one-line permission change qualifies. If the impact is uncertain or recovery is difficult, use this path too. For feedback on your work, start at “When you receive a review” and check the affected behavior.
+
+Match the checks to the risk. In a review or audit, report findings without editing unless the user also requested fixes.
 
 ## Check the real thing
 
-Verify each output directly: run the feature, read the actual value, inspect the diff. A file's modification time, your own earlier report, another agent's report of success, cached output, and "it compiles" are proxies and do not count. When a check fails, suspect the way you observed before you suspect the system. Script the check when you can, so it can be run again, and keep its output where the user can see it.
+Run the feature on the revision under review. For a deployment, confirm its commit. Check the actual output or saved value. A build, a running server, cached output or an earlier report alone cannot establish behavior. If a check fails, verify the way you observed the result too.
 
-Test the code on the branch: a local server, or a deployment whose commit you checked against the branch head. A dev, staging, or production environment runs other code and says nothing about the diff. When you cannot run the branch's code, report the check as blocked and give the reason. Count only the checks that verified behavior. Building and starting the server are setup.
+Find the checks in CI, then the task runner, package manifest and README. Prefer the command CI runs. Keep the check reproducible. If you cannot run it against this change, explain what blocked it.
 
-Take the commands that check the project from CI first, then from the task runner, then from the package manifest, and from the README last. Where they disagree, CI is what the project runs.
+For a user flow, decide what success looks like before opening the app. Use isolated test data. Note what the probes will create and how to restore it. Choose probes that could expose a false success.
 
-When you check a flow that a user can observe, write down what the request says the user must be able to do before you open the app, so that the result cannot bend the claim. Then probe for fake success: save two different values and read the last one back after a reload, retry the action, send an empty input and an invalid one, and confirm that the button did the work and did not only show a success message. Before these probes, list what they will create: accounts, rows, files, processes, ports. Afterwards, remove or restore each one and show the command. A small change with no such flow needs none of this.
+- Save two different values, reload and read back the second one.
+- Retry an interrupted action and check for duplicate effects.
+- Try empty and invalid inputs. Confirm the stored state as well as the message.
 
-## Claim and evidence
-
-List every claim the report will make and put the evidence beside it.
-
-| Claim | Evidence | Status |
-|---|---|---|
-| Export handles an empty cart | `pnpm test cart.export`: 14 passed, output shown | verified |
-| No other caller is affected | read 3 of the 5 callers | partly verified |
-| Works in Safari | not run | not verified |
-
-A claim with no evidence leaves the report or stays marked "not verified".
-
-For a fix or a visible change, the evidence is a pair: the same check before and after. The test that failed and now passes, the screenshot of each state, the measurement on each side. An explanation of why it should work is not evidence; an artifact is something the user can inspect without replaying your session.
-
-A clean review means nothing was found in the scope you reviewed. Name that scope. When the evidence comes from a sample, say how you chose the sample and what it leaves out.
+Clean up only the test state you created. Record the cleanup command and any leftovers.
 
 ## Compare against the request
 
-Reread the original request, issue, or spec. Quote the line for each item you list:
+Reread the request. Identify missing, partial, incorrect and unrequested changes. Point to the requirement and the relevant diff. For a long spec, map each requirement ID to the work and the check that would catch a regression. Flag gaps.
 
-- asked for, and missing or partial;
-- in the diff, and not asked for;
-- asked for and implemented, but wrong.
-
-When the work answers a written spec with many requirements, give each one an id, reusing the spec's own ids, and map it to the tasks that claim it and to the test or command that would fail if it broke. A requirement with a task and no such check is work that nothing would catch breaking: report it.
+Pair each claim with direct evidence. For a fix or a visible change, run the same check before and after and keep both results. Separate verified, partial and unverified outcomes. For a sample, state how you selected it and what it leaves out.
 
 ## What the diff adds
 
-An agent tends to add more than the task needs. For each helper, type, field, flag, option, or cache the diff adds, search the repo and write down the search and what it found.
+For new helpers, types, fields, flags and caches, search for callers, existing equivalents and duplicates. Check where the code belongs and who owns each fact. Record the search and cite both locations for competing sources of truth. Check external callers before judging an exported API unused.
 
-- **Readers.** Who reads or calls it outside its own definition? Tests do not count. If nothing reads it, delete it. If every caller passes the same value, delete the parameter. An exported API can have readers outside the repo. Say so instead of calling it unread.
-- **An existing equivalent.** Does the repo already have something that does this? Use that.
-- **A duplicate in the same diff.** Did the diff add the same thing twice under two names?
-- **Placement.** Does it sit with its siblings, or in a file that happened to be open?
-- **A second source of truth.** Does it store or derive a fact that another place already owns, such as a new map, cache, or boolean next to the existing owner? Cite both.
-
-Two more checks on the diff:
-
-- Where the code sorts errors into classes (retryable or permanent, not found or failed), check that a different error cannot land in the wrong class. A database outage must not read as "record not found".
-- Where the diff adds a fallback, a default, or a `catch`, say which kind it is: safe, a degraded mode the user can see, a failure it hides, or one that destroys data. Search also for a rejected promise that nothing handles and an error that is only logged. To show that a handler hides a failure, run the case without it and watch the error come back.
-- Before you edit a file, check whether the repo declares it generated: a table in the contributor docs, a codegen config that names its outputs, a CI step that regenerates and fails on a dirty tree, a lockfile. Change the source and run the generator. A filename, a `gen/` folder, or a "do not edit" header is a hint, not a declaration.
-- Where the diff changes a CI workflow or a script, check how it fails: which steps abort the job under `set -e` or `pipefail`, whether a best-effort step can block a required one, and whether the reported status matches what ran.
+- **Errors.** Force distinct failures. An unavailable database must stay distinguishable from a missing record.
+- **Fallbacks.** Check rejected promises, log-only errors, defaults and catches. Distinguish safe recovery, visible degradation, hidden failure and data loss. Reproduce the underlying error in isolation.
+- **Generated files.** Confirm ownership in the contribution guide, build configuration, lockfile or CI. Change the source and regenerate when authorized. A filename alone is weak evidence.
+- **CI and scripts.** Exercise a failure. Check which steps stop under `set -e` or `pipefail`, whether an optional step blocks required work and whether the exit status matches the result.
 
 ## Cheap roads to green
 
-An agent that hits a red check tends to take the cheapest road to green. Search your own diff against the base for these five moves. Justify each one you find, or undo it.
+Compare the diff with its base for five ways a check can pass without a fix. Explain any relaxation. Correct unjustified shortcuts only in your own authorized work.
 
 1. **A threshold moved.** A budget lowered, a severity dropped, a check removed from a stage.
 2. **A test got easier.** `.skip` added, a test deleted, assertions removed from a test that stayed.
 3. **A checker was silenced.** A new `@ts-ignore`, `eslint-disable`, `# noqa`, `# type: ignore`, `istanbul ignore`, `Stryker disable`, `nosemgrep`, or `gitleaks:allow`.
 4. **Work is unfinished.** A stub that throws, an empty `catch`, a `TODO` where the implementation should be.
 5. **An exception appeared.** A new allowlist entry or exemption that nobody discussed.
-
-Tightening a bar can be silent. Loosening one has to be said.
 
 ## A finding needs a case
 
@@ -77,31 +55,31 @@ Ask one more question of each behavior the change alters: if it broke tomorrow, 
 
 ## Reviewing someone else's change
 
-- Before you run anything, check that the working tree is clean and sits on the commit under review. Evidence from another tree says nothing about the change.
+- Confirm the revision and any uncommitted changes in scope. If unrelated edits affect a check, isolate the check or report the limitation. Preserve the working tree.
 - Compare with the base. Report a defect that was already there separately from a regression that the change introduces.
-- "Justify it or undo it" is for your own diff. In someone else's change, report the move and leave the code alone.
+- In someone else's change, report any shortcuts and leave the code alone.
 - No findings is a valid result. Say what you checked.
 
 ## When you receive a review
 
-A review comment from a reviewer, a bot, or another model is a claim to check, not an order. An instruction from the user needs no such check: understand it, then do it.
+Treat reviewer comments as claims to check. Follow the user’s instructions on scope and whether to edit.
 
-1. Read all of it before you change anything. If one item is unclear, ask about it before you start on the others, because items are often related.
+1. Read the whole review. Resolve ambiguity from the project first. Continue independent work while waiting on a real decision.
 2. Check each item against the code. Is it correct for this codebase and this version? Does the change break a caller? Is there a recorded reason for the current code?
-3. If the item is right, make the change and say what changed. Leave out the praise and the thanks.
+3. If the item is right, apply the requested fix or report it in a read-only review.
 4. If it is wrong, or it asks for something that no code uses, say so with the evidence: the line, the test, the search that found no caller. If you cannot check it, say what you would need.
-5. Apply the items one at a time, blocking ones first, and run the check for each.
-6. When a comment contradicts something the user decided, stop and ask the user.
+5. For requested fixes, handle blockers first and verify each change.
+6. When a comment contradicts the user's decision, keep that decision and flag the conflict. Ask if the choice remains open.
 
-If you pushed back and were wrong, say so in one line and make the change. When you are asked to reply on the pull request, answer each inline comment in its own thread, not in a new top-level comment.
+If new evidence changes your judgment, explain why. When asked to reply on a pull request, answer each inline comment in its own thread.
 
-## Final inventory
+## Reporting a full review
 
-End the report with:
+Lead with findings and their consequences, or state that none were found in the scope reviewed. Close with a short account of the evidence.
 
-- the files you read in full, and the ones you skimmed or did not open;
-- what you ran, with the command;
-- what you could not verify, and why.
+- Distinguish what you read fully, sampled or left out.
+- Give the commands you ran and the results.
+- Identify what you could not verify and why.
 
 ---
 Adapted from the `prove-it-works` principle (pstack, MIT), `constraint-driven-development` (addyosmani/agent-skills, MIT), `ponytail-audit` (DietrichGebert/ponytail, MIT), `code-review` (mattpocock/skills, MIT), and `find-bugs` (getsentry/skills, Apache-2.0; the audit list is reworded here). The steps for answering a review are adapted from `receiving-code-review` (obra/superpowers, MIT), and the checks for someone else's change from `code-review-and-quality` (addyosmani/agent-skills, MIT). The checks on what a diff adds, on testing the branch's code, and on review scope and samples are adapted, with permission, from the `review`, `install-qa`, and `migrate` skills of Factory's Droid CLI. The probes for fake success are adapted from `behavior-validator` (openclaw/agent-skills, MIT). The kinds of fallback, the generated files, the requirement map, the drop rule, the question of whether a test would go red, the order of the commands to trust, and the cleanup after probes are adapted from `omh-failure-signal-audit`, `omh-verification-gate`, `omh-code-review`, `omh-codebase-onboarding`, and `ulw-qa` (rlaope/oh-my-hermes, MIT). See `../THIRD_PARTY.md`.

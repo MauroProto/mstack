@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -109,6 +110,25 @@ def main() -> int:
     args = parser.parse_args()
     path = Path(args.ledger)
 
+    if args.cmd in ("status", "check"):
+        return execute(path, args)
+    if args.cmd in ("hold", "settle") and not args.job.strip():
+        raise SystemExit("A non-empty job id is required")
+
+    # The ledger is replaced atomically. Lock a stable sibling across the
+    # entire read, validation and write so writers cannot lose each other's work.
+    with path.with_name(path.name + ".lock").open("a+b") as lock:
+        if os.name == "nt":
+            import msvcrt
+            lock.seek(0)
+            msvcrt.locking(lock.fileno(), msvcrt.LK_LOCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(lock, fcntl.LOCK_EX)
+        return execute(path, args)
+
+
+def execute(path: Path, args: argparse.Namespace) -> int:
     if args.cmd == "init":
         if path.exists() and not args.force:
             print(json.dumps({"error": "ledger_already_exists", "path": str(path)}, indent=2), file=sys.stderr)
@@ -158,6 +178,16 @@ def main() -> int:
     if args.cmd == "hold":
         hold_usd = require_non_negative(args.usd, "--usd")
         hold_hours = require_non_negative(args.hours, "--hours")
+        if any(e["job"] == args.job for e in data["entries"]):
+            print(json.dumps({"error": "job_already_settled"}), file=sys.stderr)
+            return 5
+        existing = data["held"].get(args.job)
+        if existing is not None:
+            if (existing["usd"], existing["wall_hours"]) != (hold_usd, hold_hours):
+                print(json.dumps({"error": "hold_conflict"}), file=sys.stderr)
+                return 5
+            print(json.dumps(summarize(data), indent=2))
+            return 0
         s = summarize(data)
         if hold_usd > s["allocatable_usd"] + 1e-9 or hold_hours > s["allocatable_wall_hours"] + 1e-9:
             print(json.dumps({"error": "insufficient_allocatable_budget", "summary": s}, indent=2), file=sys.stderr)
@@ -175,7 +205,6 @@ def main() -> int:
         settle_usd = require_non_negative(args.usd, "--usd")
         settle_hours = require_non_negative(args.hours, "--hours")
         metric_val = require_finite(args.metric_value, "--metric-value")
-        data.setdefault("held", {}).pop(args.job, None)
         entry = {
             "job": args.job,
             "usd": settle_usd,
@@ -184,8 +213,16 @@ def main() -> int:
             "metric_value": metric_val,
             "audit_passed": bool(args.audit_passed),
             "note": args.note,
-            "settled_at": now_iso(),
         }
+        prior = [e for e in data["entries"] if e["job"] == args.job]
+        if prior:
+            if len(prior) != 1 or any(prior[0].get(k) != v for k, v in entry.items()):
+                print(json.dumps({"error": "settlement_conflict", "job": args.job}), file=sys.stderr)
+                return 5
+            print(json.dumps(summarize(data), indent=2))
+            return 0
+        data["held"].pop(args.job, None)
+        entry["settled_at"] = now_iso()
         data.setdefault("entries", []).append(entry)
         target = data.get("target")
         if (

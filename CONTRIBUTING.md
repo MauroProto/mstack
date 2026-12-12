@@ -29,6 +29,8 @@ Do not edit a file under `guides/` by hand: the next build overwrites it. Add th
 python3 -I tools/vendor_tech.py --src <folder that holds the source clones>
 ```
 
+Use `--only name,other-name` for a partial rebuild. The generator prepares all affected packs before replacing any of them. A missing source or failed edit leaves the published guides in place. If an ordinary replacement fails, the generator restores the original packs from its backup.
+
 ## Before a pull request
 
 ```

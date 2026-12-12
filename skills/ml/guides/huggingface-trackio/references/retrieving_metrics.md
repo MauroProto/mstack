@@ -246,6 +246,6 @@ All errors exit with non-zero status code and write to stderr.
 
 ## References
 
-- **Complete CLI documentation**: See [docs/source/cli_commands.md](docs/source/cli_commands.md)
-- **API and MCP Server**: See [docs/source/api_mcp_server.md](docs/source/api_mcp_server.md)
+- **Complete CLI documentation**: See `docs/source/cli_commands.md` in the Trackio project
+- **API and MCP Server**: See `docs/source/api_mcp_server.md` in the Trackio project
 

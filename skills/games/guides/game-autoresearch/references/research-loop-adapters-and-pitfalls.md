@@ -50,7 +50,7 @@ specify which one they want upfront):
   `description`).
 - **Git ratchet + Simplicity Criterion:** Keep the commit when validation
   improves — OR when a simplification deletes complexity with neutral metric;
-  `git reset` cleanly on regressions. Run continuously until the budget/target
+  undo only your isolated experiment changes on regressions. Run continuously until the budget/target
   stops the loop.
 
 ---

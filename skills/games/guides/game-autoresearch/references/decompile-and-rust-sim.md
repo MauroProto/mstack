@@ -85,9 +85,8 @@ reference/               # Local muted live-game differential oracle (never ship
   contiguous `Vec`s indexed by typed dense `u16` IDs (`ThingDefId(u16)`,
   `NpcDefId(u16)`). Avoid both C#-style runtime OOP (`HashMap<String>`) and
   30,000 lines of hand-hardcoded constants.
-- **Parallel Visual Verifier Track:** Immediately after `.game_data/` is
-  extracted and the replay/frame schema is frozen, spawn a parallel subagent to
-  build `<game>-viewer`, `web/`, and `scripts/extract_textures.py` — see
+- **Visual Verifier Track:** Immediately after `.game_data/` is
+  extracted and the replay/frame schema is frozen, build `<game>-viewer`, `web/`, and `scripts/extract_textures.py` — see
   [visual-replay-verifier.md](visual-replay-verifier.md).
 
 ---

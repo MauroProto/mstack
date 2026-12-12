@@ -13,6 +13,13 @@ def index_of(base):
 
 
 class Packs(unittest.TestCase):
+    def test_design_has_a_short_entry_point(self):
+        base = ROOT / "skills" / "design"
+        first = (base / "SKILL.md").read_text(encoding="utf-8")
+        self.assertLess(len(first.split()), 700)
+        self.assertIn("`TECH.md`", first)
+        self.assertTrue((base / "TECH.md").is_file())
+
     def test_index_and_modules_agree(self):
         for pack in PACKS:
             base = ROOT / "skills" / pack

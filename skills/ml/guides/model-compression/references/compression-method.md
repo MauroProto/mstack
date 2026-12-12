@@ -147,7 +147,7 @@ from transformers import BitsAndBytesConfig
 quantization_config = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=torch.bfloat16)
 ```
 
-Add `bnb_4bit_quant_type="nf4"` for NF4, or use `load_in_8bit=True`, and pass the config to `from_pretrained(..., quantization_config=quantization_config)`. The overview page on methods applied while the model loads: "Most of them don't need a calibration dataset." and "[GPTQ](./gptq) is the exception because it calibrates on a dataset while the model loads." (https://huggingface.co/docs/transformers/main/en/quantization/overview) The page: "8 and 4-bit training is only supported for training *extra* parameters."
+Add `bnb_4bit_quant_type="nf4"` for NF4, or use `load_in_8bit=True`, and pass the config to `from_pretrained(..., quantization_config=quantization_config)`. The overview page on methods applied while the model loads: "Most of them don't need a calibration dataset." and "GPTQ is the exception because it calibrates on a dataset while the model loads." (https://huggingface.co/docs/transformers/main/en/quantization/overview) The page: "8 and 4-bit training is only supported for training *extra* parameters."
 
 ### torchao: quantization-aware training
 

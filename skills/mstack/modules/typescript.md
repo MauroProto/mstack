@@ -1,26 +1,21 @@
 # TypeScript
 
-For reading or editing a `.ts` or `.tsx` file. The repo's own conventions and lint rules win where they differ.
+Use this for a type decision, an external data boundary or a changed contract. For a text or CSS edit in a TSX file, keep the existing types. Follow the project's compiler settings, lint rules and public APIs.
 
-| Rule | Summary |
-|------|---------|
-| Discriminated unions | Model variants with a `kind` literal discriminant so impossible states can't be represented. No optional-field bags. |
-| Branded types | Brand primitives with `& { readonly __brand: "X" }` so they can't be mixed up. Validate once at the boundary. A brand comes from a verifying type guard (`input is AgentId`), never from `as`. |
-| Constructive modeling | Build the shape so the illegal value can't be constructed. `[T, ...T[]]` for non-empty, `[T, T][]` for even length, `start` plus `duration` for a range. Not a runtime guard, not a wish for refinement types. |
-| Simplest total type | Keep `T[]` while every operation on it stays total. Strengthen to `NonEmpty<T>` only where the loose type forces `!`, a cast, or a "should never happen" throw. |
-| `unknown` over `any` | External data is `unknown`. |
-| Schemas before guards | Before hand-writing a property-by-property type guard, use the repository's runtime schema library and infer the type from the schema, such as `z.infer`. |
-| No `as` casts | Every `as` is a runtime crash waiting. Cast only after validation. |
-| Narrowing hierarchy | Discriminant switch > `in` operator > `typeof`/`instanceof` > user-defined type guard > `as`. |
-| Type guards | Must verify the claim. A lying guard is worse than `as` because the bug hides behind a name that says it's safe. Name them `isX` or `hasX`. |
-| Exhaustiveness | Inline `const _exhaustive: never = x;` in default arms so the compiler errors when a new variant is added. |
-| `satisfies` over `as` | Validates the value without widening literal types. |
-| Boundary validation | Parse where data crosses in, into a named domain type. `Record<string, unknown>` (however spelled) stops at that parse. Trust types inside. |
-| Schema-derived types | Reach for `Pick`/`Omit`/`Parameters`/`ReturnType`/`Awaited`/`typeof` before declaring a new interface. |
-| Object args | Pass objects, not positional, so argument order is self-documenting. Skip on hot paths (per-frame render, tokenizers, parsers). |
-| Real tests | Don't mock what you can run. Prefer the framework's real test primitives with leak/disposable checks, and verify UI in a running build. Mock only what you can't run locally. |
+## What to protect
 
-Read `typescript-patterns.md`, next to this file, when you need the code example for a rule.
+- **External input.** Start with `unknown`. Validate shape and business constraints at the boundary. Reuse an existing schema or parser and derive the type when practical. An assertion cannot check runtime data.
+- **States.** If fields must change together, use a union with a clear discriminant. Check exhaustive consumers when adding a variant. Use optional fields for independent options.
+- **Contracts.** Check callers, serialized values and compatibility. Reuse generated types when they describe the same concept. A public type should express what callers may rely on.
+- **Invariants.** A tuple can guarantee a first item. A numeric duration still needs validation for sign and finiteness. Use a checked constructor or a brand when passing the wrong value could cause harm.
+
+## Where to use judgment
+
+Keep local conventions for interfaces, aliases, guards and parameters. Positional arguments work for short, obvious calls. An options object helps when arguments are easy to swap or evolve independently. Leave working APIs alone for a style-only preference.
+
+Prefer narrowing. If a library boundary requires an assertion, keep it local and document what makes it valid. `satisfies` checks static compatibility. Use `as const` when literal precision and readonly properties matter.
+
+Read the relevant example in `typescript-patterns.md` only when needed. Run the project's type check and exercise the changed path with valid and invalid input as applicable.
 
 ---
 Adapted from `typescript-best-practices` (pstack, MIT). Changes: the telemetry rule and the pointers to other pstack skills are removed. See `../THIRD_PARTY.md`.

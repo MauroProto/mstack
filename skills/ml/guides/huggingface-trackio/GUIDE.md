@@ -117,4 +117,4 @@ trackio list alerts --project my-project --json --since "2025-01-01T00:00:00"
 ```
 
 ---
-Modified by mstack from huggingface/skills (Apache-2.0). The minimal example logs locally instead of creating a Space, and relaunching a paid run asks first. See `../THIRD_PARTY.md`.
+Modified by mstack from huggingface/skills (Apache-2.0). The minimal example logs locally instead of creating a Space, and relaunching a paid run asks first. Two external docs are named at their source. See `../THIRD_PARTY.md`.

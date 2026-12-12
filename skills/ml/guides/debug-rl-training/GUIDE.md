@@ -1,6 +1,6 @@
 ---
 name: debug-rl-training
-description: Diagnose a reinforcement-learning fine-tune of a language model (GRPO and similar) from its symptom: flat reward, entropy collapse, log-probability drift, bad gradients, an evaluation gap, or async scaling that does not help.
+description: "Diagnose a reinforcement-learning fine-tune of a language model (GRPO and similar) from its symptom: flat reward, entropy collapse, log-probability drift, bad gradients, an evaluation gap, or async scaling that does not help."
 ---
 
 # Debugging training with rewards

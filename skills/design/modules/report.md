@@ -1,13 +1,13 @@
 # A report, a proposal, a benchmark, a calculator page
 
-A document that someone reads alone, at a desk, and may check line by line. Read `reader-and-evidence.md` and `visual-system.md` first. Charts and tables follow `data-charts.md`. A report uses the type roles and the spacing scale unchanged: those of the project's system or, with none, the default values in `visual-system.md`.
+A document that someone reads alone, at a desk, and may check line by line. Read `reader-and-evidence.md` and `visual-system.md` first. Charts and tables follow `data-charts.md`. Follow the brief and the project's type and spacing. Use the defaults in `visual-system.md` where neither gives guidance.
 
 ## The document
 
 - **It opens on the answer.** The title says what happened, what changes, or what has to be decided: "Checkout latency fell 38% after the cache change", not "Performance report". The answer and the evidence that decides it are on the first screen. No hero, and no masthead followed by setup.
 - **Two reading speeds.** The title, headings, decisive numbers, and captions carry the argument alone. The tables, the method, and the sources let a reader check it.
-- **The measure.** Prose runs 60 to 68 characters per line. Evidence may use the full width: tables, charts, comparisons, the calculator. On a grid of 12 columns, prose takes 6 or 7. Do not leave a table in a narrow column while the rest of the row is empty.
-- **It follows the reader's theme,** light or dark, with no visible switch. Both must hold.
+- **The measure.** Try 60 to 68 characters per line for prose, adjusting for the script and typeface. Let tables, charts, comparisons and the calculator use the available width.
+- **Theme.** Use the project's theme behavior. For a new web report, default to the reader's preference. Check fixed exports separately.
 - **It is not a campaign.** No persuasion beyond the evidence and no invented call to action.
 - **A header and a footer that stay quiet.** The header has the author's real name or mark on the left and, on the right, at most two facts that the source supplies: the customer, the period, the purpose, or the confidentiality. Sentence case. No invented metadata. The footer has one line: who owns the document, or its confidentiality. Separate both from the body with space, not rules. Do not repeat the header's facts as a preamble under it.
 - **Sections follow the reader's questions.** Each one answers a new question. The method and its limits come before the sources. The last section is the decision, the next step, or the open question.
@@ -35,7 +35,7 @@ The state of the tool follows `ui-state.md`, and its fields follow `forms.md`.
 - Does every number carry its unit, period, and basis?
 - Did every qualifier of the source survive?
 - Do tables own the full width? At 390 px, does a wide table scroll inside its own box instead of being cut?
-- Do both themes hold?
+- Does each supported theme hold?
 - Is the last section a decision, a next step, or an open question?
 - In a calculator: does it show a result before any input, and does an invalid entry stay visible?
 

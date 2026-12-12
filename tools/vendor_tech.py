@@ -8,9 +8,9 @@ THIRD_PARTY.md, and leaves every other copy as it is. Then only the clones of
 those copies are needed.
 
 Each entry names a clone, the folder of one skill inside it, and the edits
-mstack makes to the copy. The script deletes the copy and builds it again, so
-it is safe to rerun. An edit whose text is not found stops the run: the source
-changed and the edit has to be reviewed.
+mstack makes to the copy. All affected packs are built in a temporary directory
+before replacing any published guide. An edit whose text is not found stops
+the run so a changed source can be reviewed.
 
 The script only copies and edits text. It runs nothing from the sources.
 """
@@ -20,6 +20,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SKILLS_DIR = ROOT / "skills"
@@ -251,10 +252,11 @@ SKILLS = {
                 "**follow [references/implementation.md](references/implementation.md) step by step.** Start with the audit — do not skip it.",
                 "**follow [references/implementation.md](references/implementation.md) step by step**, for the patterns the user asked for. Start with the audit — do not skip it — and list what it finds for the other patterns as proposals.",
             ),
+            sub("references/nextjs.md", "(../SKILL.md#composing-shared-elements-with-list-identity)", "(../GUIDE.md#composing-shared-elements-with-list-identity)"),
             sub("references/implementation.md", "(../SKILL.md#composing-shared-elements-with-list-identity)", "(../GUIDE.md#composing-shared-elements-with-list-identity)"),
             *NO_COMPILED,
         ],
-        "The two sentences that order every pattern that fits are replaced: the work is the patterns the user asked for. One link follows the renamed file. " + NO_COMPILED_NOTE,
+        "The two sentences that order every pattern that fits are replaced: the work is the patterns the user asked for. Each link follows the renamed file. " + NO_COMPILED_NOTE,
     ),
     "vercel-react-native-skills": (
         "review/vercel-labs_agent-skills",
@@ -262,7 +264,9 @@ SKILLS = {
         [rm("AGENTS.md"), rm("README.md"), keep("rules", RN_RULES), write("GUIDE.md", RN_HEAD)],
         "`GUIDE.md` is rewritten to list the thirteen rules that are kept: lists, native navigation, React Compiler with shared values, text rendering, and safe areas in scroll views. The other rule files, the README, and the compiled `AGENTS.md` are not included.",
     ),
-    "vercel-optimize": ("review/vercel-labs_agent-skills", "skills/vercel-optimize", [], ""),
+    "vercel-optimize": ("review/vercel-labs_agent-skills", "skills/vercel-optimize",
+        [sub("AGENTS.md", "[SKILL.md](./SKILL.md)", "[GUIDE.md](./GUIDE.md)", 2)],
+        "Both links in the cross-agent index follow the renamed file."),
     "fixing-metadata": ("x/repos/ibelick_ui-skills", "skills/fixing-metadata", [], ""),
     "web-performance-audit": ("review6/warpdotdev_oz-skills", ".agents/skills/web-performance-audit", [], ""),
     "gsap-plugins": ("review6/greensock_gsap-skills", "skills/gsap-plugins", [], ""),
@@ -548,6 +552,11 @@ SKILLS.update({
         ), sub("GUIDE.md", 'Load every owning skill below and complete each domain review before consolidation.', 'Read every owning guide below, each one in full, and complete each domain review before consolidation. They are files next to this one, so they are always available.'), sub("GUIDE.md", '1. `better-accessibility`\n2. `better-layout`\n3. `better-writing`\n4. `better-typography`\n5. `better-colors`\n6. `better-ui`\n7. `better-motion`', '1. `../better-accessibility/GUIDE.md`\n2. `../better-layout/GUIDE.md`\n3. `../better-writing/GUIDE.md`\n4. `../better-typography/GUIDE.md`\n5. `../better-colors/GUIDE.md`\n6. `../better-ui/GUIDE.md`\n7. `../better-motion/GUIDE.md`'), sub("GUIDE.md", 'If an owning skill is unavailable, mark that domain `Not reviewed`, name it and continue with the rest.', 'Skip a guide only when the interface has nothing in its domain, such as no motion at all. Mark that domain `Not reviewed`, name it and continue with the rest. Saving time is not a reason to skip one.')],
         "A change review now goes to the `interface-review` guide next to it; the source asked the user to start it. The seven owning guides are named by path and are read in full; the source named them as skills that might be unavailable.",
     ),
+    "better-typography": (
+        J, "skills/better-typography",
+        [sub("reporting.md", "[SKILL.md](SKILL.md)", "[GUIDE.md](GUIDE.md)")],
+        "The reporting link follows the renamed file.",
+    ),
     "build-design": (
         J, "skills/build-design",
         [
@@ -556,9 +565,12 @@ SKILLS.update({
                 "Where the design breaks one, build it as designed and report the conflict with its owner.",
                 "Where the design breaks one, report the conflict with its owner. Keep the focus styles, the contrast, and the states the repo already has, unless the user decides for the design.",
             ),
+            sub("GUIDE.md", "Remove it, keep the default and list it as missing", "Keep existing states and report any missing design guidance"),
+            sub("GUIDE.md", "Revert them", "Preserve them. Flag any unexpected changes without undoing them"),
+            sub("GUIDE.md", "Restore the design and report the conflict with its owner", "Preserve focus and contrast and report any conflict"),
             sub("GUIDE.md", "stress testing a component is `break`.", "stress testing a component is `break-ui`."),
         ],
-        "A design that breaks focus, contrast, or a state is reported, not built as drawn. " + NO_STRAY_NAMES,
+        "The build and final checks preserve focus, contrast, existing states and unrelated files. " + NO_STRAY_NAMES,
     ),
     "gestures": (
         E, "skills/gestures",
@@ -670,9 +682,93 @@ SKILLS.update({
     ),
 })
 
+LEDGER = "scripts/budget_ledger.py"
+LEDGER_EDITS = [
+    sub(LEDGER, "import math\n", "import math\nimport os\n"),
+    sub(LEDGER, "    if args.cmd == \"init\":", '''    if args.cmd in ("status", "check"):
+        return execute(path, args)
+    if args.cmd in ("hold", "settle") and not args.job.strip():
+        raise SystemExit("A non-empty job id is required")
+
+    # The ledger is replaced atomically. Lock a stable sibling across the
+    # entire read, validation and write so writers cannot lose each other's work.
+    with path.with_name(path.name + ".lock").open("a+b") as lock:
+        if os.name == "nt":
+            import msvcrt
+            lock.seek(0)
+            msvcrt.locking(lock.fileno(), msvcrt.LK_LOCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(lock, fcntl.LOCK_EX)
+        return execute(path, args)
+
+
+def execute(path: Path, args: argparse.Namespace) -> int:
+    if args.cmd == "init":'''),
+    sub(LEDGER, '        hold_hours = require_non_negative(args.hours, "--hours")', '''        hold_hours = require_non_negative(args.hours, "--hours")
+        if any(e["job"] == args.job for e in data["entries"]):
+            print(json.dumps({"error": "job_already_settled"}), file=sys.stderr)
+            return 5
+        existing = data["held"].get(args.job)
+        if existing is not None:
+            if (existing["usd"], existing["wall_hours"]) != (hold_usd, hold_hours):
+                print(json.dumps({"error": "hold_conflict"}), file=sys.stderr)
+                return 5
+            print(json.dumps(summarize(data), indent=2))
+            return 0'''),
+    sub(LEDGER, '        data.setdefault("held", {}).pop(args.job, None)\n', ''),
+    sub(LEDGER, '            "settled_at": now_iso(),\n        }', '''        }
+        prior = [e for e in data["entries"] if e["job"] == args.job]
+        if prior:
+            if len(prior) != 1 or any(prior[0].get(k) != v for k, v in entry.items()):
+                print(json.dumps({"error": "settlement_conflict", "job": args.job}), file=sys.stderr)
+                return 5
+            print(json.dumps(summarize(data), indent=2))
+            return 0
+        data["held"].pop(args.job, None)
+        entry["settled_at"] = now_iso()'''),
+]
+
+VERIFIER = "references/visual-replay-verifier.md"
+REPLAY_EDITS = [
+    sub("scripts/init_autoresearch_project.py", "Spawn a parallel subagent right after decompilation/asset discovery to build", "Work in this session unless the user requests delegation. After setup, build"),
+    sub("scripts/init_autoresearch_project.py", "4. Run a 2-minute Modal", "4. Only with user authorization for paid compute, run a 2-minute Modal"),
+    rx("scripts/init_autoresearch_project.py", r"  3\. Keep the commit if validation improves[^\n]+", "  3. Keep improvements. For a regression, restore only your isolated experiment edits. Preserve unrelated changes. Commit only on request."),
+    sub("GUIDE.md", "`git reset`\n    regressions", "undo only your isolated experiment changes on regressions"),
+    sub("GUIDE.md", "`git reset` regressions", "undo only your isolated experiment changes on regressions"),
+    sub("references/research-loop-adapters-and-pitfalls.md", "`git reset` cleanly on regressions", "undo only your isolated experiment changes on regressions"),
+    sub("GUIDE.md", "own environment; spawn\n  a parallel subagent to build", "own environment; build"),
+    sub("GUIDE.md", "# Game Autoresearch\n", """# Game Autoresearch
+
+Work locally in one session by default. Delegate only when the user explicitly
+requests other agents. A budget or score target alone does not authorize paid
+runs, installs, uploads, commits or pushes. Use only authorized assets.
+"""),
+    sub("GUIDE.md", "visual replay verifier in parallel.", "visual replay verifier early."),
+    sub("GUIDE.md", "spawn a parallel subagent to build a local", "build a local"),
+    sub("GUIDE.md", "Parallel Visual", "Visual", None),
+    sub("GUIDE.md", "Subagent A:", "Step 1:", None),
+    sub("GUIDE.md", "Subagent B:", "Step 2:", None),
+    sub("GUIDE.md", " (Subagent Track A)", ""),
+    sub("GUIDE.md", "Parallel Subagent Track — Visual Replay Verifier", "Visual Replay Verifier"),
+    sub("GUIDE.md", "spawn a parallel subagent:", "continue in this session:"),
+    sub("GUIDE.md", "2. **Run your chosen outer loop", """   Use a unique job ID per run. Reserve with `hold --job ID --usd USD --hours HOURS`
+   before starting. Close with `settle` and the actual cost and time. Reuse the
+   same ID and payload on retry. Reconcile any conflict before proceeding.
+   Keep the ledger and its sibling lock file together on local storage.
+2. **Run your chosen outer loop"""),
+    sub(VERIFIER, "in **parallel** with the simulator", "alongside the simulator"),
+    sub(VERIFIER, "Parallel Subagent Fan-Out (Start Immediately After Decompilation)", "Simulator and replay checks"),
+    sub(VERIFIER, "**spawn parallel subagents**:", "work through both tracks in order. Only delegate when the user explicitly requests it."),
+    sub(VERIFIER, "Subagent Track", "Track", None),
+    sub(VERIFIER, "Visual Replay Verifier — parallel", "Visual Replay Verifier"),
+    sub("references/decompile-and-rust-sim.md", "Parallel Visual Verifier Track", "Visual Verifier Track"),
+    sub("references/decompile-and-rust-sim.md", "spawn a parallel subagent to\n  build", "build"),
+]
+
 JURY_HEAD = """---
 name: jury
-description: Collect evidence about a website as a visitor sees it: screenshots on desktop and on a throttled phone, load and layout measurements, axe violations, tab order, hover feedback, and a static audit of metadata and SEO.
+description: "Collect evidence about a website as a visitor sees it: screenshots on desktop and on a throttled phone, load and layout measurements, axe violations, tab order, hover feedback, and a static audit of metadata and SEO."
 ---
 
 # Evidence about a site
@@ -702,7 +798,7 @@ SKILLS.update({
     "jury": (
         "review4/juliobsz_skills", "jury",
         [rm("references/quality-bar.md"), rm("references/calibration.md"), write("GUIDE.md", JURY_HEAD)],
-        "Only the four scripts are copied. `GUIDE.md` is written for mstack: the award scoring, the rubric, the calibration, and the critic sub-agent are left out.",
+        "Only the four scripts are copied. The YAML description is quoted. `GUIDE.md` is written for mstack: the award scoring, the rubric, the calibration, and the critic sub-agent are left out.",
     ),
 })
 
@@ -722,7 +818,7 @@ description: Fine-tune a language model with LoRA or QLoRA on a Mac with Apple S
 
 RL_HEAD = """---
 name: debug-rl-training
-description: Diagnose a reinforcement-learning fine-tune of a language model (GRPO and similar) from its symptom: flat reward, entropy collapse, log-probability drift, bad gradients, an evaluation gap, or async scaling that does not help.
+description: "Diagnose a reinforcement-learning fine-tune of a language model (GRPO and similar) from its symptom: flat reward, entropy collapse, log-probability drift, bad gradients, an evaluation gap, or async scaling that does not help."
 ---
 
 # Debugging training with rewards
@@ -821,10 +917,12 @@ SKILLS.update({
     "huggingface-trackio": (
         "ml/repos/huggingface_skills", "skills/huggingface-trackio",
         [
+            sub("references/retrieving_metrics.md", "[docs/source/cli_commands.md](docs/source/cli_commands.md)", "`docs/source/cli_commands.md` in the Trackio project"),
+            sub("references/retrieving_metrics.md", "[docs/source/api_mcp_server.md](docs/source/api_mcp_server.md)", "`docs/source/api_mcp_server.md` in the Trackio project"),
             sub("GUIDE.md", "# Spaces are PUBLIC by default (good for shareable dashboards);\n# pass private=True if the metrics should not be public\ntrackio.init(project=\"my-project\", space_id=\"username/trackio\", private=True)", "# Logs to a local database. Add space_id=\"username/trackio\" only when the user asks\n# for a hosted dashboard: a Space is PUBLIC by default, so pass private=True with it.\ntrackio.init(project=\"my-project\")"),
             sub("GUIDE.md", "stop the run, adjust hyperparameters, and launch a new run", "stop the run, adjust hyperparameters, and launch a new run. Ask first when a run costs money"),
         ],
-        "The minimal example logs locally instead of creating a Space, and relaunching a paid run asks first.",
+        "The minimal example logs locally instead of creating a Space, and relaunching a paid run asks first. Two external docs are named at their source.",
     ),
     "reading-logs": (
         "ml/repos/meridianlabs-ai_inspect-skills", "plugins/inspect-skills/skills/reading-logs",
@@ -857,15 +955,16 @@ SKILLS.update({
             sub("references/debug-evaluation.md", "[trace monitoring](../SKILL.md#trace-monitoring)", "trace monitoring"),
             sub("references/debug-async.md", " ([07](debug-systems.md))", ""),
         ],
-        "Only six of the eight references are copied. `GUIDE.md` is written for mstack: the original skill, which runs training on Modal, and the two references tied to it are left out, and four links to them are replaced with plain text.",
+        "Only six of the eight references are copied. The YAML description is quoted. `GUIDE.md` is written for mstack: the original skill, which runs training on Modal, and the two references tied to it are left out, and four links to them are replaced with plain text.",
     ),
     "game-autoresearch": (
         "games/gameautoresearch", ".agents/skills/game-autoresearch",
         [
             rm("agents/openai.yaml"),
             sub("GUIDE.md", "python3 .agents/skills/game-autoresearch/scripts/", "python3 scripts/", None),
+            *REPLAY_EDITS, *LEDGER_EDITS,
         ],
-        "The `agents/` metadata file is not copied, and the three commands call the scripts by their path inside this folder.",
+        "The `agents/` metadata file is not copied, and script paths are relative. Replay verification runs in one session unless delegation is requested. The generated instructions preserve unrelated edits. Budget writes are serialized and retries use a unique job ID.",
     ),
 })
 
@@ -1058,7 +1157,8 @@ Read `references/compression-method.md`.
 - Ask for the hardware, the memory budget, and the runtime that will load the result before you name a method.
 - Score the uncompressed model on held-out examples of the task first, and the compressed one on the same examples. `modules/experiment-rigor.md` applies.
 - The commands carry a date. Check each flag against the installed version.
-"""),
+""", sub("references/compression-method.md", "[GPTQ](./gptq)", "GPTQ"),
+        changed="The broken relative GPTQ link is plain text."),
     "inference-serving": omh("omh-inference-serving", """
 ---
 name: inference-serving
@@ -1251,9 +1351,49 @@ def main():
     if only and only - set(SKILLS):
         sys.exit(f"not in SKILLS: {', '.join(sorted(only - set(SKILLS)))}")
     names = [name for name in SKILLS if only is None or name in only]
-    if only is None:
-        for pack in PACKS:
-            shutil.rmtree(SKILLS_DIR / pack / "guides", ignore_errors=True)
+    packs = [pack for pack in PACKS if any(PACK_OF[name] == pack for name in names)]
+    with tempfile.TemporaryDirectory(prefix=".mstack-build-", dir=SKILLS_DIR.parent) as tmp:
+        stage = pathlib.Path(tmp)
+        if only:
+            for pack in packs:
+                live = SKILLS_DIR / pack / "guides"
+                if live.exists():
+                    if live.is_symlink() or any(p.is_symlink() for p in live.rglob("*")):
+                        sys.exit(f"{live}: unexpected symlink in generated files")
+                    shutil.copytree(live, stage / pack / "guides")
+        build(src, stage, names, only)
+        publish(stage, packs)
+    print(f"Published {len(names)} guides in {len(packs)} packs")
+
+
+def publish(stage, packs):
+    """Keep originals outside the staging tree until the last rename succeeds."""
+    backup = pathlib.Path(tempfile.mkdtemp(prefix=".mstack-backup-", dir=SKILLS_DIR.parent))
+    swaps = []
+    try:
+        for pack in packs:
+            live = SKILLS_DIR / pack / "guides"
+            new = stage / pack / "guides"
+            old = backup / pack
+            live.parent.mkdir(parents=True, exist_ok=True)
+            if live.is_symlink():
+                sys.exit(f"{live}: refusing to replace a symlink")
+            if live.exists():
+                live.rename(old)
+            swaps.append((live, old, new))
+            new.rename(live)
+    except BaseException:
+        for live, old, new in reversed(swaps):
+            if not new.exists():
+                live.rename(new)
+            if old.exists():
+                old.rename(live)
+        backup.rmdir()
+        raise
+    shutil.rmtree(backup)
+
+
+def build(src, stage, names, only):
 
     info = {}
     needed = {SKILLS[name][0] for name in names}
@@ -1278,14 +1418,15 @@ def main():
     for name in names:
         clone, folder, edits, changed = SKILLS[name]
         pack = PACK_OF[name]
-        dst = SKILLS_DIR / pack / "guides" / name
+        dst = stage / pack / "guides" / name
         if clone not in used[pack]:
             used[pack].append(clone)
-        shutil.rmtree(dst, ignore_errors=True)
+        if dst.exists():
+            shutil.rmtree(dst)
         copy_tree(src / clone / folder, dst)
         for edit in edits:
             apply(dst, edit)
-        if not (dst / "GUIDE.md").is_file():
+        if not (dst / "GUIDE.md").is_file() or not (dst / "GUIDE.md").stat().st_size:
             sys.exit(f"{name}: no GUIDE.md after the edits")
         repo, spdx, commit, date, license_name, _, _ = info[clone]
         files = sum(1 for p in dst.rglob("*") if p.is_file())
@@ -1300,7 +1441,7 @@ def main():
     for pack in PACKS:
         if only is not None and not rows[pack]:
             continue
-        guides = SKILLS_DIR / pack / "guides"
+        guides = stage / pack / "guides"
         (guides / "licenses").mkdir(parents=True, exist_ok=True)
         notices = []
         for clone in used[pack]:
@@ -1316,7 +1457,7 @@ def main():
         if only is not None and third.is_file():
             third.write_text(merge_rows(third.read_text(encoding="utf-8"), rows[pack], notices), encoding="utf-8")
             total += sum(1 for p in guides.rglob("*") if p.is_file())
-            print(f"{pack}: {len(rows[pack])} skills rebuilt")
+            print(f"{pack}: {len(rows[pack])} guides staged")
             continue
         lines = [
             "# Third-party sources",
@@ -1334,7 +1475,7 @@ def main():
         third.write_text("\n".join(lines) + "\n", encoding="utf-8")
         total += sum(1 for p in guides.rglob("*") if p.is_file())
         print(f"{pack}: {len(rows[pack])} skills")
-    print(f"{len(SKILLS)} skills, {total} files")
+    print(f"{total} files staged")
 
 
 if __name__ == "__main__":

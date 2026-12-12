@@ -5,22 +5,22 @@ Checks for a page built from nothing, such as a landing page or a marketing site
 ## Rules
 
 1. Every color and every font goes through a token declared at `:root` or in a theme block. No literal color or `font-family` after that block.
-2. `overflow-x: clip` on `html` and `body`. Not `hidden`, and no `100vw`: it includes the scrollbar and causes the overflow it tries to hide.
+2. Fix horizontal overflow at its source. Check viewport-width elements with a scrollbar present. Never clip page content to hide a broken layout.
 3. Grid tracks that hold images use `minmax(0, 1fr)`. Large headings carry `overflow-wrap: break-word; min-width: 0`. Without them, one long word or one wide image pushes the grid past the screen.
 4. Every animation has a `prefers-reduced-motion: reduce` fallback, and the content is visible with scripting off.
 5. Never an invented metric, testimonial, logo wall, or count of customers. If the real ones do not exist, leave the section out.
-6. No decorative status dots, no arrow glued to link text, and no meta line joined with middle dots.
-7. No purple-to-blue gradient, no card inside a card, no emoji as an icon, and no hand-drawn browser or OS window.
-8. The container has a maximum width and is centered. At 1920 px the gutters grow; the measure and the grids do not.
+6. Distinguish decoration from real status, controls and navigation. Labels must make sense without their icons.
+7. Match effects and surfaces to the brief. Check that a gradient preserves contrast and that grouped cards still communicate hierarchy.
+8. Keep text readable at 1920 px. A centered container with a maximum width is one option. Full-width media can extend beyond the text grid.
 
 On a landing page, two more:
 
 9. The headline, one sentence, and the main action are all visible without scrolling at 1280 × 800 and at 390 × 844.
-10. About 80 words on any one screen.
+10. Check that visitors can scan the opening in their language. Keep required qualifications beside the claims they limit.
 
 The rest of a landing page, from the hero to the proof, is in `landing-page.md`.
 
-Focus styles, motion values, and type are owned by the `better-*` guides.
+Use the `better-*` guides to check focus, motion and type against the project's system.
 
 ## A real brand
 

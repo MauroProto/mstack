@@ -5,7 +5,7 @@ description: Game AI research. Open it without being asked when the work turns a
 
 # games
 
-Two guides and one module. `game-autoresearch` is copied whole: follow it as written, it is a complete workflow with its own rules.
+Use the matching guide or module. Run simulator and replay checks in the current session. Delegate only when the user explicitly asks. A budget sets a limit. Get authorization before paid runs, installations, uploads or changes to Git history. Preserve unrelated work.
 
 | Signal in the request or the repo | Read |
 |---|---|
@@ -26,7 +26,7 @@ The files of `game-autoresearch`, by phase:
 Three scripts come with it. Their paths are relative to the guide's folder, so call them by their full path from the project:
 
 - `scripts/init_autoresearch_project.py` creates the workspace.
-- `scripts/budget_ledger.py` checks the budget before each paid run.
+- `scripts/budget_ledger.py` checks the budget. Reserve and settle each job with one stable ID. Reuse it on retry and investigate any conflicting amounts.
 - `scripts/profile_bottleneck.py` reads a short benchmark and names the bottleneck and the cost per million steps.
 
 When the question is about the statistics of a result, a data split, or a training run that misbehaves, the `ml` skill has the guides for that.

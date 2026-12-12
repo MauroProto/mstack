@@ -113,12 +113,11 @@ Protect them in this order:
 
 ## Habits to catch
 
-Do not ship any of these. When you catch one, rewrite so that the element is no longer needed; do not shrink it, mute it, or restyle it.
+Check for these habits when the design feels generic or hard to read. Keep a deliberate choice that fits the brief and works in the render. Always fix misleading evidence, fabricated content and barriers to access.
 
-- All-caps or tracked labels above headings, kickers, overlines, and decorative section numbers.
-- Em dashes.
-- Decorative gradients, glows, blobs, stripes, textures, glass, or ornamental shadows.
-- A generic centered hero followed by a grid of cards.
+- Labels that repeat their headings or section numbers that imply a sequence where none exists.
+- Effects that make text hard to read or give an ornament more emphasis than the evidence.
+- A centered hero and grid of cards chosen before considering the content.
 - Repeated metric boxes where one composed relationship would be clearer.
 - A badge, a pill, or a rounded capsule for ordinary metadata, chart notes, or editorial labels.
 - Cards inside cards, or borders that repair a weak hierarchy.
@@ -131,7 +130,7 @@ Do not ship any of these. When you catch one, rewrite so that the element is no 
 - The same silhouette for every section, whatever question it answers.
 - Recommendation, summary, rationale, and conclusion sections that say the same thing.
 - Copy that narrates the process: how the page was organized, why a chart was chosen, how the fields of the source were renamed. Keep the short captions that state a takeaway or a limit.
-- Visible theme controls, interface that exists only for print, stock imagery, fake screenshots, or brand marks used as decoration.
+- Controls that add no useful choice, invented screenshots or brand marks that suggest a false endorsement.
 - The author's name typed beside a drawn symbol in place of the real mark.
 - The name of a product, a team, or an event set beside the mark as an improvised lockup.
 - Rounded bars, columns, tracks, or legend swatches in a chart.
@@ -143,11 +142,11 @@ Do not ship any of these. When you catch one, rewrite so that the element is no 
 - A headline over a row of equal boxes, slide after slide or section after section.
 - A landing page that reads as a memo, or a document that reads as a campaign.
 
-Do not answer these by producing a sterile template of the opposite kind. Restraint here means precise hierarchy, excellent type, clear evidence, strong alignment, and one deliberate tension. It is not only black, white, thin rules, and large empty margins.
+Preserve the character of the piece. A strong palette, expressive type or an illustration can help the intended audience recognize what matters.
 
 ## Check
 
-Render the real result when the tooling exists, at the size it ships: a page at desktop and phone widths in both themes, every slide at its fixed frame, and every card at its pixel size and again at one third. Look at the first screen, at the whole page, and at both themes, and check that the layout reflows.
+Inspect the actual render at delivery size. Check the first screen and the whole page at desktop and phone widths in every supported theme. Check each slide at its fixed frame and each card at its pixel size and again at one third.
 
 Review in this order:
 
@@ -157,11 +156,11 @@ Review in this order:
 4. **The composition.** Is there one dominant object? Does each section move the argument forward? Is any empty space accidental?
 5. **The type.** Are the roles consistent, the values of peers equal, the baselines aligned, the prose readable, the gutters unmistakable, and the vertical rhythm built on relationships instead of one uniform gap? Does each visible gap have one owner? Can you name the relationship behind every vertical distance, and is every heading closer to its own content than to the block above?
 6. **The evidence.** Does the geometry prove the claim? Are the chart marks square, is every note centered on its mark, does every arrow sit centered between what it joins, and do all the arrowheads match? Do repeated rows share the exact lines of the label, the plot, the value, and the note? Are tables at full width? Does each header align like the cells of its column? Does a short row label wrap while another column has room? Does a repeated category waste a column? Is the default subset of an audit table neutral and declared? Are the chart labels clear? Is anything repeated without a new task for the reader?
-7. **Restraint.** Can a surface, a border, a pill, an icon, a label, a color, a paragraph, or a section be removed without losing meaning, an affordance, or rhythm? Then remove it.
-8. **Themes and reflow.** Do light and dark have the same hierarchy and contrast? Does the page recompose with no overflow and no wrapping letter by letter? At 390 px wide, is any table, command, or code block cut off instead of scrolling inside its own box?
+7. **Restraint.** Does the treatment support the message, interaction or visual identity? Simplify anything that competes with the reader's task.
+8. **Themes and reflow.** Does each supported theme preserve hierarchy and contrast? Does the page reflow without overflow or wrapping letter by letter? At 390 px wide, is any table, command, or code block cut off instead of scrolling inside its own box?
 9. **Trust and access.** Are the semantics, the focus, the labels, the text alternatives, the sources, the caveats, and the behavior of the interaction sound?
 
-Fix the systemic fault with the highest impact, render again, and repeat until no known fault of look or use remains. Deliver the piece that was asked for, not a score, a diary of the process, a comparison log, or a critique of your own work. Tell the user what you checked, what you could not render, and what is still open. Do not save the review to a file unless asked.
+For a review, report the findings. When making changes, fix the highest-impact issue in scope first, then render again. Deliver the requested piece. Tell the user what you checked, what you could not render and what is still open. Save a review to a file only on request.
 
 ---
 Written for mstack. The ideas come from Vercel's public `design.md`, version 2.3.0 (https://vercel.com/design.md). No text is copied, and nothing here speaks for that brand.

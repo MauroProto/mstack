@@ -1,28 +1,28 @@
 # Visual Replay Verifier ("Replay Built for All")
 
 Build a **game-native, real-asset local HTML5 Canvas visual replay verifier**
-in **parallel** with the simulator right after decompilation (or environment
+alongside the simulator right after decompilation (or environment
 setup). Its sole purpose is **fast, faithful visual verification and debugging**
 — catching simulator parity bugs, mapgen/footprint errors, missing sprites, and
 RL reward hacks that scalar curves hide.
 
 ---
 
-## 1. Parallel Subagent Fan-Out (Start Immediately After Decompilation)
+## 1. Simulator and replay checks
 
 Do **not** wait until training finishes to build the visual verifier. As soon
 as Phase 1A extracts `.game_data/` (or locates web/native assets) and freezes
-the minimal replay/frame schema, **spawn parallel subagents**:
+the minimal replay/frame schema, work through both tracks in order. Only delegate when the user explicitly requests it.
 
 ```text
 Phase 1A: Local Decompile / Asset Discovery (.game_data/)
    │
-   ├──► Subagent Track A (Core Sim & Parity)
+   ├──► Track A (Core Sim & Parity)
    │      - <game>-defs, <game>-sim, <game>-env, <game>-py (or wrapped bridge)
    │      - Differential parity checks + scripted baseline bot
    │      - Compact deterministic .<game>replay recorder + ReplayPlayer
    │
-   └──► Subagent Track B (Visual Replay Verifier — parallel)
+   └──► Track B (Visual Replay Verifier)
           - Local asset extractor (scripts/extract_textures.py → .game_data/Textures/)
           - AssetManifest resolver (<game>-viewer/src/assets.rs)
           - Zero-dep local HTTP/1.1 replay server (<game>-viewer/src/main.rs)

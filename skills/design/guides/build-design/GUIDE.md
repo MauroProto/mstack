@@ -76,8 +76,8 @@ Close by saying where the build is running and at which widths you compared.
 | Values in code that appear in no Figma response, only in the screenshot | Read them from the design context |
 | An arbitrary utility such as `w-[343px]` or a raw hex in the diff | Map it to a token, or ask if rounding shows |
 | A new file under the components directory for a frame that is not a component | Inline it as plain markup |
-| A loading or error branch the design never drew | Remove it, keep the default and list it as missing |
-| Files in the diff that no frame touches | Revert them |
-| A contrast or focus change the design does not show | Restore the design and report the conflict with its owner |
+| A loading or error branch the design never drew | Keep existing states and report any missing design guidance |
+| Files in the diff that no frame touches | Preserve them. Flag any unexpected changes without undoing them |
+| A contrast or focus change the design does not show | Preserve focus and contrast and report any conflict |
 | A comparison claimed with no screenshot of the build | Render each frame width, or say it is unverified |
 | Hard-coded sample data with no mention in the report | List it under **Unwired** |

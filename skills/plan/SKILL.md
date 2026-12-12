@@ -1,19 +1,19 @@
 ---
 name: plan
-description: Before and after the code. Open it without being asked when a request is vague or larger than a few steps. Use to question a plan or an idea, sharpen a vague request, build a throwaway prototype, weigh a product or scope tradeoff, investigate a ticket before coding, set up a new repository, split work into tasks, hand work to another agent or session, write a pull request body, get an open pull request ready to merge, script a manual setup procedure, cut a release, or release a mobile app through a store.
+description: Automatically sharpen vague, ambiguous or overly broad requests and open-ended improvements. Use for multi-step planning, questioning an idea, prototypes, product or scope decisions, investigating a ticket, setting up a repo, splitting work, handoffs, writing or preparing a pull request, scripting manual setup and releases including mobile stores.
 ---
 
 # plan
 
-Read the one module or guide that matches the request. Each is self-contained.
+Use the matching file. If the goal needs sharpening, do that first and continue with the requested work. A clear task needs no rewrite just because it has many steps.
 
 | When | Read |
 |---|---|
 | "Grill me", "poke holes in this", a plan or decision to stress-test | `modules/interview.md` |
-| A request that is vague, or that could mean two different problems | `modules/sharpen.md` |
+| Automatically refine a vague goal, competing interpretations, an overly broad task or an open-ended request like "make this better" | `modules/sharpen.md` |
 | "Does this logic feel right?", "what should this look like?", a choice an experiment can settle | `modules/prototype.md` |
 | A product, UX, or scope tradeoff; a design decision the repo has no precedent for | `modules/product-choices.md` |
-| A ticket or bug report, before the first line of code | `modules/kickoff.md` |
+| A ticket or bug report. Investigate first and continue through verification if a fix was requested | `modules/kickoff.md` |
 | A new project in an empty folder or a repo with no README, ignore file, or build | `modules/new-repo.md` |
 | Breaking a plan or a spec into tasks or tickets | `modules/tasks.md` |
 | Passing the work to another agent, or to a later session | `modules/handoff.md` |
