@@ -17,6 +17,10 @@ It is left out when:
 - it works only with sub-agents, or depends on a skill or a service that is not in the copy;
 - it repeats what a model already does well.
 
+## Testing a proposal
+
+Compare the same task with and without the guide. Check whether the agent actually opened it and what changed in the result. Include a routine case where the guide should stay closed.
+
 ## Changing a module
 
 Modules are in `skills/<skill>/modules/`. Keep the last line: it starts with "Adapted from" and names the source, or with "Written for mstack". When a module takes text from a new source, add a row to `THIRD_PARTY.md` and the license text to `licenses/`.

@@ -66,14 +66,13 @@ class AlwaysOn(unittest.TestCase):
 
     def test_rules_route_to_every_skill(self):
         rules = (ROOT / "skills" / "mstack" / "RULES.md").read_text(encoding="utf-8")
-        table = rules[rules.index("## Which mstack skill to open"):]
-        routed = sorted(set(re.findall(r"(?m)\| `([a-z]+)` \|$", table)))
+        routed = sorted(re.findall(r"`([a-z]+)`", rules))
         present = shipped_skills()
         self.assertEqual(routed, present)
 
     def test_rules_file_stays_short(self):
         words = len((ROOT / "skills" / "mstack" / "RULES.md").read_text(encoding="utf-8").split())
-        self.assertLess(words, 700)
+        self.assertLess(words, 180)
 
 
 if __name__ == "__main__":

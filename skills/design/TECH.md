@@ -1,10 +1,16 @@
-# design: guides for one technology
+# design references
 
-The second index of the `design` skill. Each folder under `guides/` named here is a skill that someone else wrote for one technology, copied at the commit named in `guides/THIRD_PARTY.md`. Read a guide only when its signal matches the repo or the request. "On request" means: open it when the user asks for that tool, not because the repo matches.
+Paths are relative to this pack. Open the matching file only. Check versions against the project.
 
-- A guide is a copy with a date. Before you rely on a claim about a version, check the version the repo has installed.
-- A guide shows the commands of its tool: installs, `@latest` runners, deploys, pushes. They are reference. Install, deploy, commit, push, or start a subagent only when the user asked.
-- These guides are about a library or a platform. How the interface should look and behave is in the main guides of `SKILL.md`, and they win where the two overlap.
+## Focused tasks
+
+- Native interactions → `guides/mobile-native/GUIDE.md`. Stress cases → `guides/break-ui/GUIDE.md`. State coverage → `guides/state-machine/GUIDE.md`.
+- Website measurement → `guides/jury/GUIDE.md` (check before downloading axe). Explain a reference → `guides/explain-interface/GUIDE.md`.
+- Motion sequence → `guides/choreograph/GUIDE.md`. Gestures → `guides/gestures/GUIDE.md`. Dropped frames → `guides/animation-performance/GUIDE.md`.
+- On request: variants → `guides/variant/GUIDE.md`, grid → `modules/grid.md`, sound → `modules/ui-sound.md`, remove motion → `guides/remove-animations/GUIDE.md` (retain focus).
+- Only on request: record corrections → `guides/learn-taste/GUIDE.md` or extract tokens → `guides/create-design-md/GUIDE.md`. Preserve file formats.
+
+## Platforms
 
 | Signal | Read | Care |
 |---|---|---|

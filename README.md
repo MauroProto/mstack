@@ -3,15 +3,11 @@
 [![tests](https://github.com/MauroProto/mstack/actions/workflows/tests.yml/badge.svg)](https://github.com/MauroProto/mstack/actions/workflows/tests.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Nine packs of skills for coding agents, in one plugin: 189 skills in all. It works in Claude Code, Codex, Cursor, Droid, Gemini CLI, Antigravity, and opencode.
+mstack gives coding agents nine entry points to 67 modules and 116 guides. It works with Claude Code, Codex, Cursor, Droid, Gemini CLI, Antigravity and opencode.
 
-The agent starts with eight base rules and opens packs as needed. Each pack has an index that points to the files for the task. A login change opens `security`. A new component opens `design`, which follows the project's visual identity and checks accessibility.
+Routine edits need only a check of the result. For harder tasks, each pack points to the file with the relevant check or tool. A request to improve something automatically uses [sharpen](skills/plan/modules/sharpen.md) and proceeds with the requested work. Questions and audits stay read-only.
 
-For an open-ended improvement, the agent automatically uses [sharpen](skills/plan/modules/sharpen.md) from `plan`. It turns your request into a concrete goal and a check, then carries out the changes you asked for. Questions and audits stay read-only.
-
-Routine changes finish with a quick check of the diff and the actual result. A requested code review, a risky change or an unclear impact calls for a [full review](skills/mstack/modules/closing.md), even for a one-line edit.
-
-For a ticket, [kickoff](skills/plan/modules/kickoff.md) follows the requested scope. Ask for a diagnosis to get findings or ask for a fix to get implementation and verification. [Debugging](skills/mstack/modules/debugging.md) starts with a focused reproduction and expands for complex or recurring failures. [Swift](skills/mstack/modules/swift.md) and [TypeScript](skills/mstack/modules/typescript.md) open examples by topic.
+**In 0.5.0** the base rules live in one place. Six standalone modules now share their checks with related work. [Change impact](skills/mstack/modules/change-impact.md) covers code structure and cleanup. [Research](skills/mstack/modules/research.md) covers documentation. [Prototypes](skills/plan/modules/prototype.md) cover product choices, [handoffs](skills/plan/modules/handoff.md) include task splitting and [kickoff](skills/plan/modules/kickoff.md) includes new repositories.
 
 ## Install
 
@@ -19,7 +15,7 @@ For a ticket, [kickoff](skills/plan/modules/kickoff.md) follows the requested sc
 curl -fsSL https://raw.githubusercontent.com/MauroProto/mstack/main/install.sh | bash
 ```
 
-The script finds the supported tools on the machine and installs mstack in each one. Restart the tool, or open a new session, to load the skills.
+Use the same command to install or update. It detects supported tools and refreshes managed rules. Restart the tool or open a new session.
 
 | Option | What it does |
 |---|---|
@@ -29,7 +25,7 @@ The script finds the supported tools on the machine and installs mstack in each 
 | `--uninstall` | Removes mstack from the tools |
 | `--no-rules` | Does not add the base rules to a tool's global instructions file |
 
-Pass an option after `bash -s --`, for example `... | bash -s -- --dry-run`. The script can be run again: it updates what is already installed.
+Pass an option after `bash -s --`, for example `... | bash -s -- --dry-run`.
 
 <details>
 <summary>Install by hand, one tool at a time</summary>
@@ -54,9 +50,9 @@ Any other agent that reads `SKILL.md` files can use the folders under `skills/` 
 
 ## How the base stays loaded
 
-From a checkout, run `bash install.sh --check` to inspect the files for all detected tools. Use `--only cursor,codex` to narrow the check. For versioned caches it inspects the highest version on disk, or the most recent Droid cache. This checks files only. A host may have a different version active or the plugin disabled.
+From a checkout, run `bash install.sh --check` to inspect the files for all detected tools. Use `--only cursor,codex` to narrow the check. For versioned caches it inspects the highest version on disk, or the most recent Droid cache. A host update can refresh the plugin cache while leaving an older global rules block. Rerun the installer for that tool if the managed rules are stale. This checks files only. A host may have a different version active or the plugin disabled.
 
-The base rules and the table that says which pack to open are one short file, [`skills/mstack/RULES.md`](skills/mstack/RULES.md). Each tool loads it in its own way:
+The base rules and pack selection live in [`skills/mstack/RULES.md`](skills/mstack/RULES.md). Each tool loads it in its own way:
 
 | Tool | How |
 |---|---|
@@ -66,21 +62,19 @@ The base rules and the table that says which pack to open are one short file, [`
 | Antigravity | The plugin ships it as an always-on rule, `rules/mstack.md` |
 | Cursor | `rules/mstack.mdc` is an always-on rule for an install as a Cursor plugin. With the install script, which links the skills, it is not loaded: the agent still finds each pack by its description |
 
-Checked in Claude Code with six requests that name no skill. A file download behind a login opened `security`, a pricing section opened `design`, a comparison of two classifiers opened `ml`, "add multi-tenant support" opened `plan`, and two workers overwriting one row opened `architect`. Renaming a variable opened nothing.
-
 ## The packs
 
-| Pack | Use it for | Skills inside |
-|---|---|---|
-| [`mstack`](skills/mstack/SKILL.md) | The base. Eight rules for coding work, and modules for debugging, production outages, tests, code shape, change impact, measuring, closing and review, a second review with fresh context, work of many steps, a verification skill for your project, cleanup, research, and prose; guides for repairing git state, native debugging, and Rust | 32 |
-| [`plan`](skills/plan/SKILL.md) | Interviewing a plan, sharpening a request, prototypes, product and scope choices, splitting work into tasks, handoffs, setting up a new repository, pull requests, releases and rollback, and store releases of mobile apps | 13 |
-| [`architect`](skills/architect/SKILL.md) | Module design, package boundaries, the domain model, state models, simplification, retries, shared state, and calls to an LLM provider; backend contracts, database locks and migrations, data pipelines, and infrastructure-as-code changes | 29 |
-| [`security`](skills/security/SKILL.md) | A review in four steps (security model, discovery, verification, fix), dependency alerts, auditing a skill or an MCP server, incidents, data that leaves the team, and references by class of bug and by framework | 23 |
-| [`design`](skills/design/SKILL.md) | Typography, color, layout, motion, accessibility, interface copy, forms and dialogs, component state, gestures, mobile web and phone layouts, terminal interfaces, building from a design, and reviewing an interface; landing pages, reports, slide decks, social cards, and charts of data | 52 |
-| [`motion`](skills/motion/SKILL.md) | Device frames, product photos and films of software rendered to MP4, ffmpeg cuts, shot direction, breaking down a reference video, and a full production method for videos made from a brief | 16 |
-| [`ml`](skills/ml/SKILL.md) | Experiment rigor (splits without leaks, baselines, seeds), analyzing a table, statistics, Bayesian models, forecasting backtests, deciding whether to fine-tune and fine-tuning language and embedding models, GPU memory, evaluation logs, and compressing and serving models | 17 |
-| [`games`](skills/games/SKILL.md) | Game AI research: turning a game into a fast simulator, a replay viewer built from its own assets, and training an agent to play it under a budget; sprite sheets cut into aligned frames; checking that a browser game is playable | 3 |
-| [`learn`](skills/learn/SKILL.md) | A guided tutoring session, a course over several sessions, tracing a value through a codebase, and explaining a paper section by section | 4 |
+| Pack | When to use it | Modules + guides |
+|---|---|---:|
+| [`mstack`](skills/mstack/SKILL.md) | Debugging, regression tests, reviews, migrations, documentation and project verification | 29 |
+| [`plan`](skills/plan/SKILL.md) | Open-ended requests, tickets, project setup, prototypes, handoffs and releases | 10 |
+| [`architect`](skills/architect/SKILL.md) | Interfaces, shared state, retries, databases, infrastructure and LLM evaluations | 29 |
+| [`security`](skills/security/SKILL.md) | Permissions, dependencies, data sharing, incidents and defensive review | 23 |
+| [`design`](skills/design/SKILL.md) | UI, accessibility, landing pages, reports, charts, slides and social cards | 52 |
+| [`motion`](skills/motion/SKILL.md) | Shot planning, device frames, video editing and rendering | 16 |
+| [`ml`](skills/ml/SKILL.md) | Statistics, data quality, training and model evaluation | 17 |
+| [`games`](skills/games/SKILL.md) | Simulation, replay, sprite sheets and playability | 3 |
+| [`learn`](skills/learn/SKILL.md) | Guided practice, courses and explanations on request | 4 |
 
 ## How it is built
 
@@ -89,6 +83,7 @@ Inside a pack there are two kinds of skill. A **module** is written or adapted f
 ```
 skills/<pack>/
   SKILL.md          the index: which signal opens which file
+  TECH.md           optional index for specialized tasks
   modules/          text written or adapted for mstack
   references/       optional supporting material for a module
   THIRD_PARTY.md    where each module comes from
@@ -98,7 +93,7 @@ skills/<pack>/
   guides/licenses/
 ```
 
-- **One entry per subject.** A tool registers nine entries, not a hundred and fifty. Renaming each copied `SKILL.md` to `GUIDE.md` is what keeps a guide from registering on its own.
+- **One entry per subject.** A tool registers only the nine pack indexes. Renaming each copied `SKILL.md` to `GUIDE.md` is what keeps a guide from registering on its own.
 - **Every source is recorded.** Each row of a `THIRD_PARTY.md` gives the repository, the commit, its date, the license, and what changed.
 - **The copies are rebuilt by a script.** `tools/vendor_tech.py` copies each guide from its source and applies the listed edits, so a change is never made by hand.
 - **One hook, and it only prints.** The plugin's single hook runs `cat` on the rules file when a session starts. There is no MCP server and nothing runs per message.

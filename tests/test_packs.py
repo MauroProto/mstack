@@ -20,6 +20,31 @@ class Packs(unittest.TestCase):
         self.assertIn("`TECH.md`", first)
         self.assertTrue((base / "TECH.md").is_file())
 
+    def test_entry_points_and_optional_indexes(self):
+        for pack in ["mstack", *PACKS]:
+            base = ROOT / "skills" / pack
+            entry = (base / "SKILL.md").read_text(encoding="utf-8")
+            self.assertLess(len(entry.encode("utf-8")), 2600, pack)
+            self.assertEqual("`TECH.md`" in entry, (base / "TECH.md").is_file(), pack)
+            for file in [base / "SKILL.md", base / "TECH.md"]:
+                if not file.is_file():
+                    continue
+                for target in re.findall(r"`((?:modules|guides)/[a-z0-9./-]+\.md)`",
+                                         file.read_text(encoding="utf-8")):
+                    self.assertTrue((base / target).is_file(), f"{pack}: {target}")
+
+    def test_documented_counts_and_routes(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        total = [0, 0]
+        for pack in ["mstack", *PACKS]:
+            base = ROOT / "skills" / pack
+            modules = len(list((base / "modules").glob("*.md")))
+            guides = len(list((base / "guides").glob("*/GUIDE.md")))
+            total[0] += modules
+            total[1] += guides
+            self.assertRegex(readme, rf"(?m)^\| .*?\(skills/{pack}/SKILL.md\) .*?\| {modules + guides} \|$")
+        self.assertIn(f"{total[0]} modules and {total[1]} guides", readme)
+
     def test_index_and_modules_agree(self):
         for pack in PACKS:
             base = ROOT / "skills" / pack

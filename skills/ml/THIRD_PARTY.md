@@ -10,3 +10,19 @@ The modules below adapt text from the project named in each row. Each row gives 
 ## Copyright notices
 
 - rlaope/oh-my-hermes: Copyright (c) 2026 oh-my-hermes contributors. `licenses/MIT-rlaope-oh-my-hermes.txt`
+
+## Not copied
+
+
+These are named so that you can tell the user they exist. Install one only when the user asks.
+
+- `yolo-training` (ultralytics/skills) is AGPL-3.0.
+- `tidymodels` (tidymodels/skills) has no license file at the commit that was read.
+- `data-designer` (NVIDIA-NeMo/DataDesigner) belongs to a library that collects telemetry by default. `NEMO_TELEMETRY_ENABLED=false` turns it off.
+- `scikit-learn` (K-Dense-AI/scientific-agent-skills) is a general tutorial. For scikit-learn 1.8 and later, `penalty` in `LogisticRegression` is deprecated in favor of `l1_ratio`.
+- `nemo-mbridge-recipe-recommender` ships inside NVIDIA-NeMo/Megatron-Bridge and works only in a checkout of it.
+- `agent-driven-training` (modal-labs/modal-dojo) runs training on Modal. Its six diagnosis references are copied here as `debug-rl-training`.
+- `wandb-autoresearch` (wandb/skills) needs another skill of that repository and a W&B Launch queue.
+- `optuna-mcp` (optuna/optuna-mcp) is an MCP server for hyperparameter search, not a skill.
+
+Each folder under `guides/` is a skill that someone else wrote, copied at the commit named in `guides/THIRD_PARTY.md`.

@@ -18,3 +18,8 @@ The modules in this pack adapt text from the projects below. The copied guides h
 - JuneYaooo/rea-video: Copyright 2026 JuneYaooo. `licenses/Apache-2.0-rea-video.txt`, `licenses/NOTICE-rea-video.txt`
 
 The files adapted from an Apache-2.0 source are modified. The last line of each says what changed.
+
+## Not copied
+
+
+- The official Remotion skills, [remotion-dev/skills](https://github.com/remotion-dev/skills): the repository declares no license. Install them from their source.

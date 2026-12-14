@@ -1,38 +1,13 @@
-# Experiment rigor
+# Is the result credible?
 
-For any work that trains a model and reports a number: classical ML, deep learning, fine-tuning a language model. It applies to every library. The guides of this pack are per library.
+Agree on a decision metric and baseline before tuning. For rare classes compare with the majority predictor and show precision and recall at a meaningful operating point.
 
-## Before training
+- Match the split to deployment. For unseen entities, hold out entire groups. For future predictions train strictly earlier and restrict features to information available at prediction time. Exclude labels whose outcome window has not closed. Assert the relevant boundaries in every fold.
+- Fit imputers, scalers, encoders and feature selection on training data alone. Check for repeated rows, outcome proxies and future information. See `../guides/data-rigor-and-leakage/GUIDE.md` for deeper checks.
+- Tune on validation. Evaluate once on a fresh test set. Any set used to pick a run is validation. Test a small batch first and avoid starting paid runs without authorization.
+- Match examples, prompts, decoding and graders when comparing models. Check human agreement on a sample, possible benchmark contamination and repeated seeds. Report counts, uncertainty, failures and subgroup regressions next to baseline.
 
-1. **Fix the metric and the comparison first.** Write down the metric, the baseline, and what difference would change the decision, before any model is fitted. A metric chosen after seeing results is chosen to flatter them.
-2. **Split by what must generalize.** If one entity (a patient, a user, a document, a repository) yields several rows, all its rows go to one split. If the data has an order in time, train is strictly earlier than validation and test, and every feature is known at the moment of prediction. Assert both: the splits share no entity, and the latest training timestamp is earlier than the earliest evaluation one, in every fold. Print the count of entities per split. The checklist is in `../guides/data-rigor-and-leakage/GUIDE.md`.
-3. **Fit preprocessing on train only.** Scalers, imputers, encoders, vocabularies, feature selection, and resampling are fitted on the training split and applied to the others. Put them in the same pipeline as the model, so cross-validation refits them per fold.
-4. **Build the trivial baseline.** The majority class or the mean (`DummyClassifier`, `DummyRegressor`), the last value for a forecast, the untuned base model for a fine-tune. Give it the same splits and seeds as the model.
-
-## While developing
-
-- **Tune on validation.** Hyperparameters, the decision threshold, early stopping, and the choice between models all use validation data or cross-validation on train.
-- **The test split is used once, at the end.** Ask the user before you evaluate on it, and do not go back to tuning after you have seen the number. A test split that was used to choose anything is a validation split, and the report says that.
-- **One step before a long run.** Run one batch or one step on a slice of the data first. It finds the shape error, the wrong column, and the NaN loss in seconds.
-- **A result that is too good is a bug until shown otherwise.** Look for a leak before reporting it: a feature that encodes the label, duplicated rows across splits, a split by row where an entity repeats.
-
-## A language model
-
-- Check that the evaluation examples are not in the training data, and are not near-copies of it: compare normalized text for exact matches, then shared long n-grams or embedding similarity for near ones. Remove what you find from training, and report how many.
-- A public benchmark may be in the pretraining data of the base model. Say so when the comparison depends on it.
-- Evaluate the base model with the same prompts, the same decoding settings, and the same scorer as the fine-tuned one.
-- When a model grades the outputs, check a sample of its grades by hand and report the agreement.
-
-## Reporting
-
-- Report the baseline next to the model, on the same split.
-- When the cost allows, run at least three seeds and report the mean and the standard deviation. A difference smaller than the spread between seeds is not a result. When only one run is affordable, say it is one run.
-- Give the sizes of the splits, in rows and in entities, and the class balance.
-- Record what makes the run repeatable: the seed, the library versions, the commit, and the data version.
-
-## Money and publishing
-
-Ask before you start a paid job (a cloud GPU, a hosted training service), before you upload a model, a dataset, or metrics, and before you create anything public. Several guides of this pack describe tools whose defaults publish.
+Keep data and results local unless sharing or remote work is authorized.
 
 ---
 Written for mstack.

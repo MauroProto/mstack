@@ -16,10 +16,6 @@ SKILL = (BASE / "SKILL.md").read_text(encoding="utf-8")
 THIRD_PARTY = (BASE / "THIRD_PARTY.md").read_text(encoding="utf-8")
 
 
-def numbered_rules(text):
-    return re.findall(r"(?m)^\d+\. .+$", text)
-
-
 def frontmatter(text):
     block = re.match(r"---\n(.*?)\n---\n", text, re.S).group(1)
     return dict(line.split(": ", 1) for line in block.splitlines())
@@ -40,28 +36,37 @@ class SkillFile(unittest.TestCase):
         self.assertLessEqual(len(meta["description"]), 1024)
         self.assertNotIn("disable-model-invocation", meta)
 
-    def test_has_the_eight_rules(self):
-        rules = numbered_rules(SKILL[SKILL.index("## Rules"):SKILL.index("## Modules")])
-        self.assertEqual([rule.split(".")[0] for rule in rules], list("12345678"))
+    def test_single_source_for_global_rules(self):
+        rules = (BASE / "RULES.md").read_text(encoding="utf-8")
+        self.assertIn("`RULES.md`", SKILL)
+        for paragraph in rules.split("\n\n"):
+            if len(paragraph) > 80:
+                self.assertNotIn(paragraph, SKILL)
 
-    def test_rules_file_has_the_same_wording(self):
-        in_skill = numbered_rules(SKILL[SKILL.index("## Rules"):SKILL.index("## Modules")])
-        in_rules_file = numbered_rules((BASE / "RULES.md").read_text(encoding="utf-8"))
-        self.assertEqual(in_rules_file, in_skill)
+    def test_global_scope_and_integrity(self):
+        rules = (BASE / "RULES.md").read_text(encoding="utf-8").lower()
+        for signal in ("read-only", "secrets", "unrelated work", "only when asked",
+                       "destructive", "delegate", "push", "install", "spend", "verification"):
+            self.assertIn(signal, rules)
 
     def test_every_module_it_names_exists(self):
         named = re.findall(r"`(modules/[\w-]+\.md)`", SKILL)
-        self.assertEqual(len(named), 16)
+        self.assertEqual(len(named), len(set(named)))
         for relative in named:
             self.assertTrue((BASE / relative).is_file(), relative)
 
     def test_every_module_can_be_reached(self):
-        reachable = set(re.findall(r"`modules/([\w-]+\.md)`", SKILL))
-        for module in MODULES.glob("*.md"):
-            reachable.update(re.findall(r"`([\w-]+\.md)`", module.read_text(encoding="utf-8")))
-        on_disk = {module.name for module in MODULES.glob("*.md")}
-        self.assertEqual(on_disk - reachable, set())
-
+        pending = re.findall(r"`modules/([\w-]+\.md)`", SKILL)
+        reachable = set()
+        while pending:
+            name = pending.pop()
+            if name in reachable:
+                continue
+            reachable.add(name)
+            text = (MODULES / name).read_text(encoding="utf-8")
+            pending.extend(n for n in re.findall(r"`([\w-]+\.md)`", text)
+                           if (MODULES / n).is_file())
+        self.assertEqual({m.name for m in MODULES.glob("*.md")}, reachable)
 
 class ModuleFiles(unittest.TestCase):
     def test_relative_paths_resolve(self):

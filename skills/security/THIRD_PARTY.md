@@ -36,4 +36,4 @@ The skills built into Factory's Droid CLI carry no public license. Factory gave 
 
 ## Not copied
 
-The skills of [trailofbits/skills](https://github.com/trailofbits/skills) are licensed CC BY-SA 4.0. mstack names them and copies nothing from them.
+The skills of [trailofbits/skills](https://github.com/trailofbits/skills) are licensed CC BY-SA 4.0. mstack names them and copies nothing from them. The deepsec scanner is separate from its guides. It sends code to a provider and charges per file. Explain both effects and require explicit authorization.

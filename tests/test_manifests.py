@@ -38,6 +38,8 @@ class Manifests(unittest.TestCase):
         for path in MARKETPLACES:
             plugins = load(path)["plugins"]
             self.assertEqual([p["name"] for p in plugins], [name], path)
+            if path == ".claude-plugin/marketplace.json":
+                self.assertEqual(plugins[0]["version"], load(MANIFESTS[0])["version"])
             source = plugins[0]["source"]
             self.assertEqual(source["path"] if isinstance(source, dict) else source, "./", path)
 
