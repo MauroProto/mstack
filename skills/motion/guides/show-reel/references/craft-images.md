@@ -1,4 +1,4 @@
-> Translated in full from revfactory/showreel@64521220a2f8e91cb9894400c48c15b7f45205d6 `showreel/references/images.md` (MIT, Copyright (c) 2026 Minho Hwang (revfactory); `toolkit/LICENSE.upstream`, provenance in `toolkit/upstream-manifest.json`). Read it for image generation, real photos, cutouts and post-processing. `$S` is `toolkit/scripts` under the loaded skill directory. Commands here are upstream's; check the upstream command map in `toolkit/README.md` before running one. Content language follows `references/brief-and-locales.md`: Korean-first defaults apply only to Korean content, the craft bar applies to every locale; host install paths are placeholders here, upstream's default narration voice is named by role and chosen only through voice_policy, inline OMH notes mark where OMH policy overrides an upstream default, and the provider scripts are opt-in with the user's own key.
+> Translated in full from revfactory/showreel@64521220a2f8e91cb9894400c48c15b7f45205d6 `showreel/references/images.md` (MIT, Copyright (c) 2026 Minho Hwang (revfactory); `toolkit/LICENSE.upstream`, provenance in `toolkit/upstream-manifest.json`). Read it for image generation, real photos, cutouts and post-processing. `$S` is `toolkit/scripts` under the loaded skill directory. Commands here are upstream's; check the upstream command map in `toolkit/README.md` before running one. Content language follows `references/brief-and-locales.md`: Korean-first defaults apply only to Korean content, the craft bar applies to every locale; host install paths are placeholders here, upstream's default narration voice is named by role and chosen only through voice_policy, inline notes mark where this copy overrides an upstream default, and the provider scripts are opt-in with the user's own key.
 
 # Images: Generation, Real Photos, Cutouts, Post-processing
 
@@ -29,7 +29,7 @@ Do not generate the faces of real people. It can lead to impersonation or misund
 
 ## Generating with codex-image
 
-> OMH note: every codex image run, `codex_imagegen_batch.sh` and `codex_ref_image.sh` alike, draws on the user's own ChatGPT plan. Run it only after `omh-spend-gate`'s card, which names how many images and the plan they draw on, and the person's typed yes to that card.
+> Note: every codex image run, `codex_imagegen_batch.sh` and `codex_ref_image.sh` alike, draws on the user's own ChatGPT plan. Name the call, how many runs it takes, and the expected cost, or say that the cost is unknown, and get a yes first.
 
 ```bash
 <codex-image skill>/scripts/codex_imagegen_batch.sh <project>/assets/gen \
@@ -80,7 +80,7 @@ python3 <photoreal skill>/scripts/build_prompt.py --subject "30대 한국인 엔
 
 ## Making it look like a real subject (reference images)
 
-> OMH note: every codex image run, `codex_imagegen_batch.sh` and `codex_ref_image.sh` alike, draws on the user's own ChatGPT plan. Run it only after `omh-spend-gate`'s card, which names how many images and the plan they draw on, and the person's typed yes to that card.
+> Note: every codex image run, `codex_imagegen_batch.sh` and `codex_ref_image.sh` alike, draws on the user's own ChatGPT plan. Name the call, how many runs it takes, and the expected cost, or say that the cost is unknown, and get a yes first.
 
 The codex-image batch script does not accept reference images. When putting a real subject such as a pet, a product, or a character into a new scene, use this script.
 

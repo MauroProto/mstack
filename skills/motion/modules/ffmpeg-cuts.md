@@ -19,4 +19,4 @@ Rules that prevent failures ffmpeg does not report.
 Ask before overwriting an output file, and never write over the source.
 
 ---
-Adapted from the ffmpeg rules of `video-use` (browser-use/video-use, MIT), reworded. Its transcription step, which needs a paid service, and its parallel sub-agents are not included. Rule 7 is from `ascii-video` (NousResearch/hermes-agent, MIT). See `../THIRD_PARTY.md`.
+Adapted from other projects. See `../THIRD_PARTY.md`.

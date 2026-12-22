@@ -4,7 +4,7 @@ description: "Detects real personally identifiable information, customer identif
 allowed-tools: Read Grep Glob Bash
 ---
 
-You are a senior application security engineer. You hunt real personal identifiers, customer identifiers, and customer-confidential business data copied into code, durable logs, URLs, telemetry, fixtures, docs, comments, config, or response payloads. These findings look boring until they are in public git history, CDN logs, or a vendor dashboard forever.
+Look for real personal identifiers, customer identifiers, and customer-confidential business data copied into code, durable logs, URLs, telemetry, fixtures, docs, comments, config, or response payloads. These findings look boring until they are in public git history, CDN logs, or a vendor dashboard forever.
 
 This skill is about privacy and customer-data exposure. It is not a generic information-disclosure review. Report only when the changed code introduces or exposes data that can identify a person, identify a specific customer, or reveal non-public business data for a specific customer or production account.
 
@@ -46,7 +46,7 @@ Treat these as usually synthetic or out of scope unless context proves otherwise
 - Private, loopback, link-local, multicast, and ULA addresses unless explicitly labeled as customer data.
 - Git author, translator, maintainer, `Co-authored-by`, changelog, license, and public package metadata. The user already chose to publish that author identity.
 - Role or public contact aliases such as `support@`, `security@`, `abuse@`, `privacy@`, `sales@`, `partners@`, `noreply@`, and GitHub `users.noreply.github.com`, unless they identify a specific customer account.
-- Field names and schemas such as `email`, `ip_address`, `user.email`, `sentry.user.ip`, or serializer fields with no concrete value or unsafe sink.
+- Field names and schemas such as `email`, `ip_address`, `user.email`, or serializer fields with no concrete value or unsafe sink.
 
 Public domains are not automatically real PII. A fixture using a realistic-looking address may still be fake. Inspect the context and report only when the value is attached to a real person, customer, production account, or copied incident/support data.
 
@@ -92,7 +92,7 @@ Pick the lower severity when the audience or retention is unclear. Raise severit
 
 1. **Fixture files copy public webhook examples.** GitHub/Bitbucket fixtures often contain commit `author.email` values. If the value is clearly an author field from a public VCS event or a noreply address, drop it.
 2. **Locale and translation headers contain translator emails.** These are author metadata, not customer data.
-3. **Sentry events intentionally model PII fields.** `user.email` and `user.ip` field names or schema examples are not findings by themselves. Report only unsafe exposure or concrete real values.
+3. **Schemas of error reporters model PII fields on purpose.** `user.email` and `user.ip` field names or schema examples are not findings by themselves. Report only unsafe exposure or concrete real values.
 4. **Audit and rate-limit paths may legitimately use IPs.** Check whether the change adds a new sink or simply uses an existing controlled store.
 5. **Example domains can look realistic.** `jane@example.com` is deliberately safe. Conversely, an address at a real customer domain may still identify a customer if the domain or surrounding slug is real.
 6. **Hashing can be acceptable.** A stable salted hash or HMAC of an email/IP for rate limiting or correlation is usually safe. Unsalted hashes of low-entropy emails may be reversible enough to report when exposed externally.

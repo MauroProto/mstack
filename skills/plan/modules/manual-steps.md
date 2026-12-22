@@ -20,4 +20,4 @@ Save it to a scratch path, tell the user how to run it, and delete it afterwards
 3. Delete the file when the task ends.
 
 ---
-Adapted from `wizard` (mattpocock/skills, MIT); `scripts/wizard.template.sh` is its `template.sh`, unchanged. The line that commits a repeatable script is replaced, and the repository check before `gh secret set` is added. The credential steps are adapted, with permission, from the Bitbucket and Azure DevOps references of Factory's Droid CLI. See `../THIRD_PARTY.md`.
+Adapted from other projects. See `../THIRD_PARTY.md`.

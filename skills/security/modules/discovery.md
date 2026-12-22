@@ -47,4 +47,4 @@ If the pull request changes its own security policy or model, the base version r
 For each finding: the attacker, the invariant broken, the path with files and lines, the impact, the evidence against, and what was not proven. Then the coverage: what you reviewed and what you did not. Before you report a finding as real, see `verify-finding.md`.
 
 ---
-Adapted from `security-scan`, `finding-discovery`, and the core-scan and baseline-auditor references (openai/codex-security, Apache-2.0). Shortened and reworded; the workers, ledgers, checkpoints, and artifacts are removed, and the diff rules and the two questions that replace exclusion lists are new. See `../THIRD_PARTY.md`.
+Adapted from Apache-2.0 sources and modified. See `../THIRD_PARTY.md`.

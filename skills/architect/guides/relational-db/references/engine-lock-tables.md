@@ -1,6 +1,6 @@
 # Engine Lock Tables
 
-Load this while planning database work. OMH never connects to a database: every statement, plan, and lock wait below is something the executor or operator runs and reports back. Lock behaviour differs by engine and by version, so state both before reading a row here, and when the version is unknown plan for the most restrictive row.
+Load this while planning database work. Lock behaviour differs by engine and by version, so state both before reading a row here, and when the version is unknown plan for the most restrictive row.
 
 ## 1. PostgreSQL lock modes by statement
 

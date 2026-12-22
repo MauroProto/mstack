@@ -33,7 +33,6 @@ contact sheet is read against. An explainer that needs reading time and a teaser
 that must not rest set different limits. A limit written after a check failed
 only relabels the failure.
 
-These are authored artifact fields, not executable schemas or new OMH RPCs.
 Keep media and copy in the approved project directory; metadata records contain
 bounded safe references, hashes, status and gaps only.
 
@@ -70,9 +69,3 @@ starts absent/not_required/unknown, never with a fixed language or voice ID.
 | Mixed | English/Japanese/Arabic runs in one scene with Korean reply: per-run language, font and direction; never rewrite every run to one locale. |
 | Missing font | Missing glyph/tofu, broken shaping or unverified fallback means HOLD; an installed family name is not font coverage evidence. |
 | Voice absent | No narration required means no forced voice. If speech was requested but unsupported or unconsented, offer subtitle-only explicitly or HOLD; never claim audio creation. |
-
-CLI language is independent: English by default, explicit `--language` or `OMH_LANG`
-only. No OS detection. Canonical triggers remain English; existing language packs
-follow their own authoring rules. Arabic content QA does not claim an Arabic
-lexical routing pack: use explicit `omh-show-reel` or observed host selection,
-and name unverified natural-language routing coverage.

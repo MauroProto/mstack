@@ -40,4 +40,4 @@ Never weaken authentication, authorization, tenant isolation, input validation, 
 Report each command you ran and its result. If a required check could not run, the result is blocked, with the step that failed.
 
 ---
-Adapted from `fix-finding`, `verify-fix`, and their verification standard (openai/codex-security, Apache-2.0). Shortened and reworded; the workbench stages, the AWS blocks, and the delegated reviewers are removed. The marker before the assertion and the static-scope statement are new. See `../THIRD_PARTY.md`.
+Adapted from Apache-2.0 sources and modified. See `../THIRD_PARTY.md`.

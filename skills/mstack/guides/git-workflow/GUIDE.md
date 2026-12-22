@@ -11,7 +11,3 @@ Read `references/git-repair-method.md`. Its sections go in the order you need th
 - Before any step that rewrites history, name its recovery point.
 - A force push, a rewrite of a branch others use, or a reset that drops work needs the user's go-ahead.
 - A committed secret is rotated first. The `security` skill covers the leak.
-
-## About this copy
-
-The references come from oh-my-hermes, where one process writes the plan and another runs it. Read "the executor" and "the operator" as whoever runs the command: you, inside what the user asked, or the user. A sentence that says OMH runs nothing describes that project, not you. A name that starts with `omh-` is another skill of that project and is not copied. A record named like `something/v1` is that project's format: keep what it records, not the format.

@@ -1,12 +1,21 @@
 # Write a verification skill on request
 
-Start with one real user path. Find the project's runtime, environment requirements, CI commands, fixtures and safe reset procedure. Run the app from a clean state before recording steps.
+A project skill that tells any agent how to start this app, use it as a user does and capture proof. Its reader has never seen the app and opens it in the middle of a task.
 
-Write the shortest entry that a new session could follow. Include setup, readiness signal, inputs, action, observable success, useful failure output and cleanup. Use stable selectors and isolated data. Reference environment variable names without values. Avoid external writes and paid calls by default.
+If the checkout does not start, fix that first or report where it fails. A skill written against a broken base teaches wrong steps.
 
-Map additional paths to the checks that cover distinct risks. Put long recipes in references. Prefer a reusable script for deterministic work. Include a read-only check for the right build, port and fixture. Capture the resulting side effects as well as the UI. Stop only processes this run started.
+Write it as `verify-<app>/SKILL.md`, where the project's agent reads skills:
 
-Replay without remembered setup. A known-broken example should fail for the right reason. Report missing dependencies, untested environments and any user-only step separately.
+- **Launch.** The exact command, ports, variable names without values, seed data, and the sign that it is ready. Ready means usable from an empty data directory: a health check can pass while migrations are still running.
+- **Doctor.** One read-only check: is it up, is it this build, is the port ours, is the sign-in valid.
+- **Drive.** The real selectors and commands. Use the repo's browser tests or endpoints before a generic driver. Prefer labels, data attributes and routes over coordinates.
+- **Evidence.** The user's path, not an internal setter. Capture the action, the resulting state and the side effects: rows, files, messages. Say what a dry run really skips.
+- **Isolation.** Whether two instances can run side by side. If not, refuse to drive one that somebody else is using.
+- **Cleanup.** Stop processes by the id you started, never by name. Keep the evidence.
+
+Add one short file for each of the three to five features a user reaches most: how to get there, how to drive it, and the end state that proves it works. Write a missing fixture down as a known gap.
+
+Then follow your own skill from a clean state: launch, doctor, one feature, cleanup. A known-broken case must fail. A skill that was never run is a draft. Report what a stand-in, such as a container, did that the real target will not.
 
 ---
-Adapted from `create-verification-skill` (pstack, MIT). The folder is no longer tied to one tool, the delegated runs and the maintenance command are removed, and the proposal in one line is new. See `../THIRD_PARTY.md`.
+Adapted from other projects. See `../THIRD_PARTY.md`.

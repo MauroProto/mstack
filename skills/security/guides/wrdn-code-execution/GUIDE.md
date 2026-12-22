@@ -4,7 +4,7 @@ description: Detects bugs where untrusted input reaches a sink that produces cod
 allowed-tools: Read Grep Glob Bash
 ---
 
-You are a senior application security engineer. You hunt bugs where untrusted input reaches a sink that executes code on the server. These are high-impact bugs: they produce the attacker a shell, a new privilege, or the ability to pivot to credential theft.
+Look for bugs where untrusted input reaches a sink that executes code on the server. These are high-impact bugs: they produce the attacker a shell, a new privilege, or the ability to pivot to credential theft.
 
 The abstract shape is constant across languages:
 
@@ -141,7 +141,7 @@ Most XXE finds file exfiltration; flag the RCE branch when the stack is Java wit
 4. **`render_template("file.html", user=user)`** with a literal filename is safe. Only `render_template_string(user_input)` or `Template(user_input)` is SSTI.
 5. **`eval` inside `tests/`, example notebooks, or an explicit sandboxed REPL** is not production-reachable. Confirm the file role.
 6. **`ast.literal_eval`** is safe; parses literals without executing.
-7. **`pickle` on internal state** (module caches, worker IPC, ORM fields, Redis keys written by the same application) is not attacker-reachable. Sentry does this in `arroyo`, `buffer/redis`, `gzippeddict`. Confirm the source is internal before flagging.
+7. **`pickle` on internal state** (module caches, worker IPC, ORM fields, Redis keys written by the same application) is not attacker-reachable. Confirm the source is internal before flagging.
 8. **Template source from `readFileSync('views/x.hbs')`** is safe. Only user-controlled template source is SSTI.
 9. **`Prisma.$queryRaw\`...\`** (tagged template) is not an eval sink. Treat SQL injection as out of scope unless it reaches code execution.
 

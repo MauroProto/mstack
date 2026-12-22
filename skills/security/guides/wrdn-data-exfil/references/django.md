@@ -90,7 +90,7 @@ def user_upload_path(instance, filename):
 
 ### Archive imports / management commands
 
-Data import / relocation commands accepting user archives must apply zip-slip defenses. Sentry's `src/sentry/utils/zip.py` has `safe_extract_zip`; non-Sentry projects need their own.
+Data import / relocation commands accepting user archives must apply zip-slip defenses.
 
 ## Logging
 

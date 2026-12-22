@@ -58,6 +58,7 @@ class Packs(unittest.TestCase):
             for module in (ROOT / "skills" / pack / "modules").glob("*.md"):
                 last = module.read_text(encoding="utf-8").rstrip("\n").split("\n")[-1]
                 self.assertTrue(last.startswith(("Adapted from", "Written for mstack")), module)
+                self.assertLessEqual(len(last.split()), 12, f"{module}: the details belong in THIRD_PARTY.md")
                 if last.startswith("Adapted from"):
                     self.assertIn("../THIRD_PARTY.md", last, module)
 

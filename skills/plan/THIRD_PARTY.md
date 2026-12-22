@@ -1,6 +1,6 @@
 # Third-party sources
 
-In 0.5.0, product decisions moved into prototypes, work splitting into handoffs and repository setup into kickoff. The table records the original adaptations and their current files. The shorter modules retain selected checks. Source versions and licenses are unchanged.
+In 0.5.0, product decisions moved into prototypes, work splitting into handoffs and repository setup into kickoff. The table records each adaptation and the file it lives in now. The modules keep a selection, so a row can name more than the file still holds. Source versions and licenses are unchanged.
 
 The files in this pack adapt text and code from the projects below. Each row gives the commit that was read, its date, the license, and what was taken. The license texts are in `licenses/`. The two copied guides have their own list in `guides/THIRD_PARTY.md`. All sources were reviewed between 2026-11-27 and 2026-11-30.
 
@@ -20,7 +20,7 @@ The files in this pack adapt text and code from the projects below. Each row giv
 | `modules/pr-body.md` | `pr-writer`, [getsentry/skills](https://github.com/getsentry/skills) | `a582c51ee29d`, 2026-11-14 | Apache-2.0 | The body shapes by kind of change and the boundaries, reworded. The commands that branch, commit, and open the PR are not included. |
 | `modules/pr-body.md` | `kev-pr-description`, [jaredpalmer/kev](https://github.com/jaredpalmer/kev) | `556167b5b151`, 2026-11-24 | Apache-2.0 | Six of its eight points, reworded. The examples from that repository are not included. |
 | `modules/pr-ready.md` | `pr-ready`, [OutThisLife/brooklyn-skills](https://github.com/OutThisLife/brooklyn-skills) | `99fc2b78d9aa`, 2026-11-19 | MIT | The two blockers and the loop, cut down to the general rules. The notes tied to one toolchain are removed. |
-| `modules/manual-steps.md` | `wizard`, mattpocock/skills | `6f7f7831a625`, 2026-11-25 | MIT | The four steps, shortened. The line that commits a repeatable script is replaced. |
+| `modules/manual-steps.md` | `wizard`, mattpocock/skills | `6f7f7831a625`, 2026-11-25 | MIT | The four steps, shortened. The line that commits a repeatable script is replaced, and the repository check before `gh secret set` is added. |
 | `scripts/wizard.template.sh` | `wizard`, mattpocock/skills | `6f7f7831a625`, 2026-11-25 | MIT | The whole script, unchanged. |
 | `modules/pr-body.md` | `omh-commit-pr-authoring`, [rlaope/oh-my-hermes](https://github.com/rlaope/oh-my-hermes) | `62f7cbd3eda8`, 2026-12-04 | MIT | From `references/commit-and-pr-conventions.md`: the repo template, and naming only the checks that ran, with the others on their own line, reworded. |
 | `modules/prototype.md` | `omh-decision-prototype`, [rlaope/oh-my-hermes](https://github.com/rlaope/oh-my-hermes) | `62f7cbd3eda8`, 2026-12-04 | MIT | The observation that would rule out the favored option, the budget and the inconclusive result, variants that differ in structure, faked writes, and the limits of the verdict, from `SKILL.md` and `references/artifact-shapes.md`, reworded. |
@@ -44,7 +44,7 @@ The pstack copy that was read is the installed plugin at version 0.15.48, which 
 - jaredpalmer/kev: see the license file. `licenses/Apache-2.0-kev.txt`
 - rlaope/oh-my-hermes: Copyright (c) 2026 oh-my-hermes contributors. `licenses/MIT-rlaope-oh-my-hermes.txt`
 
-The files adapted from Apache-2.0 sources are modified. The last line of each of those files says what changed.
+The files adapted from Apache-2.0 sources are modified. The last line of each of those files says so, and the table says what changed.
 
 ## Used with permission
 

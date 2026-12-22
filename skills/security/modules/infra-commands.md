@@ -12,4 +12,4 @@ For any command that changes a cloud account, a cluster, a database, DNS, or a d
 After the change, read the resource back and report what you observed.
 
 ---
-Adapted from the procedure of `gcloud` (google/skills, Apache-2.0), rewritten for any CLI. The product reference is not included. See `../THIRD_PARTY.md`.
+Adapted from Apache-2.0 sources and modified. See `../THIRD_PARTY.md`.

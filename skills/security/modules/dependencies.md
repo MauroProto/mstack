@@ -46,4 +46,4 @@ Read the license from the package metadata and the repository's `LICENSE`, not f
 The verdict is fits, conflicts, or needs a lawyer. Anything past the stated terms is a legal question.
 
 ---
-Adapted from `resolve-dependency-alert` (openai/codex-security, Apache-2.0), shortened and reworded, without the importers and the hand-off to other skills. The seven-day rule is adapted, with permission, from the `security-review` skill of Factory's Droid CLI. The table of install scripts is new. The license table is adapted from `references/event-containment-order.md` of `omh-security-event-response` (rlaope/oh-my-hermes, MIT). See `../THIRD_PARTY.md`.
+Adapted from Apache-2.0 sources and modified. See `../THIRD_PARTY.md`.

@@ -11,4 +11,4 @@ For a question about a CSV, a spreadsheet, a query result, or logs: anomalies, a
 When the data is missing, ask for the smallest sample, schema, or query output that would answer the question. For a formal test or an effect size, `../guides/statistical-analysis/GUIDE.md` has the details.
 
 ---
-Adapted from the quality bar of `omh-data-analysis` (rlaope/oh-my-hermes, MIT), reworded. See `../THIRD_PARTY.md`.
+Adapted from other projects. See `../THIRD_PARTY.md`.

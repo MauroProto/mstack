@@ -1,6 +1,6 @@
 ---
 name: mstack
-description: Engineering checks for bugs, tests, risky changes, review, measurements, migrations, published docs, Swift and TypeScript. Also Git recovery, Rust, native tools, browser automation and Obsidian. Skip routine edits.
+description: Engineering checks for bugs, tests, risky changes, review, measurements, migrations, published docs, Swift and TypeScript. Also Git recovery, Rust, native debugging, browser automation and Obsidian. Skip routine edits.
 ---
 
 # mstack
@@ -15,8 +15,9 @@ Use `RULES.md` if the base rules are absent. Follow project conventions. Routine
 - Code review, review feedback, unclear impact, hard rollback, permissions, money, shared or persistent state → `modules/closing.md`.
 - Independent review on request → `modules/second-review.md`.
 - Project verification skill → `modules/verify-skill.md`.
-- API, history, release docs or commit conventions → `modules/research.md`.
+- API behavior, code history or a claim to verify → `modules/research.md`.
+- Docs, commit messages and other published prose → `modules/prose.md`.
 - Agent instructions or context cost → `modules/context-audit.md`.
 - Swift semantics → `modules/swift.md`. TypeScript contracts → `modules/typescript.md`.
 
-For Git recovery, native debugging, Rust, GIS, Playwright, agent-desktop, Obsidian, Defuddle, Knap or PDFx, use `TECH.md`. Commands in guides require the same permissions as direct actions.
+For Git recovery, native debugging, Rust, GIS, Playwright or Obsidian, use `TECH.md`. Commands in guides require the same permissions as direct actions.

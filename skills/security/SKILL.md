@@ -1,6 +1,6 @@
 ---
 name: security
-description: Defensive review and fixes for identity, secrets, permissions, external inputs, uploads, dependencies, incidents, cloud changes, plugins and data sharing. Reverse engineering (REA) only on explicit request.
+description: Defensive review and fixes for identity, secrets, permissions, external inputs, uploads, dependencies, incidents, cloud changes, plugins and data sharing.
 ---
 
 # security
@@ -23,4 +23,4 @@ Full review follows the first three checks. For narrow work, use only the releva
 - Framework-specific implementation, uploads and input boundaries → `guides/security-best-practices/GUIDE.md`. Read only the target framework.
 - External data transfer → `guides/data-share-review/GUIDE.md`. A clean scan alone is insufficient.
 
-For privacy, CI, database controls, other review references or explicitly requested reverse engineering (REA), see `TECH.md`.
+For privacy, CI, database controls or other review references, see `TECH.md`.

@@ -26,4 +26,4 @@ Removing the file in a new commit does not remove it. Revoke the credential and 
 Report what you scanned, with which tool, and what you could not inspect.
 
 ---
-Written for mstack. Trail of Bits publishes a fuller `open-sourcing` skill under CC BY-SA 4.0; nothing is copied from it. See `../THIRD_PARTY.md`.
+Written for mstack.

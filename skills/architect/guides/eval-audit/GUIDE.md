@@ -121,7 +121,7 @@ See: [A Field Guide to Improving AI Products](https://hamel.dev/blog/posts/field
 
 Flag raw JSON, unformatted text, or spreadsheets with trace data in cells.
 
-**Finding if raw format:** Reviewers spend effort parsing data instead of judging quality. Format in natural representation: render markdown, syntax-highlight code, display tables as tables. Use `build-review-interface`.
+**Finding if raw format:** Reviewers spend effort parsing data instead of judging quality. Format in natural representation: render markdown, syntax-highlight code, display tables as tables.
 
 See: [LLM Evals FAQ](https://hamel.dev/blog/posts/evals-faq/)
 
@@ -181,3 +181,6 @@ Group under the six diagnostic areas. Omit areas where no problems were found.
 - Recommending evaluators before error analysis is complete.
 - Suggesting LLM judges for failures that code-based checks can handle.
 - Treating this audit as a one-time event. Re-audit after significant pipeline changes.
+
+---
+Modified by mstack from ai-evals-course/evals-skills (Apache-2.0). The name of a skill that is not copied is removed. See `../THIRD_PARTY.md`.

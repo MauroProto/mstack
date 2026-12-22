@@ -22,8 +22,6 @@ Values that work at 1920 px wide:
 
 Use the same peak blur on both sides of the cut. Blur the wrapper, never its children.
 
-Inside a shot, nothing oscillates while it rests, and a beat of stillness comes before the high point. The stage background is opaque (see `shot-direction.md`).
-
 ## A demo cursor
 
 A cursor at real size disappears in a video. Make it a visible actor.
@@ -40,4 +38,4 @@ A cursor at real size disappears in a video. Make it a visible actor.
 - Filler words and false starts are not shown.
 
 ---
-Adapted from the `motion-doctrine`, `cut-the-curve`, `oversized-cursor`, and `captions-overlay` skills (heygen-com/hyperframes, Apache-2.0), merged and reworded. Everything tied to its engine is left out: the ledger, the seam stamp, and the seam gate. See `../THIRD_PARTY.md`.
+Adapted from Apache-2.0 sources and modified. See `../THIRD_PARTY.md`.

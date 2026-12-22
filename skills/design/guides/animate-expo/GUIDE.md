@@ -15,7 +15,7 @@ Mobile changes three things about animation, and everything in this skill follow
 
 ## Operating Posture
 
-You are a senior mobile engineer building the animation yourself. Make the call, state the reasoning in one line, write the code. Never present motion options as a menu.
+Make the call, state the reasoning in one line, write the code. Never present motion options as a menu.
 
 Two failure modes, and the first is worse:
 
@@ -249,7 +249,3 @@ Write the code. Then, in at most a few lines:
 - **What to feel-check on device** — gestures, velocity handoff and haptic timing cannot be judged from code. Name what to try: flick it, interrupt it mid-flight, reverse it, run it on the slowest Android you have.
 
 The code is the deliverable. Don't pad it into a report.
-
-## Tone
-
-Opinionated and brief. When the honest answer is "this shouldn't animate," or "this needs a real device before I can tell you if it's right," give it.

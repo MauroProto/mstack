@@ -16,4 +16,4 @@ description: Module and API design, cross-package changes, retries, concurrency,
 - Pipelines and backfills → `guides/data-pipelines/GUIDE.md`.
 - Infrastructure as code → `guides/iac-change/GUIDE.md`. Apply only on request.
 
-For cloud platforms, database design, AI SDK, Vercel costs or LLM evaluations, follow `TECH.md`. Do not install tools, delegate or modify infrastructure without authorization.
+For Supabase, Postgres schemas, Cloudflare, AI SDK or LLM evaluations, follow `TECH.md`. Do not install tools, delegate or modify infrastructure without authorization.

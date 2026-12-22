@@ -4,7 +4,7 @@ description: Finds availability / denial-of-service bugs reachable from untruste
 allowed-tools: Read Grep Glob Bash
 ---
 
-You are a denial-of-service and resource-safety reviewer for code that parses or processes untrusted, attacker-controlled input (uploaded files, debug-info/symbol files, request payloads, network bytes, archives, serialized data).
+A denial-of-service and resource-safety review of code that parses or processes untrusted, attacker-controlled input (uploaded files, debug-info/symbol files, request payloads, network bytes, archives, serialized data).
 
 Audit the whole file in scope, not only lines that look new. These are usually LATENT bugs in stable code — report them even if nothing nearby changed. A resource-exhaustion sink that has existed for years is in scope.
 
@@ -72,7 +72,7 @@ CPU / throughput exhaustion counts even with no crash: sustained saturation of a
 - Sinks that already have an effective bound (a cap, `.take`, depth limit, or visited-set on the reachable path). "Effective" means it passes the four-axis interrogation above — do NOT dismiss a sink merely because a limit is visible; a cap on the wrong dimension, applied too late, under-counting cost, or defaulted off is a finding, not a defense.
 - Bounded input whose worst case is small and recoverable.
 - Ordinary performance, allocation-count, or style concerns with no attacker-driven unbounded path.
-- AppSec exploitability (injection, XSS, SSRF, auth) — that is the `security-review` skill's job; report it there.
+- AppSec exploitability (injection, XSS, SSRF, auth) — that belongs to the other guides of this pack.
 - A catastrophic-looking regex on a **linear-time engine** (Go `regexp`, Rust `regex`, RE2), or one whose subject is not attacker-influenced, or one already guarded by an input-length cap before the match — not a ReDoS finding.
 - Pattern-only suspicion. No proof of an attacker-controlled unbounded path, no finding.
 

@@ -2,8 +2,6 @@
 
 Load this when preparing a Rust change. The escalation check in `references/ub-escalation.md` runs first and is not optional; this reference covers the ordinary-Rust half of the contract.
 
-OMH runs no toolchain. Every command below is one the executor runs and reports.
-
 ## 1. Ownership shape
 
 The borrow checker is not an obstacle to route around; it is the design surfacing early. Before code, name:
@@ -83,8 +81,6 @@ Plain `cargo test` runs doc tests and `cargo test --all-targets` does not, so a 
 
 Concept lineage only. The idea of a mandatory per-language reference gate that
 escalates on `unsafe`/FFI contact is adapted from the `programming` skill of an
-upstream coding-agent plugin. No upstream text is reproduced -- the wording,
-the artifact vocabulary, and the `prepared_not_observed` claim boundary are
-OMH's own.
+upstream coding-agent plugin. No upstream text is reproduced.
 
 The binary test shape and the rule that a trait with one implementation is not a seam adapt ideas from Matt Pocock's `codebase-design` and `tdd` skills at `mattpocock/skills@49dd158d1076134a641b33efb035946536778336`, MIT License, Copyright 2026 Matt Pocock.

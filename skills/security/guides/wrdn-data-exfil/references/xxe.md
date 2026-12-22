@@ -15,11 +15,11 @@ XML parsers that resolve external entities by default must be explicitly disable
 
 ## Python
 
-### Unsafe stdlib defaults
+### Standard library
 
 ```python
 import xml.etree.ElementTree as ET
-tree = ET.fromstring(user_xml)     # Expands entities by default.
+tree = ET.fromstring(user_xml)
 
 import xml.sax
 xml.sax.parseString(user_xml, handler)
@@ -28,11 +28,13 @@ import xml.dom.minidom
 doc = xml.dom.minidom.parseString(user_xml)
 ```
 
+These parsers do not fetch external entities, so they do not read files or make requests. They do expand internal entities: with Expat before 2.7.2 (`pyexpat.EXPAT_VERSION`) a small document can exhaust memory. Report that as DoS, not as XXE.
+
 ### Safe: `defusedxml`
 
 ```python
 from defusedxml import ElementTree as ET
-tree = ET.fromstring(user_xml)    # Rejects entities, doctypes, XInclude.
+tree = ET.fromstring(user_xml)    # Raises on an entity declaration.
 
 import defusedxml.sax
 defusedxml.sax.parseString(user_xml, handler)
@@ -41,14 +43,14 @@ import defusedxml.minidom
 doc = defusedxml.minidom.parseString(user_xml)
 ```
 
-`defusedxml` drops in as a replacement. Always.
+`defusedxml` drops in as a replacement and refuses entity declarations and external references. It refuses a bare DTD only with `forbid_dtd=True`.
 
 ### lxml
 
 ```python
 from lxml import etree
 
-parser = etree.XMLParser()           # Defaults allow local entities (CVE-2024-6508 family).
+parser = etree.XMLParser()           # The default depends on the version: see below.
 tree = etree.fromstring(user_xml, parser)
 
 parser = etree.XMLParser(
@@ -58,18 +60,24 @@ parser = etree.XMLParser(
     dtd_validation=False,
     huge_tree=False,
 )
-tree = etree.fromstring(user_xml, parser)   # Safe.
+tree = etree.fromstring(user_xml, parser)   # Safe in every version.
 ```
+
+| lxml | Default |
+|---|---|
+| before 5.0 | External entities are resolved: a `file://` entity is read. |
+| 5.0 and later | `resolve_entities='internal'` in the normal parsers. |
+| before 6.1.0 | `iterparse()` and `ETCompatXMLParser` still resolve external entities (CVE-2026-41066). |
+| before 6.1.3 | External parameter entities are still parsed. |
 
 ### BeautifulSoup
 
 ```python
 from bs4 import BeautifulSoup
-soup = BeautifulSoup(user_xml, "xml")       # Safe by default when backed by lxml's HTML parser,
-                                             # or when lxml features are not enabled.
+soup = BeautifulSoup(user_xml, "xml")
 ```
 
-Sentry uses this shape in `src/sentry/shared_integrations/response/xml.py`. Treat as safe unless the code passes explicit features that re-enable entity resolution.
+This builds an lxml XML parser, so the version of lxml decides.
 
 ## JavaScript / Node
 
@@ -169,8 +177,7 @@ Legacy; if present, assume XXE-prone by default and require explicit hardening.
 
 ## Canonical Incidents
 
-- **CVE-2024-6508 — lxml**: defaults allowed local entities unless `resolve_entities=False`.
-- **CVE-2013-1664 / CVE-2013-1665** (Python stdlib, still a live risk if `defusedxml` is not used).
+- **CVE-2026-41066 — lxml**: `iterparse()` and `ETCompatXMLParser` resolved external entities until 6.1.0.
 - Any SAML library without entity-resolution hardening has historically had an XXE advisory; SAMLtool, python-saml, ruby-saml, Shibboleth.
 
 ## Detection Heuristics
@@ -178,21 +185,20 @@ Legacy; if present, assume XXE-prone by default and require explicit hardening.
 For every XML parse in a diff:
 
 1. **Is the input trace to an untrusted source?** Request body, uploaded file, webhook payload, third-party API response.
-2. **Is the parser's default mode safe?** Python stdlib: no. `lxml`: no (unless `resolve_entities=False`). `defusedxml`: yes. `xml2js` (Node): yes. `sax` (Node): yes. `libxmljs`: yes unless `noent: true`. Java `DocumentBuilder`: no unless all features disabled.
+2. **Is the parser's default mode safe?** Python stdlib: yes for XXE, no for entity expansion on an old Expat. `lxml`: by version, see the table. `defusedxml`: yes. `xml2js` (Node): yes. `sax` (Node): yes. `libxmljs`: yes unless `noent: true`. Java `DocumentBuilder`: no unless all features disabled.
 3. **Is it SAML / OOXML / SOAP** wrapping the parse? Review the wrapper library.
 
 ## False-Positive Traps
 
 - `defusedxml.*` is the fix.
-- `BeautifulSoup(text, "xml")` in Sentry's use is safe (no explicit unsafe features).
 - `sax`, `xml2js`, `fast-xml-parser` (default config) in Node do not resolve entities.
 - `XmlReader` with `DtdProcessing.Prohibit` in modern .NET is safe.
 - Parsing a hardcoded string literal is not XXE regardless of parser.
 
 ## Diff Heuristics
 
-1. New `xml.etree.*`, `xml.sax.*`, `xml.dom.*` (stdlib, unsafe defaults).
-2. New `lxml.etree.fromstring(x, parser)` where parser lacks `resolve_entities=False`.
+1. New `lxml` parse without `resolve_entities=False` while the project allows a version from the table.
+2. New `iterparse()` or `ETCompatXMLParser` on untrusted input.
 3. New `libxmljs.parseXml(x, { noent: true })`.
 4. New Java `DocumentBuilderFactory.newInstance()` without the five required feature settings.
 5. New .NET `XmlDocument` or `XmlReader` without `XmlResolver = null` / `DtdProcessing = Prohibit`.
@@ -202,7 +208,7 @@ For every XML parse in a diff:
 ## Verification Commands
 
 ```bash
-# Python stdlib XML (candidates for defusedxml migration)
+# Python stdlib XML (entity expansion only)
 rg -n 'xml\.etree|xml\.sax|xml\.dom|xml\.parsers\.expat' <file>
 
 # lxml

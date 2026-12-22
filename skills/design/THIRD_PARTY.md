@@ -17,9 +17,11 @@ The modules in this pack adapt text from the project below. The copied guides ha
 
 ## Ideas without text
 
-The six modules for a piece that argues (`reader-and-evidence`, `visual-system`, `landing-page`, `report`, `slide-deck`, `social-card`) and most of `data-charts` draw on the ideas in Vercel's public `design.md`, version 2.3.0, read on 2026-12-05 at https://vercel.com/design.md, excluding its brand, assets and stylesheet. The visual examples are defaults that the brief and project can override. That file has no license, so none of its text is copied: the modules are written in other words. Each of them says so in its last line.
+The six modules for a piece that argues (`reader-and-evidence`, `visual-system`, `landing-page`, `report`, `slide-deck`, `social-card`) and most of `data-charts` draw on the ideas in Vercel's public `design.md`, version 2.3.0, read on 2026-12-05 at https://vercel.com/design.md, excluding its brand, assets and stylesheet. The visual examples are defaults that the brief and project can override. That file has no license, so none of its text is copied: the modules are written in other words, and nothing in them speaks for that brand.
 
 ## Removed from the pack
+
+Taken out on 2026-12-22. Each one serves a single product, or its maker keeps it as a plugin. Install it from its source: `astryx` ([meta/astryx](https://github.com/meta/astryx)), `libraries-dev` ([Jakubantalik/Libraries.dev](https://github.com/Jakubantalik/Libraries.dev)), `ask-sonner` ([emilkowalski/skill](https://github.com/emilkowalski/skill)). Two more are out because agents already apply most of their content: `fixing-metadata` ([ibelick/ui-skills](https://github.com/ibelick/ui-skills)), whose useful checks are in `modules/social-card.md`, and `vercel-composition-patterns` ([vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)).
 
 Guides that were copied here and were taken out on 2026-12-05. Their sources stay public.
 

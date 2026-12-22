@@ -1,6 +1,6 @@
 # Inference Serving Offline VRAM & KV-Cache Calculator (`vram_kv_calc.py`)
 
-Offline Python 3.11+ standard-library companion script for `omh-inference-serving`.
+Offline Python 3.11+ standard-library script.
 Computes exact weight memory, KV-cache footprint across concurrency and sequence
 length, tensor-parallel head divisibility, and usable GPU VRAM headroom so serving
 decisions never rely on rough mental math.

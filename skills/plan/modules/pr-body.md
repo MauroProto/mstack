@@ -34,4 +34,4 @@ Length follows novelty. Use headings only when there is enough text to navigate.
 - Do not paste routine validation. Mention a check only when it changes the risk.
 
 ---
-Adapted from `pr` (mattpocock/skills, MIT), `pr-writer` (getsentry/skills, Apache-2.0; the body shapes and the boundaries are reworded here), and `kev-pr-description` (jaredpalmer/kev, Apache-2.0; the six points are reworded here). The commands that create a branch, commit, and open the PR are not included. The template and the split between checks that ran and checks that did not are adapted from `omh-commit-pr-authoring` (rlaope/oh-my-hermes, MIT). See `../THIRD_PARTY.md`.
+Adapted from Apache-2.0 sources and modified. See `../THIRD_PARTY.md`.

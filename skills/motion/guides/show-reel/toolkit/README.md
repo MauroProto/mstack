@@ -1,9 +1,5 @@
 # Optional local show-reel toolkit
 
-This is executable **companion data**, not an OMH renderer command. Catalog,
-install, update, routing and doctor only materialize/read its declared UTF-8
-bytes. They never import/run these scripts or install production tools.
-
 The engine (`assets/engine/engine.js`, `fx.js`, example `scenes.js`) is
 revfactory/showreel at `64521220a2f8e91cb9894400c48c15b7f45205d6`, unmodified
 below an attribution notice. The scripts are modified MIT derivatives of the same
@@ -115,8 +111,7 @@ The craft references quote upstream's commands. Their equivalents here:
 `eleven.py` (ElevenLabs TTS, STT, SFX, music, voice lookup), `narrate.py`
 (script.json narration lines with character alignment into `audio/vo/`) and
 `codex_ref_image.sh` (reference-photo image generation through codex) reach a
-provider. They are package data like everything here: OMH core never imports or
-runs them, and nothing runs them on install, update or routing. They run only
+provider. They run only
 when you invoke them, with your own credentials:
 
 - `eleven.py` and `narrate.py` read the key only from `ELEVENLABS_API_KEY` in the

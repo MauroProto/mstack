@@ -37,4 +37,4 @@ When the model chooses what the user sees, such as a ranked list of cards or a c
 A record id the model returns is something to look up, not permission. Check authorization for the operation at hand, and take prices, balances, and eligibility from the backend, never from the model's text.
 
 ---
-Adapted from `references/build-rails.md` and `references/stateful-contracts.md` of `omh-llm-app-dev`, and `references/cache-placement.md` of `omh-context-budget-review` (rlaope/oh-my-hermes, MIT). Reworded and shortened; retrieval, user memory, and shared limits are not included. See `../THIRD_PARTY.md`.
+Adapted from other projects. See `../THIRD_PARTY.md`.

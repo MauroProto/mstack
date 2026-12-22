@@ -23,8 +23,6 @@ The correct validation is:
 3. Disable redirect following, or re-validate on every redirect.
 4. Connect using the resolved IP (or ensure the socket enforces the same check).
 
-Sentry's `safe_urlopen` / `safe_create_connection` does all of this.
-
 ## High-Value Internal Targets
 
 These must always be blocked:
@@ -142,52 +140,9 @@ CVE-2026-40175 shape: prototype pollution or HTTP header-injection primitive let
 
 ## Safe Patterns
 
-### Python (Sentry)
+### Python
 
-```python
-from sentry.http import safe_urlopen, safe_urlread
-
-resp = safe_urlopen(user_url, allow_redirects=False, timeout=10)
-body = safe_urlread(resp)
-```
-
-### Python (non-Sentry)
-
-```python
-import ipaddress, socket
-from urllib.parse import urlparse
-
-DISALLOWED = [
-    ipaddress.ip_network("127.0.0.0/8"),
-    ipaddress.ip_network("10.0.0.0/8"),
-    ipaddress.ip_network("172.16.0.0/12"),
-    ipaddress.ip_network("192.168.0.0/16"),
-    ipaddress.ip_network("169.254.0.0/16"),
-    ipaddress.ip_network("::1/128"),
-    ipaddress.ip_network("fc00::/7"),
-    ipaddress.ip_network("fe80::/10"),
-]
-
-def safe_ip(host: str) -> str:
-    addr = socket.gethostbyname(host)
-    ip = ipaddress.ip_address(addr)
-    for net in DISALLOWED:
-        if ip in net:
-            raise ValueError("disallowed IP")
-    return addr
-
-parsed = urlparse(user_url)
-if parsed.scheme not in ("http", "https"):
-    raise ValueError("bad scheme")
-ip = safe_ip(parsed.hostname)
-# Not safe as written: safe_ip() and requests.get() each resolve the name, so a
-# DNS answer that changes between the two calls reaches a disallowed address.
-# Connect to the address that was checked (a transport adapter that pins `ip`
-# and keeps the Host header and the TLS server name).
-resp = requests.get(user_url, allow_redirects=False, timeout=10)
-```
-
-DNS rebinding still beats this at the socket layer; for high-assurance, bind the request to the resolved IP and pass a `Host` header.
+Use `fetch_public` from the SSRF pattern in `GUIDE.md`. It refuses decimal, hexadecimal and IPv4-mapped forms of a private address, because it checks what the name resolves to and not the text.
 
 ### TypeScript
 
@@ -211,6 +166,7 @@ async function safeFetch(userUrl: string) {
   // Not safe as written: lookup() and fetch() each resolve the name, so a DNS
   // answer that changes between the two calls reaches a disallowed address.
   // Connect to the address that was checked (an agent whose lookup returns it).
+  // An IP literal in the URL skips that lookup: check it separately.
   return fetch(url, { redirect: 'manual' });
 }
 ```
@@ -219,7 +175,6 @@ async function safeFetch(userUrl: string) {
 
 - **Fetch to a hardcoded URL constant** (e.g., `API_BASE_URL = "https://api.vendor.com"`) is not SSRF. No source reaches the sink.
 - **Server-to-server calls inside a private network** where the destination is fixed infrastructure (e.g., internal Redis) are not SSRF; they're intentional.
-- **Sentry callers that go through `safe_urlopen`** are already validated.
 - **OAuth redirect URI validation** is a different class — exact-match is still required, but it's a redirect-URL problem, not an outbound-HTTP problem.
 - **`fetch(req.body.url, { redirect: 'error' })`** — rejects redirects, mitigating one vector. Still needs IP validation.
 
@@ -238,9 +193,6 @@ async function safeFetch(userUrl: string) {
 ```bash
 # Outbound HTTP calls in the diff's scope
 rg -n 'requests\.(get|post|put|delete|patch)|urlopen|urllib\.request|http\.client|fetch\(|axios\.|got\(' <file>
-
-# Sentry: canonical safe helpers
-rg -n 'safe_urlopen|safe_urlread|safe_create_connection|is_safe_hostname' src/sentry/
 
 # Redirect handling
 rg -n 'allow_redirects|redirect:|followRedirect' <file>

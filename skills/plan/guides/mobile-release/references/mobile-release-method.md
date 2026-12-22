@@ -1,6 +1,6 @@
 # Mobile Release Method
 
-Load this while planning a store release. OMH prepares; the operator or CI builds, signs, uploads and submits, and each step is `prepared` until the store console or crash reporting shows it. Store rules change: confirm limits and dates in the current App Store Connect and Play Console documentation before quoting them.
+Load this while planning a store release. A step is done when the store console or crash reporting shows it. Store rules change: confirm limits and dates in the current App Store Connect and Play Console documentation before quoting them.
 
 ## 1. Per-platform gates
 

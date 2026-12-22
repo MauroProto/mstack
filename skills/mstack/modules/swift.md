@@ -18,4 +18,4 @@ Open only the topic that applies. Follow a second link if the task crosses topic
 Build the affected target with its actual settings. Verify the behavior that changed. For a migration, also check callers of the public API.
 
 ---
-Adapted from `write-swift` (emilkowalski/skills, MIT). Change: the fixed opening reply is removed. See `../THIRD_PARTY.md`.
+Adapted from other projects. See `../THIRD_PARTY.md`.

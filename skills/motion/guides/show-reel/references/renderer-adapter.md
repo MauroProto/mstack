@@ -4,12 +4,9 @@
 
 This release ships an optional local companion, NOT a core render command: the
 upstream engine (`engine.js`, `fx.js`, example `scenes.js`) unmodified below its
-attribution notice, upstream-derived scripts, and an OMH capture adapter that keeps
+attribution notice, upstream-derived scripts, and a capture adapter that keeps
 upstream's render quality flags. Read `toolkit/README.md` with a file reader
-relative to the loaded skill directory (`skill_dir` on native Hermes); portable
-hosts use their own base directory and ordinary file tools. No companion import,
-process, socket, dependency setup or font download occurs during OMH discovery,
-projection, installation, update, routing or doctor.
+relative to the loaded skill directory.
 
 The method prose is original; the `references/craft-*.md` pages are complete
 English translations of the upstream references. The engine, motion/audio/capture
@@ -35,7 +32,7 @@ python toolkit/scripts/mix.py NEW_PROJECT/mix-spec.json --out NEW_PROJECT/mix.wa
 python toolkit/scripts/qa_check.py NEW_PROJECT/final.mp4 --audio-mode music-only --ffmpeg /approved/ffmpeg --ffprobe /approved/ffprobe
 ```
 
-These flags are the companion's tested adapter, not a new OMH command. Initialization
+Initialization
 preserves an existing authored project by refusing it. The exact-frame adapter is
 explicitly Puppeteer (not Playwright), serial capture piped to FFmpeg, allowlisted
 loopback assets served from the project root, no external requests or range access,

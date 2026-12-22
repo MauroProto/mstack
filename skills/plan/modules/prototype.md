@@ -1,12 +1,14 @@
 # Settle a product choice
 
-Use an established pattern for a cheap, reversible choice. For a costly decision, name the user outcome and the observation that would change your recommendation.
+Use an established pattern for a cheap, reversible choice. For a costly one, write the question first, with the observation that would rule out the option you favor and the time you will spend. A prototype is code you will delete.
 
-- If feel matters, compare working alternatives on the same data, device and action. A screenshot alone cannot establish interaction quality. Include empty, loading, error and success states where relevant.
-- For an API or design boundary, compare one real caller, the contract and the cost of reversing each option.
-- For uncertain logic, isolate a small state transition and exercise the hardest path. Simulate external effects and keep data separate from production.
+- **Does this logic feel right?** One self-contained HTML file. The logic is a small pure module, a reducer or a state machine, that could move into the real code. Around it, a button per action and a panel with the full state after each one. Add walkthroughs for the hard cases.
+- **What should it look like?** Three or more variants on the real route, switched by `?variant=` and a small floating bar. They differ in structure: layout, order of information or main action. Color, spacing and copy cannot settle a layout question. Keep the real header, data and density around them: a variant on an empty page always looks fine.
+- **Which contract?** Write one real caller against each option, and compare what it costs to reverse.
 
-Stop when you have evidence or reach the agreed limit. Report the observation, uncertainty and recommendation. A request for comparison or a prototype alone leaves the product unchanged.
+Mark it as throwaway in its name and start it with one command. State lives in memory and writes are faked. No tests and no abstractions.
+
+Report the question, what you observed, the verdict and how far it holds: the data, the tasks and the environment. Inconclusive is a verdict. Move the decision into the product only when asked, and leave the prototype uncommitted.
 
 ---
-Adapted from prototype (mattpocock/skills), product principles (pstack) and omh-decision-prototype (oh-my-hermes), MIT. Shortened for mstack 0.5.0. See `../THIRD_PARTY.md`.
+Adapted from other projects. See `../THIRD_PARTY.md`.

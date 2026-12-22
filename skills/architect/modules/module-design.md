@@ -41,4 +41,4 @@ Write the new tests at the deepened interface. An old test on a shallow module i
 Group the nodes by process or deployment unit. Each arrow stands for one call that a reader can find in the code: name it.
 
 ---
-Adapted from `codebase-design` (mattpocock/skills, MIT) and `architect` (pstack, MIT). The parallel sub-agents of "design it twice" are replaced by two sketches from one agent, and the rule for retiring a test is tightened. See `../THIRD_PARTY.md`.
+Adapted from other projects. See `../THIRD_PARTY.md`.

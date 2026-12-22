@@ -37,4 +37,4 @@ When both kinds of data exist, SFT first and DPO after is the usual order. Train
 Then compare the untuned model and each checkpoint on the same held-out set, with the same prompt and decoding settings, plus a set for the general abilities the task does not cover.
 
 ---
-Adapted from `references/finetuning-method.md` of `omh-model-finetuning` (rlaope/oh-my-hermes, MIT): the ladder, the method table, and the data checklist, reworded and shortened. See `../THIRD_PARTY.md`.
+Adapted from other projects. See `../THIRD_PARTY.md`.

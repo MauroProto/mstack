@@ -1,8 +1,7 @@
 # Sprite-forge execution and QA
 
 Read `toolkit/README.md` for setup, refusals and exact metric definitions. The
-backend is **direct Pillow**; numpy is neither used nor required. Skill loading
-and resource materialization only read inert text; OMH generates no images.
+backend is **direct Pillow**; numpy is neither used nor required.
 
 ## Source sheet contract
 
@@ -64,5 +63,5 @@ evidence). On exit 0 or 3, read `qc.json` (`sprite_forge_qc/v1`), every
   with tighter pose and scale instructions. Never hand-patch, redraw or shift
   produced frames to pass the gate.
 - A numeric PASS is technical evidence only; art-direction approval is a
-  separate judgement against the character record. Use `omh-visual-qa` when the
-  frames must be checked inside a rendered game scene.
+  separate judgement against the character record. Check the
+  frames inside a rendered game scene too.

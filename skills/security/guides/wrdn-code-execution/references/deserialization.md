@@ -22,7 +22,7 @@ The pickle protocol allows `__reduce__` to return `(callable, args)`; on load th
 
 **ML model files are a live attack surface.** Picklescan CVE-2025-1716 pattern: an attacker uploads a poisoned `.pkl` / `.joblib` model and the serving code loads it. Any application that accepts model uploads and later calls `joblib.load` on them is RCE-as-a-service.
 
-**Internal use**: pickle for module-level caches, worker IPC, Redis-backed buffers where the round-trip writer and reader are both your own code is fine. Sentry does this in `arroyo`, `buffer/redis`, `gzippeddict`, `nodestore`. See `references/sentry.md`.
+**Internal use**: pickle for module-level caches, worker IPC, Redis-backed buffers where the round-trip writer and reader are both your own code is fine.
 
 Historical: **python-socketio GHSA-g8c6-8fjj-2r4m** — multi-server deployments pickled inter-server messages and `pickle.loads` ran on any message reaching the socket. Network-adjacent RCE.
 

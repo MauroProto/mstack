@@ -1,4 +1,4 @@
-> Translated in full from revfactory/showreel@64521220a2f8e91cb9894400c48c15b7f45205d6 `showreel/references/audio.md` (MIT, Copyright (c) 2026 Minho Hwang (revfactory); `toolkit/LICENSE.upstream`, provenance in `toolkit/upstream-manifest.json`). Read it for voices and settings, music and SFX, mix targets. `$S` is `toolkit/scripts` under the loaded skill directory. Commands here are upstream's; check the upstream command map in `toolkit/README.md` before running one. Content language follows `references/brief-and-locales.md`: Korean-first defaults apply only to Korean content, the craft bar applies to every locale; host install paths are placeholders here, upstream's default narration voice is named by role and chosen only through voice_policy, inline OMH notes mark where OMH policy overrides an upstream default, and the provider scripts are opt-in with the user's own key.
+> Translated in full from revfactory/showreel@64521220a2f8e91cb9894400c48c15b7f45205d6 `showreel/references/audio.md` (MIT, Copyright (c) 2026 Minho Hwang (revfactory); `toolkit/LICENSE.upstream`, provenance in `toolkit/upstream-manifest.json`). Read it for voices and settings, music and SFX, mix targets. `$S` is `toolkit/scripts` under the loaded skill directory. Commands here are upstream's; check the upstream command map in `toolkit/README.md` before running one. Content language follows `references/brief-and-locales.md`: Korean-first defaults apply only to Korean content, the craft bar applies to every locale; host install paths are placeholders here, upstream's default narration voice is named by role and chosen only through voice_policy, inline notes mark where this copy overrides an upstream default, and the provider scripts are opt-in with the user's own key.
 
 # Audio: narration, music, sound effects, mix
 
@@ -48,7 +48,7 @@ Features blocked by plan (measured):
 | Anna Kim | `uyVNoMrnUku1dZyVEXwD` | Young female, composed (whisper acting `[whispers]`) | v3, v4 |
 | Sujin | `8zHuDw1bbkbkL93Inv5N` | Bright, lively female | v2 |
 
-> OMH note: this table lists Korean voices because upstream makes Korean films. Choose a voice through the brief's voice_policy for the content locale; `eleven.py` and `narrate.py` require the voice and language to be named and run only with the user's own ELEVENLABS_API_KEY.
+> Note: this table lists Korean voices because upstream makes Korean films. Choose a voice through the brief's voice_policy for the content locale; `eleven.py` and `narrate.py` require the voice and language to be named and run only with the user's own ELEVENLABS_API_KEY.
 
 Find other voices with `eleven.py voices --lang ko` (my voices) and `--library` (public library search).
 
@@ -85,7 +85,7 @@ Ways to use it:
 python3 $S/narrate.py <project>/script.json --stt
 ```
 
-> OMH note: each command here that reaches ElevenLabs (`narrate.py`, `eleven.py`) spends the user's own credits. Run it only after `omh-spend-gate`'s card, which names the lines, voice and model, or the job and its length, with the expected credits from ElevenLabs' own price for that model, and the person's typed yes to that card. `synth_music.py`, `music_tools.py` and `timeline.py` run locally and spend nothing.
+> Note: each command here that reaches ElevenLabs (`narrate.py`, `eleven.py`) spends the user's own credits. Name the call, how many runs it takes, and the expected cost, or say that the cost is unknown, and get a yes first. `synth_music.py`, `music_tools.py` and `timeline.py` run locally and spend nothing.
 
 - Each line is generated with `/with-timestamps`, and the character-level alignment (`<id>.align.json`) is saved. For Korean, use `alignment`. `normalized_alignment` returns Hangul romanized.
 - `--stt`: transcribes with Scribe and compares against whichever of the on-screen spelling and the pronunciation spelling is closer. A similarity below 0.85 or a differing number is ✗.
@@ -135,7 +135,7 @@ python3 $S/music_tools.py plan audio/music/spec.json            # → audio/musi
 python3 $S/eleven.py music audio/music/music.mp3 --plan audio/music/plan.json
 ```
 
-> OMH note: each command here that reaches ElevenLabs (`narrate.py`, `eleven.py`) spends the user's own credits. Run it only after `omh-spend-gate`'s card, which names the lines, voice and model, or the job and its length, with the expected credits from ElevenLabs' own price for that model, and the person's typed yes to that card. `synth_music.py`, `music_tools.py` and `timeline.py` run locally and spend nothing.
+> Note: each command here that reaches ElevenLabs (`narrate.py`, `eleven.py`) spends the user's own credits. Name the call, how many runs it takes, and the expected cost, or say that the cost is unknown, and get a yes first. `synth_music.py`, `music_tools.py` and `timeline.py` run locally and spend nothing.
 
 - Sections must be 3 seconds or longer. `plan` merges short sections into the previous section.
 - **Do not include artist, composer, or track names.** "Hans Zimmer style" was rejected twice with 400. When rejected, `eleven.py` shows the alternative prompt from the response.
@@ -180,7 +180,7 @@ python3 $S/eleven.py sfx-kit audio/sfx --names impact,whoosh,riser,logo_hit,glit
 # synthesized SFX (free, instant): add tick/boom/whoosh events to the synth_music.py spec and render it with --out; there is no `sfx` subcommand in this kit
 ```
 
-> OMH note: each command here that reaches ElevenLabs (`narrate.py`, `eleven.py`) spends the user's own credits. Run it only after `omh-spend-gate`'s card, which names the lines, voice and model, or the job and its length, with the expected credits from ElevenLabs' own price for that model, and the person's typed yes to that card. `synth_music.py`, `music_tools.py` and `timeline.py` run locally and spend nothing.
+> Note: each command here that reaches ElevenLabs (`narrate.py`, `eleven.py`) spends the user's own credits. Name the call, how many runs it takes, and the expected cost, or say that the cost is unknown, and get a yes first. `synth_music.py`, `music_tools.py` and `timeline.py` run locally and spend nothing.
 
 Preset names and prompts are in `assets/sfx_presets.json`: sub_boom, impact, braam, logo_hit, final_hit, riser, reverse_swell, whoosh, whoosh_deep, glitch, shimmer, ui_blip, ui_ticks, typing, stamp, shutter, counter, heartbeat, clock_tick, crowd, pop, ding, chime, drone. Make a new sound effect with `eleven.py sfx "prompt" out.mp3 --dur 2`. Length is 0.5 to 30 seconds.
 

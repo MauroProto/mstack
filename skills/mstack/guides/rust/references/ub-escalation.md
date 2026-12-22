@@ -2,8 +2,6 @@
 
 This is a routing rule, not a judgment call. Run the trigger check on every Rust change before anything else, and state the verdict on the contract's first line.
 
-OMH runs neither Miri nor a sanitizer. Every command below is one the executor runs and reports.
-
 ## 1. The trigger check
 
 The change is **escalated** if it adds, moves, or modifies any of:
@@ -66,12 +64,10 @@ Coverage is the limit on all of them: Miri proves things about the code paths a 
 
 ## 5. When the toolchain cannot run it
 
-If the executor cannot run Miri or the needed sanitizer, the change stays blocked. Name the smallest substitute proof -- a narrower test that Miri can run, a safe wrapper that shrinks the `unsafe` surface, or a review of the invariant comment by a second reader -- and keep the verdict escalated. Downgrading the verdict because the tool is unavailable is the failure this reference exists to prevent.
+If Miri or the needed sanitizer cannot run, the change stays blocked. Name the smallest substitute proof -- a narrower test that Miri can run, a safe wrapper that shrinks the `unsafe` surface, or a review of the invariant comment by a second reader -- and keep the verdict escalated. Downgrading the verdict because the tool is unavailable is the failure this reference exists to prevent.
 
 ## Attribution
 
 Concept lineage only. The idea of a mandatory per-language reference gate that
 escalates on `unsafe`/FFI contact is adapted from the `programming` skill of an
-upstream coding-agent plugin. No upstream text is reproduced -- the wording,
-the artifact vocabulary, and the `prepared_not_observed` claim boundary are
-OMH's own.
+upstream coding-agent plugin. No upstream text is reproduced.

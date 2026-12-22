@@ -1,6 +1,6 @@
 # Native Debugging Loop
 
-Load this when preparing a debugging plan for a native binary, crash, or memory fault. OMH executes nothing: every command, breakpoint, and read below is something the executor performs and reports back.
+Load this when preparing a debugging plan for a native binary, crash, or memory fault.
 
 ## 1. State the fault, not the cause
 
@@ -57,7 +57,7 @@ Rules for all of them:
 
 ## 4. Plan the debugger session, do not print
 
-Run the session the way the executor can reach it. Hermes has no built-in debug-adapter client, so the default is a scripted debugger run in the terminal: `lldb --batch -o 'breakpoint set ...' -o run -o bt -o 'frame variable' -k bt -k 'frame variable' -k 'quit 1' -- ./prog args` or `gdb -batch -ex 'break ...' -ex run -ex bt -ex 'info locals' --args ./prog args`, with the plan's breakpoints and watchpoints passed as `-o` or `-ex` commands. In lldb batch mode the `-o` reads run at a breakpoint stop, but a crash stops the remaining `-o` commands (`Driver.cpp` sets stop-on-crash from `--batch`), so the reads that must happen at a crash go in `-k` (`--one-line-on-crash`), which runs only if the target crashes, and a breakpoint stop is not a crash, so `-k` never fires there. Once any `-k` command exists lldb stays interactive after a crash until it reads `quit`, so end the `-k` list with `-k 'quit 1'` (`quit` takes an optional exit code, per `CommandObjectQuit.cpp`; the 1 gives a crashed run an honest exit status; without any `-k`, a batch crash exits on its own). This recipe was derived from LLDB's `Driver.cpp` and `CommandObjectQuit.cpp` and was not executed when it was written: confirm it on first use and trust the output you see over this text. Use a DAP debug adapter (`lldb-dap`, `codelldb`, a gdb adapter) only when the host exposes one, for example through an MCP server the user configured. Either reads state without rebuilding, and reads state the source never printed.
+The default is a scripted debugger run in the terminal: `lldb --batch -o 'breakpoint set ...' -o run -o bt -o 'frame variable' -k bt -k 'frame variable' -k 'quit 1' -- ./prog args` or `gdb -batch -ex 'break ...' -ex run -ex bt -ex 'info locals' --args ./prog args`, with the plan's breakpoints and watchpoints passed as `-o` or `-ex` commands. In lldb batch mode the `-o` reads run at a breakpoint stop, but a crash stops the remaining `-o` commands (`Driver.cpp` sets stop-on-crash from `--batch`), so the reads that must happen at a crash go in `-k` (`--one-line-on-crash`), which runs only if the target crashes, and a breakpoint stop is not a crash, so `-k` never fires there. Once any `-k` command exists lldb stays interactive after a crash until it reads `quit`, so end the `-k` list with `-k 'quit 1'` (`quit` takes an optional exit code, per `CommandObjectQuit.cpp`; the 1 gives a crashed run an honest exit status; without any `-k`, a batch crash exits on its own). This recipe was derived from LLDB's `Driver.cpp` and `CommandObjectQuit.cpp` and was not executed when it was written: confirm it on first use and trust the output you see over this text. Use a DAP debug adapter (`lldb-dap`, `codelldb`, a gdb adapter) only when the host exposes one, for example through an MCP server the user configured. Either reads state without rebuilding, and reads state the source never printed.
 
 Print-and-rebuild is the fallback, for when no debugger can attach or the fault only appears in an environment that cannot host one. It is slower per iteration, it perturbs timing (which can hide a race), and it can only show values someone already guessed were interesting. Every print it adds carries one tag chosen for the session, such as `[DBG-7f3a]`, and an observed search for that tag returns nothing before the fix is handed over.
 
@@ -101,9 +101,6 @@ Concept lineage only. The idea of a mandatory per-language reference gate that
 escalates on `unsafe`/FFI contact, and of a hypothesis-first native debugging
 loop, is adapted from the `programming` and `debugging` skills of an
 upstream coding-agent plugin; the DAP-over-printf preference is adapted from `can1357/oh-my-pi`'s
-first-class debug adapter tooling. No upstream text is reproduced -- the
-wording, the artifact vocabulary, and the `prepared_not_observed` claim
-boundary are OMH's own, and OMH keeps its no-execution boundary: every command
-below is something the executor runs, never OMH.
+first-class debug adapter tooling. No upstream text is reproduced.
 
 The symptom match, the minimise step, and the probe tag adapt ideas from Matt Pocock's `diagnosing-bugs` skill at `mattpocock/skills@49dd158d1076134a641b33efb035946536778336`, MIT License, Copyright 2026 Matt Pocock.

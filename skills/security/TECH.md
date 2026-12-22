@@ -8,5 +8,4 @@ Use these as defensive references. Check actual framework versions. Keep code lo
 - Code execution risks → `guides/wrdn-code-execution/GUIDE.md`. Personal data → `guides/wrdn-pii/GUIDE.md`. Resource exhaustion → `guides/wrdn-dos-review/GUIDE.md`.
 - GitHub Actions → `guides/wrdn-gha-workflows/GUIDE.md`. Check scope before querying remote settings.
 - Coverage reference → `guides/attack-classes/GUIDE.md`.
-- Postgres or Supabase → `guides/supabase-postgres-best-practices/GUIDE.md`. TypeScript authorization → `guides/gdp-ts/GUIDE.md`.
-- REA only on explicit request → `guides/reverse-engineer-anything/GUIDE.md`. Never install engines or register servers implicitly.
+- Postgres or Supabase → `guides/supabase-postgres-best-practices/GUIDE.md`.

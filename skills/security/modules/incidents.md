@@ -33,4 +33,4 @@ First decide whether it is compromised, and write down why. It is compromised wh
 For a planned rotation with no leak, the order is: issue the new one, deploy it, check that a call with it works, revoke the old one, and check that a call with the old one is refused. Both are live in between. Size that window by the longest thing that can still hold the old one: a token lifetime, a cache, a scheduled job. For a signing key, every verifier accepts both keys before the signer switches.
 
 ---
-Adapted from the hard rules of `dnr-hunt` and `dnr-respond` (anthropics/defending-code-reference-harness, Apache-2.0), reworded. Their practice environment, checkpoints, and output files are removed, and the steps for a leaked credential are adapted from `references/event-containment-order.md` of `omh-security-event-response`, and the planned rotation from `references/credential-rotation.md` of `omh-security-safety-review` (rlaope/oh-my-hermes, MIT). See `../THIRD_PARTY.md`.
+Adapted from Apache-2.0 sources and modified. See `../THIRD_PARTY.md`.

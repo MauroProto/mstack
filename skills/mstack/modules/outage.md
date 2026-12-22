@@ -35,4 +35,4 @@ Before you say it recovered, name the signal, the value that counts as healthy w
 Close when recovery is on the record and every temporary mitigation is removed or listed as a follow-up with an owner. Then find the cause with the `debugging` module, starting from the timeline.
 
 ---
-Adapted from `omh-live-incident-response` (rlaope/oh-my-hermes, MIT). The severity ladder, the timeline, mitigation before diagnosis, and recovery on a signal are reworded and shortened. The roles and the communication ledger are not included. See `../THIRD_PARTY.md`.
+Adapted from other projects. See `../THIRD_PARTY.md`.

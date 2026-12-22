@@ -20,4 +20,4 @@ For adding sound feedback to a web interface, on request.
 Check it with the sound on and with it off: the interface must work the same.
 
 ---
-Adapted from the audio rules of `userinterface-wiki` (raphaelsalaja/userinterface-wiki, MIT), shortened into one page. Its other rules are covered by the guides of this pack. See `../THIRD_PARTY.md`.
+Adapted from other projects. See `../THIRD_PARTY.md`.

@@ -1,12 +1,28 @@
 # Audit instructions
 
-Inspect the host's actual startup rules, imports, global and project instructions and skill metadata. Compare the loaded versions with the source. A cached plugin and its copied rules can differ. Count on-demand references separately. Use a named tokenizer or clearly label estimates.
+An audit ends in a report and edits nothing.
 
-Read the active instructions. Prioritize conflicts, stale commands, duplication and triggers that catch unrelated tasks. For each finding give the source, behavior at risk, evidence, expected savings and tradeoff. Check the generator before proposing changes. Audits stay read-only.
+**What loads every session.** List it from this host, do not assume: project and global instruction files with their imports, rules folders, the memory index, hook output, and the name and description of every installed skill. The body of a skill is on demand: count it apart. A cached plugin can differ from its source. Use the host's token count, or label the number as an estimate and give its basis.
 
-When asked to edit, keep only hard-to-discover project constraints, verified commands, meaningful pitfalls and permissions. Put specialist details behind a narrow trigger. Preserve other instructions byte for byte, including text around managed markers. Never include secrets.
+**Read each file in full** and look for:
 
-Validate with actual tasks, including one that should open no guide. Confirm both the result and which files were read.
+1. Contradictions between files. Report these first.
+2. The same rule in two places.
+3. Content for one workflow, which belongs in a file read on demand.
+4. Stale facts. Check that the file, command or flag is gone before you call it stale.
+5. Triggers broad enough to catch unrelated tasks.
+6. Values that change every session, such as a date, a count or git state. They change the start of the prompt, so the provider's cache misses from that point on.
+
+For each finding: the quoted text, its file, the tokens it saves, the fix, and the risk. None for an exact duplicate, low for a shorter wording, medium when an edge case could behave differently. If a file is generated, fix its source.
+
+## Writing an instruction file
+
+- Codex and most agents read `AGENTS.md`, and a nested one applies to its folder. Claude Code reads `CLAUDE.md`, Gemini CLI `GEMINI.md`, Cursor `.cursor/rules/*.mdc`, Copilot `.github/copilot-instructions.md`. Keep the text in one and point the others at it, after checking that each tool follows the pointer.
+- Put in: build and test commands you ran, generated files with the command that regenerates them, pitfalls with symptom and cause, and conventions the code cannot show.
+- Leave out: what the code already says, advice an agent follows anyway, counts and line numbers that the next merge changes, secrets and private hosts.
+- In a file partly written by hand, write between two markers and leave the rest byte for byte.
+
+Validate with real tasks, including one that should open no guide.
 
 ---
-Adapted from context-audit (garrytan/gbrain), omh-agent-instructions and omh-context-budget-review (rlaope/oh-my-hermes), MIT. Shortened for mstack 0.5.0. See `../THIRD_PARTY.md`.
+Adapted from other projects. See `../THIRD_PARTY.md`.

@@ -42,4 +42,4 @@ Grade the privilege gained, the impact, the likelihood, and the prerequisites, a
 Rank by reachability, the privileges needed, and the quality of the evidence. Use the scanner's own severity only to break ties.
 
 ---
-Adapted from `triage-finding`, the static-finding-assessment reference, and the severity policy of `attack-path-analysis` (openai/codex-security, Apache-2.0). Shortened and reworded; the ticket and GitHub intake, the result contract, and the JSON output are removed. See `../THIRD_PARTY.md`.
+Adapted from Apache-2.0 sources and modified. See `../THIRD_PARTY.md`.

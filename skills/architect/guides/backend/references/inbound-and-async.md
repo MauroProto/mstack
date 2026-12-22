@@ -2,8 +2,6 @@
 
 Load this when the surface receives webhooks, consumes a message queue, or sizes a connection pool. These are the paths where a delivery the code did not expect to see twice becomes a double charge, and where a missing check is a security defect rather than a style issue.
 
-Everything here is prepared guidance. OMH receives no webhook, reads no queue, and opens no connection.
-
 ## 1. Receiving a webhook
 
 Each step runs before the next one.
@@ -40,4 +38,4 @@ Each step runs before the next one.
 | One bad message stops the queue | It was retried forever at the head of the line | Bound attempts; send poison messages to the dead-letter queue |
 | "Too many connections" after a scale-out | The pool was sized for one instance | Size pool times processes times maximum instances |
 
-Signature checks, delivery counts, and pool saturation are claims about a running system; each stays `not_observed` until the executor reports the observation.
+Signature checks, delivery counts, and pool saturation are claims about a running system; none is true until it is observed.

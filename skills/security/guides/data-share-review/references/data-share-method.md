@@ -1,6 +1,6 @@
 # Data Share Method
 
-Load this while preparing a file to leave the team. OMH prepares; the scan runs where the user or the session's tools run, and the file's verdict stays `not_observed` until its scan counts are observed. Where a team or regulator rule is stricter than this page, that rule governs; say which one was used.
+Load this while preparing a file to leave the team. The file has no verdict until its scan counts are observed. Where a team or regulator rule is stricter than this page, that rule governs; say which one was used.
 
 ## 1. Field classes
 
@@ -53,15 +53,8 @@ Scan patterns. Run them on text normalized with NFKC (fullwidth digits and dashe
 
 A pattern scan is a floor. Zero hits never prove a file is `redacted`, for any string a pattern misses. Free-text fields also need a sample read by the reviewer, and `residual_scan/v1` records which fields and how many rows were read.
 
-Verdict: `redacted` when every class counts zero and the free-text sample read found nothing, or each remaining hit is named and accepted by the user; `not_observed` when no scan ran, no free-text sample was read or the digest of the scanned bytes differs from the share record's; otherwise not redacted, with the counts. The verdict says what the scan and the read found, not that the data is anonymous. Record a separate `data_state` on the share record: `personal data` by default, `pseudonymized, still personal data` when identifiers were replaced by tokens or hashes; the scan never earns `anonymous`. The lawful-basis question stays with `omh-legal-compliance-review`.
+Verdict: `redacted` when every class counts zero and the free-text sample read found nothing, or each remaining hit is named and accepted by the user; `not_observed` when no scan ran, no free-text sample was read or the digest of the scanned bytes differs from the share record's; otherwise not redacted, with the counts. The verdict says what the scan and the read found, not that the data is anonymous. Record a separate `data_state` on the share record: `personal data` by default, `pseudonymized, still personal data` when identifiers were replaced by tokens or hashes; the scan never earns `anonymous`. The lawful basis is a question for the user's legal team.
 
 ## 5. Share record
 
 Destination, date, fields shipped, row count, the sha256 digest of the shipped file (the scan record carries the same digest), the `data_state`, and the scan reference. No value from the file, no mapping, no key.
-
-## 6. What Hermes redacts on its own
-
-- `privacy.redact_pii` (off by default) hashes user and chat identifiers in the gateway's session prompt on platforms marked PII-safe; WhatsApp, Signal, and Telegram are among them, while Discord and Slack are left out, since a mention there needs the raw id. Display names are not changed.
-- `security.redact_secrets` (on by default) masks secret-shaped strings in tool output before they enter the session and its logs.
-
-Neither edits a file on disk or a file that leaves, so neither replaces the scan in section 4.

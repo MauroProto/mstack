@@ -1,12 +1,12 @@
 # Model Compression Method
 
-Load this while planning a compression. OMH prepares; the operator runs every command and eval, and each step stays `prepared` until its output is observed. The commands below were read on the page named under each one on 2026-11-07. These libraries change between releases, so open the page again before running one, and record the tool version you ran.
+Load this while planning a compression. A step is done when its output shows it. The commands below were read on the page named under each one on 2026-11-07. These libraries change between releases, so open the page again before running one, and record the tool version you ran.
 
 ## 1. Size the target
 
 Weight memory is about parameters x bits per weight / 8: an 8B model needs about 16 GB at 16 bits, 8 GB at 8 bits and 4 GB at 4 bits, plus the quantization scales. Add the KV cache, which grows with context length and the number of concurrent sequences, and the runtime's own overhead. This is arithmetic, not a measurement: record the observed file size and peak memory once a candidate exists.
 
-The runtime that will load the result decides the format. Choosing the engine, and which published format to serve, is `omh-inference-serving`; this skill produces the weights.
+The runtime that will load the result decides the format. Choosing the engine, and which published format to serve, is in `../inference-serving/GUIDE.md`; this guide produces the weights.
 
 | Runtime and hardware | Format to produce | Tool |
 | --- | --- | --- |

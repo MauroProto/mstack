@@ -44,6 +44,6 @@ its hit-rate assumption is not comparable to anything.
 
 ## Boundary
 
-A benchmark plan is prepared_not_observed; only saved result files from
+Only saved result files from
 observed runs are measurement evidence, and one run is a sample, never a
 capacity guarantee, review, CI, or merge evidence.

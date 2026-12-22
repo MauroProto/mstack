@@ -25,7 +25,7 @@ value = ast.literal_eval(user_expr)   # Literals only: numbers, strings, tuples,
 
 ### Where eval is legitimate
 
-CLI admin tools, test harnesses, REPL. Sentry's `src/sentry/runner/commands/run.py` uses `eval(args)` as a CLI-only interface. Confirm the file role before flagging.
+CLI admin tools, test harnesses, REPL. Confirm the file role before flagging.
 
 ### Dynamic import
 

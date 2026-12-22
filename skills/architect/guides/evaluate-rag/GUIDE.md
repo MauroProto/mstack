@@ -71,35 +71,17 @@ Only chunk A contains the answer. Chunk B is a plausible distractor.
 
 **Recall@k:** Fraction of relevant documents found in the top k results.
 
-```
-Recall@k = (relevant docs in top k) / (total relevant docs for query)
-```
-
 Prioritize recall for first-pass retrieval. LLMs can ignore irrelevant content but cannot generate from missing content.
 
 **Precision@k:** Fraction of top k results that are relevant.
-
-```
-Precision@k = (relevant docs in top k) / k
-```
 
 Use for reranking evaluation.
 
 **Mean Reciprocal Rank (MRR):** How early the first relevant document appears.
 
-```
-MRR = (1/N) * sum(1/rank_of_first_relevant_doc)
-```
-
 Best for single-fact lookups where only one key chunk is needed.
 
 **NDCG@k (Normalized Discounted Cumulative Gain):** For graded relevance where documents have varying utility. Rewards placing more relevant items higher.
-
-```
-DCG@k  = sum over i=1..k of: rel_i / log2(i+1)
-IDCG@k = DCG@k with documents sorted by decreasing relevance
-NDCG@k = DCG@k / IDCG@k
-```
 
 Caveat: Optimal ranking of weakly relevant documents can outscore a highly relevant document ranked lower. Supplement with Recall@k.
 
@@ -120,16 +102,7 @@ Treat chunking as a tunable hyperparameter. Even with the same retriever, metric
 
 **Grid search for fixed-size chunking:** Test combinations of chunk size and overlap. Re-index the corpus for each configuration. Measure retrieval metrics on your evaluation dataset.
 
-Example search grid:
-
-| Chunk size | Overlap | Recall@5 | NDCG@5 |
-|-----------|---------|----------|--------|
-| 128 tokens | 0 | 0.82 | 0.69 |
-| 128 tokens | 64 | 0.88 | 0.75 |
-| 256 tokens | 0 | 0.86 | 0.74 |
-| 256 tokens | 128 | 0.89 | 0.77 |
-| 512 tokens | 0 | 0.80 | 0.72 |
-| 512 tokens | 256 | 0.83 | 0.74 |
+Start with 128, 256 and 512 tokens, each with no overlap and with half the chunk as overlap.
 
 **Content-aware chunking:** When fixed-size chunks split related information:
 - Use natural document boundaries (sections, paragraphs, steps).
@@ -175,3 +148,6 @@ Diagnose failures by classifying: hop 1 miss, hop 2 miss, or rank-out-of-top-k.
 - Overfitting to synthetic evaluation data. Validate against real user queries regularly.
 - Using similarity metrics (ROUGE, BERTScore, cosine similarity) as primary generation evaluation. Use binary evaluators driven by error analysis.
 - Evaluating generation without checking context grounding.
+
+---
+Modified by mstack from ai-evals-course/evals-skills (Apache-2.0). The textbook formulas of the metrics are removed, and the example grid keeps its sizes without its invented scores. See `../THIRD_PARTY.md`.

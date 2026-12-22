@@ -26,21 +26,9 @@ The `ai` package ships its full documentation and source code inside `node_modul
 4. If something isn't in the bundled docs, search https://ai-sdk.dev/docs. You can append `.md` to any docs page URL to get its markdown, and search via `https://ai-sdk.dev/api/search-docs?q=your_query`.
 5. If you cannot find support for an answer in the docs or source, say so explicitly — do not guess.
 
-## AI Gateway: The Fastest Way to Start
+## Choosing a Model
 
-The Vercel AI Gateway is the fastest way to get started with the AI SDK. It provides access to models from OpenAI, Anthropic, Google, and other providers through a single API, without installing provider packages or managing multiple API keys.
-
-To set it up:
-
-1. Authenticate with OIDC (for Vercel deployments) or get an AI Gateway API key.
-2. Provide it to your app via the `AI_GATEWAY_API_KEY` environment variable.
-3. Reference models with `provider/model` strings.
-
-For exact setup, authentication, and usage, read the bundled guide and the AI Gateway docs.
-
-### Choosing a Model
-
-Never use model IDs from memory — models are released and retired frequently. Fetch the current list before writing code that references a model. Do not truncate the list (e.g. with `head`) so you can find the newest models:
+Never use model IDs from memory — models are released and retired frequently. Take them from the provider's own list. For `provider/model` strings that go through the Vercel AI Gateway (`AI_GATEWAY_API_KEY`), fetch the gateway's list before writing code that references a model. Do not truncate the list (e.g. with `head`) so you can find the newest models:
 
 ```bash
 # All available models
@@ -58,12 +46,6 @@ Use the SDK's built-in agent abstraction (such as `ToolLoopAgent`) rather than h
 
 Look up the current agent, tool, and type-safety APIs in the bundled docs (`node_modules/ai/docs/`, especially the agents section) or at https://ai-sdk.dev/docs.
 
-## DevTools
-
-AI SDK DevTools captures your AI SDK calls - requests, responses, tool calls, token usage, and multi-step runs - so you can inspect exactly what your agents do. Use it while developing to debug generations. It is a separate package and is intended for local development only.
-
-For setup instructions, read the bundled DevTools documentation.
-
 ## Keep the SDK Current
 
 Outdated installs are the most common source of errors. Compare the installed version against the latest:
@@ -76,3 +58,6 @@ If the installed version is a major version (or more) behind the latest, tell th
 ## After Making Changes
 
 Run the project's type checker. Be minimal — only set options that differ from the defaults, checking docs or source for the defaults rather than over-specifying. Most type errors come from remembered, now-changed APIs; re-check the current docs and source when they occur.
+
+---
+Modified by mstack from vercel/ai (Apache-2.0). The sections that promote the AI Gateway and DevTools are removed; the model list stays. See `../THIRD_PARTY.md`.

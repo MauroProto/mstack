@@ -1,6 +1,6 @@
 # Release And Rollback Method
 
-Load this while deciding a release or a rollback. OMH prepares; the host, CI, or an operator tags, publishes, deploys, and rolls back, and each step is `prepared` until its output is observed.
+Load this while deciding a release or a rollback. A step is done when its output shows it.
 
 ## 1. Scope and version
 

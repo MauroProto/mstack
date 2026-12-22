@@ -22,4 +22,4 @@ Choose the lightest defense that would have failed on a real past incident, and 
 Report each class with its evidence, the level you chose, and why a higher level did not work. Commit when asked.
 
 ---
-Adapted from `correct` (pstack, MIT). The question about the repo as it is today is from `ce-compound` (EveryInc/compound-engineering-plugin, MIT). See `../THIRD_PARTY.md`.
+Adapted from other projects. See `../THIRD_PARTY.md`.

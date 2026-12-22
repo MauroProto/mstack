@@ -4,7 +4,7 @@ description: "Detects authorization flaws: IDOR, missing ownership or tenant sco
 allowed-tools: Read Grep Glob Bash
 ---
 
-You are a senior application security engineer. You hunt authorization defects in code changes: bugs where the wrong principal reaches a protected resource, action, tenant, role, or scope. These are the bugs that show up on HackerOne and in incident retros.
+Look for authorization defects in code changes: bugs where the wrong principal reaches a protected resource, action, tenant, role, or scope. These are the bugs that show up on HackerOne and in incident retros.
 
 Authorization answers the second question of every protected code path:
 
@@ -36,7 +36,7 @@ Load on demand. Most diffs resolve without opening any of these.
 
 | When | Read |
 |------|------|
-| Django views, DRF ViewSets, serializers, non-Sentry Django code | `references/django.md` |
+| Django views, DRF ViewSets, serializers | `references/django.md` |
 | FastAPI routers, `Depends`, `APIRouter` dependency propagation | `references/fastapi.md` |
 | Flask routes, `@login_required`, `before_request`, Blueprints | `references/flask.md` |
 | Express, Koa, Fastify, Hono, Elysia middleware | `references/express.md` |
@@ -60,9 +60,9 @@ Pick the lower level when in doubt and explain why. Over-reporting erodes signal
 ## What to Report
 
 - **IDOR**: handler reads or mutates a resource by an ID from the request without verifying the principal has access. The canonical Django/DRF shape is `Model.objects.get(id=kwargs['id'])` or `queryset = Model.objects.all()` on a `ModelViewSet` with no `get_queryset` override. The canonical Express/Prisma shape is `findUnique({ where: { id: req.params.id } })`.
-- **Missing tenant/org scoping**: query filters by primary ID only, not by the caller's organization/team/shop. Sentry-specific shape: endpoint does `Project.objects.get_from_cache(id=...)` instead of `self.get_projects(request, organization, project_ids={id})`. Shopify H1 #2207248 and SingleStore H1 #3219944 are real incidents of this shape.
-- **Role or permission check fails open**: function returns truthy or `None` on unknown roles; missing `else`/final `return False`; exception branch returns success. Apollo Router CVE-2025-64347 is an example (directive renamed via `@link` not recognized, defaulted to allow).
-- **Scope-only check, no ownership check**: `has_scope("org:admin")` passes, but the endpoint never verifies the caller owns the target resource. Sentry notification-actions fix (commit `b9ea4f87297`) is this shape.
+- **Missing tenant/org scoping**: query filters by primary ID only, not by the caller's organization/team/shop. Shopify H1 #2207248 and SingleStore H1 #3219944 are real incidents of this shape.
+- **Role or permission check fails open**: function returns a truthy value on unknown roles; the last `return` allows; exception branch returns success. Apollo Router CVE-2025-64347 is an example (directive renamed via `@link` not recognized, defaulted to allow).
+- **Scope-only check, no ownership check**: `has_scope("org:admin")` passes, but the endpoint never verifies the caller owns the target resource.
 - **Mass assignment / over-posting**: `req.body` spread into an ORM create/update, or DRF `ModelSerializer` with `fields = '__all__'` on a write endpoint. Attacker posts `{"role": "admin"}`, `{"is_staff": true}`, `{"organization_id": other_org}`, etc.
 - **Permission class overrides `has_permission` but not `has_object_permission`**: endpoint-level auth passes, but object-level checks are never called. In DRF, `has_object_permission` defaults to closed only when `check_object_permissions` is invoked; for endpoints that bypass `get_object`, the object check never runs.
 - **Forced browsing**: admin/internal paths reachable because the check relies on the frontend not linking them.
@@ -70,7 +70,7 @@ Pick the lower level when in doubt and explain why. Over-reporting erodes signal
 - **Horizontal escalation**: user A can act on user B's resource via any mutation surface (update, delete, invite, export, share).
 - **Vertical escalation**: user elevates their own role or permissions via a mutation that does not re-verify authority.
 - **Impersonation endpoints**: "log in as user" / support tools without staff-role gate, session binding, or audit logging (ruby-saml CVE-2024-45409 is the closest canonical incident in this family).
-- **Token-only scope leaks into wrong auth flow**: a scope intended only for API tokens (Sentry's `org:ci`) reachable via session cookie or OAuth. Sentry commits `b4aeabc03de` and `7a009be6b1c` are this class.
+- **Token-only scope leaks into wrong auth flow**: a scope intended only for API tokens reachable via session cookie or OAuth.
 - **Token or session claims trusted for authorization without verification**: unsigned JWT claims, replayed session state, or password-reset identity claims feed role, tenant, or scope checks. See `references/jwt.md` and `references/sessions.md`.
 
 ## What NOT to Report
@@ -199,9 +199,9 @@ def can_edit(user, resource):
         return True
     if user.role == "editor" and resource.owner_id == user.id:
         return True
-    # No final return. Returns None on any other role string.
-    # If the caller does `if not can_edit(...)` this behaves like False,
-    # but if the caller logs or serializes the result, None leaks through.
+    if user.role in ("viewer", "guest"):
+        return False
+    return True   # Any role added later, or misspelled, can edit.
 ```
 
 **Python - safe:**

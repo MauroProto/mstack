@@ -16,7 +16,7 @@ available and the user declines adding one, say so; do not fake depth of field w
 blur over a 2D mockup.
 
 For hardware outlines, screen sizes, corners, notches and camera cutouts, use the
-`device-frames` skill ([ui-skills.com/skills/ibelick/device-frames](https://www.ui-skills.com/skills/ibelick/device-frames));
+`device-frames` guide (`../device-frames/GUIDE.md`);
 this skill covers everything around them. When the user wants to add a device or change a
 frame's geometry, update it there and build the photo from the result, rather than
 redefining hardware here.
@@ -84,7 +84,7 @@ reflections all follow from it.
 - **Scale from published dimensions:** for example, a 14-inch laptop screen is about 302 × 196
   mm (0.2 mm per point) and the body is 312.6 mm wide. Phones and tablets: millimetres from
   the manufacturer's dimensional drawings (see
-  [device-frames](https://www.ui-skills.com/skills/ibelick/device-frames)).
+  `../device-frames/GUIDE.md`).
 - **The lid's front face comes from `device-frames`, exactly.** Take the device's row of its
   laptop table (screen size, bezel side / top / bottom, edge, lid corner, screen corner,
   notch or camera) and the corner rules under it, and convert points to millimetres with

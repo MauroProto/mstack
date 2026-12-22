@@ -59,10 +59,9 @@ Use the project's existing checks for affected Workers behavior: type-check bind
 
 This skill covers Workers-specific best practices and code review. For related topics:
 
-- **Durable Objects**: load the `durable-objects` skill
+- **Durable Objects**: `../durable-objects/GUIDE.md`
 - **Workflows**: see [Rules of Workflows](https://developers.cloudflare.com/workflows/build/rules-of-workflows/index.md)
-- **CLI commands**: load the `cf-cli` skill, or the `wrangler` skill in a project with a Wrangler configuration file
+- **CLI commands**: `../wrangler/GUIDE.md` in a project with a Wrangler configuration file, else [Use cf with coding agents](https://developers.cloudflare.com/cf/agents/index.md)
 
-## Skill feedback
-
-If the user reports that this skill gave incorrect or outdated guidance, or is missing information, read [references/skill-feedback.md](references/skill-feedback.md).
+---
+Modified by mstack from cloudflare/skills (Apache-2.0). The section and the file about sending feedback to the maintainers are removed. Skill names are replaced by links. See `../THIRD_PARTY.md`.

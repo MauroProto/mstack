@@ -33,4 +33,4 @@ When the page is for a named company, do not theme it from memory. Remembered br
 5. If you cannot fetch, ask for the primary color and the fonts, or build without claiming the brand.
 
 ---
-Adapted from the Floor and the brand-truth reference of `hallmark` (Nutlope/hallmark, MIT). The rules that other guides of this pack own, the stamp in the CSS, and the linter step are left out, and two rules are limited to landing pages. See `../THIRD_PARTY.md`.
+Adapted from other projects. See `../THIRD_PARTY.md`.

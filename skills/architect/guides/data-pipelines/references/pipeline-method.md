@@ -1,6 +1,6 @@
 # Pipeline Method
 
-Load this while planning pipeline work. OMH prepares; the operator or the executor runs every job, query and check, and each step is `prepared` until its output is observed.
+Load this while planning pipeline work. A step is done when its output shows it.
 
 ## 1. Idempotency: what makes a rerun safe
 

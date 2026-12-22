@@ -36,4 +36,4 @@ Which packages may depend on which is a separate question. The config leaves a c
 Existing violations are reported, not fixed in the same pass, unless the user asked for that.
 
 ---
-Adapted from `setup-ts-deep-modules` (mattpocock/skills, MIT); `scripts/dependency-cruiser.config.cjs` is its config, unchanged. The example package it commits and the edit to the agent instructions are removed, and the install waits for permission. See `../THIRD_PARTY.md`.
+Adapted from other projects. See `../THIRD_PARTY.md`.

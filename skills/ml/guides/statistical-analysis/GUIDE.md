@@ -15,19 +15,6 @@ metadata:
 
 Conduct hypothesis tests (t-tests, ANOVA, chi-square), regression, correlation, and Bayesian analyses with systematic assumption checking, effect sizes, and APA-style reporting. Define the estimand and sampling units, diagnose model limitations, and report effect estimates with uncertainty. Numerical screens cannot certify assumptions or scientific validity.
 
-## When to Use This Skill
-
-Use this skill when:
-- Conducting statistical hypothesis tests (t-tests, ANOVA, chi-square, non-parametric)
-- Performing regression or correlation analyses
-- Running Bayesian statistical analyses
-- Checking statistical assumptions and diagnostics
-- Calculating effect sizes and conducting power analyses
-- Reporting statistical results in APA format
-- Analyzing experimental or observational data for research
-
----
-
 ## Installation
 
 Targets Pingouin 0.7.0, SciPy 1.18.1, statsmodels 0.15.0, PyMC 6.3.2 and ArviZ 1.3.0 (reviewed 2026-10-01). Create a separate environment; do not add mutually incompatible scientific stacks to a shared project environment.
@@ -236,18 +223,6 @@ This is a shared-variance normal model, not Welch's model or a Bayes-factor calc
 
 **Effect sizes quantify magnitude; p-values measure incompatibility with a specified null model under its assumptions.** A p-value does not prove that an effect exists or measure its practical importance. Report an effect estimate and uncertainty for every test. See `references/effect_sizes_and_power.md` for the full guide.
 
-### Quick Reference: Common Effect Sizes
-
-| Test | Effect Size | Small | Medium | Large |
-|------|-------------|-------|--------|-------|
-| T-test | Cohen's d | 0.20 | 0.50 | 0.80 |
-| ANOVA | η²_p | 0.01 | 0.06 | 0.14 |
-| Correlation | r | 0.10 | 0.30 | 0.50 |
-| Regression | R² | 0.02 | 0.13 | 0.26 |
-| Chi-square (2×2) | Cramér's V | 0.10 | 0.30 | 0.50 |
-
-Benchmarks are conventions, not laws — a "small" effect can matter enormously (drug side effects) and a "large" one can be trivial. Interpret in context.
-
 ### Calculating Effect Sizes
 
 Pingouin returns effect sizes with its tests (`cohen_d` magnitude from `pg.ttest`, `np2` from `pg.anova`, `hedges` from `pg.pairwise_tukey`; `r` from `pg.corr` is already an effect size).
@@ -334,94 +309,6 @@ Follow `references/reporting_standards.md` for APA style. Every report needs:
 3. **Effect sizes**: With confidence intervals
 4. **Assumption checks**: Which tests were run, results, and actions taken
 5. **All planned analyses**: Including non-significant findings — omitting them is cherry-picking
-
-### Example Report Templates
-
-The numbers below are illustrative formatting examples, not computed results or a mutually consistent dataset. Replace every number, model and diagnostic statement with the actual analysis.
-
-#### Independent T-Test
-
-```
-Group A (n = 48, M = 75.2, SD = 8.5) scored significantly higher than
-Group B (n = 52, M = 68.3, SD = 9.2), t(98) = 3.82, p < .001, d = 0.77,
-95% CI [0.36, 1.18], two-tailed. Assumptions of normality (Shapiro-Wilk:
-Group A W = 0.97, p = .18; Group B W = 0.96, p = .12) and homogeneity
-of variance (Levene's F(1, 98) = 1.23, p = .27) were not rejected; plots and design still require review.
-```
-
-#### One-Way ANOVA
-
-```
-A one-way ANOVA revealed a significant main effect of treatment condition
-on test scores, F(2, 147) = 8.45, p < .001, η²_p = .10. Post hoc
-comparisons using Tukey's HSD indicated that Condition A (M = 78.2,
-SD = 7.3) scored significantly higher than Condition B (M = 71.5,
-SD = 8.1, p = .002, d = 0.87) and Condition C (M = 70.1, SD = 7.9,
-p < .001, d = 1.07). Conditions B and C did not differ significantly
-(p = .52, d = 0.18).
-```
-
-#### Multiple Regression
-
-```
-Multiple linear regression was conducted to predict exam scores from
-study hours, prior GPA, and attendance. The overall model was significant,
-F(3, 146) = 45.2, p < .001, R² = .48, adjusted R² = .47. Study hours
-(B = 1.80, SE = 0.31, β = .35, t = 5.78, p < .001, 95% CI [1.18, 2.42])
-and prior GPA (B = 8.52, SE = 1.95, β = .28, t = 4.37, p < .001,
-95% CI [4.66, 12.38]) were significant predictors, while attendance was
-not (B = 0.15, SE = 0.12, β = .08, t = 1.25, p = .21, 95% CI [-0.09, 0.39]).
-Multicollinearity was not a concern (all VIF < 1.5).
-```
-
-#### Bayesian Analysis
-
-```
-A Bayesian independent samples t-test was conducted using weakly
-informative priors (Normal(0, 10) for group means). The posterior
-distribution indicated that Group A scored higher than Group B
-(M_diff = 6.8, 95% credible interval [3.2, 10.4]), with a 99.8%
-posterior probability that Group A's mean exceeded Group B's mean.
-Convergence diagnostics were satisfactory (all R-hat < 1.01, ESS > 1000).
-```
-
-For rank methods, report distribution summaries (often medians/IQRs), the U/W/H statistic, and a rank-based effect size (e.g., rank-biserial correlation, returned by `pg.mwu` as `RBC`).
-
----
-
-## Bayesian Statistics
-
-Consider Bayesian approaches when:
-- You have prior information to incorporate
-- You want direct probability statements about hypotheses ("there is a 95% probability the effect lies in this interval")
-- Small samples or sequential collection require prior sensitivity and an explicit stopping/decision rule; Bayesian methods do not universally remove optional-stopping concerns
-- You need to quantify evidence *for* the null hypothesis
-- The model is complex (hierarchical structure, missing data)
-
-See `references/bayesian_statistics.md` for prior specification, Bayes Factors, credible intervals, hierarchical models, and convergence checking (R-hat < 1.01, sufficient ESS, posterior predictive checks).
-
----
-
-## Bundled Resources
-
-### References (`references/`)
-
-- **test_selection_guide.md**: Decision tree covering group comparisons, relationships, counts, time-to-event, agreement/reliability, and categorical analysis
-- **assumptions_and_diagnostics.md**: Detailed guidance on checking and handling assumption violations
-- **effect_sizes_and_power.md**: Calculating, interpreting, and reporting effect sizes; power analysis
-- **bayesian_statistics.md**: Priors, Bayes Factors, credible intervals, hierarchical models, diagnostics
-- **reporting_standards.md**: APA-style reporting guidelines with worked examples
-
-### Scripts (`scripts/`)
-
-- **assumption_checks.py**: Automated assumption checking with visualizations
-  - `comprehensive_assumption_check()`: outliers + normality + variance homogeneity in one call
-  - `check_normality()`, `check_normality_per_group()`: Shapiro-Wilk with Q-Q plots
-  - `check_homogeneity_of_variance()`: Levene's test with box plots
-  - `check_regression_diagnostics()`: 4-panel residual plots + Shapiro-Wilk, Breusch-Pagan, Durbin-Watson, VIF for fitted OLS models
-  - `check_linearity()`, `detect_outliers()`
-
----
 
 ## Statistical Integrity
 

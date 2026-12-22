@@ -1,6 +1,6 @@
 # Django + Django REST Framework Access-Control Reference
 
-Load when the diff touches Django views, DRF viewsets, serializers, or permissions outside the Sentry/getsentry codebases.
+Load when the diff touches Django views, DRF viewsets, serializers, or permissions.
 
 Django is deny-by-default-ish but almost every default is defeatable by writing less code.
 

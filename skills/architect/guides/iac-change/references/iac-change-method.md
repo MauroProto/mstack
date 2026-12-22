@@ -1,6 +1,6 @@
 # IaC Change Method
 
-Load this while planning an infrastructure-as-code change. OMH prepares; the operator or the executor runs every command, and each step is `prepared` until its output is observed.
+Load this while planning an infrastructure-as-code change. A step is done when its output shows it.
 
 ## 1. Per tool
 

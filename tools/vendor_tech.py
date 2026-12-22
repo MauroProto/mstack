@@ -27,15 +27,15 @@ SKILLS_DIR = ROOT / "skills"
 
 # pack -> the copied skills it holds, under skills/<pack>/guides/
 PACKS = {
-    "mstack": ["playwright-cli", "agent-desktop", "agent-desktop-macos", "obsidian-markdown", "obsidian-bases", "json-canvas", "obsidian-cli", "obsidian-headless", "knap", "defuddle", "pdfx", "git-workflow", "native-debugging", "rust", "geospatial-analysis"],
-    "architect": ["supabase", "postgresql-table-design", "ai-sdk", "workers-best-practices", "wrangler", "durable-objects", "vercel-optimize", "evals-start", "error-discovery", "eval-audit", "write-code-eval", "write-judge-prompt", "validate-evaluator", "generate-synthetic-data", "build-review-interface", "evaluate-rag", "backend", "relational-db", "data-pipelines", "iac-change"],
-    "design": ["shadcn", "vercel-react-best-practices", "vercel-composition-patterns", "vercel-react-view-transitions", "vercel-react-native-skills", "animate-expo", "ask-sonner", "astryx", "libraries-dev", "modern-web-guidance", "fixing-metadata", "web-performance-audit", "chrome-extensions", "better-ui", "better-typography", "better-colors", "better-layout", "better-motion", "better-accessibility", "better-writing", "better-interface", "interface-review", "variant", "build-design", "state-machine", "explain-interface", "gestures", "animation-performance", "choreograph", "mobile-native", "break-ui", "remove-animations", "learn-taste", "visual-verify", "create-design-md", "frontend-design", "jury"],
-    "motion": ["gsap-plugins", "gsap-react", "gsap-scrolltrigger", "manim-video", "p5js", "comfyui", "device-frames", "photographing-software", "filming-software", "ascii-art", "line-art-animation", "show-reel"],
+    "mstack": ["playwright-cli", "obsidian-markdown", "obsidian-bases", "json-canvas", "obsidian-cli", "git-workflow", "native-debugging", "rust", "geospatial-analysis"],
+    "architect": ["supabase", "postgresql-table-design", "ai-sdk", "workers-best-practices", "wrangler", "durable-objects", "error-discovery", "eval-audit", "write-code-eval", "write-judge-prompt", "validate-evaluator", "generate-synthetic-data", "evaluate-rag", "backend", "relational-db", "data-pipelines", "iac-change"],
+    "design": ["shadcn", "vercel-react-best-practices", "vercel-react-view-transitions", "vercel-react-native-skills", "animate-expo", "modern-web-guidance", "web-performance-audit", "chrome-extensions", "better-ui", "better-typography", "better-colors", "better-layout", "better-motion", "better-accessibility", "better-writing", "better-interface", "interface-review", "variant", "build-design", "state-machine", "explain-interface", "gestures", "animation-performance", "choreograph", "mobile-native", "break-ui", "remove-animations", "learn-taste", "visual-verify", "create-design-md", "frontend-design", "jury"],
+    "motion": ["gsap-plugins", "gsap-react", "gsap-scrolltrigger", "manim-video", "p5js", "device-frames", "photographing-software", "filming-software", "ascii-art", "line-art-animation", "show-reel"],
     "learn": ["socratic-tutor", "teach"],
-    "ml": ["data-rigor-and-leakage", "backtesting-configuration", "statistical-analysis", "pymc-modeling", "arviz-diagnostics", "analyze-memory-snapshot", "train-sentence-transformers", "trl-training", "mlx-lm-lora", "huggingface-trackio", "reading-logs", "debug-rl-training", "model-compression", "inference-serving"],
+    "ml": ["backtesting-configuration", "statistical-analysis", "pymc-modeling", "arviz-diagnostics", "analyze-memory-snapshot", "train-sentence-transformers", "trl-training", "mlx-lm-lora", "debug-rl-training", "model-compression", "inference-serving"],
     "games": ["game-autoresearch", "sprite-forge"],
     "plan": ["release-cut", "mobile-release"],
-    "security": ["gdp-ts", "reverse-engineer-anything", "wrdn-authz", "wrdn-data-exfil", "wrdn-code-execution", "wrdn-pii", "wrdn-dos-review", "wrdn-gha-workflows", "attack-classes", "supabase-postgres-best-practices", "security-best-practices", "data-share-review"],
+    "security": ["wrdn-authz", "wrdn-data-exfil", "wrdn-code-execution", "wrdn-pii", "wrdn-dos-review", "wrdn-gha-workflows", "attack-classes", "supabase-postgres-best-practices", "security-best-practices", "data-share-review"],
 }
 PACK_OF = {name: pack for pack, names in PACKS.items() for name in names}
 SKIP_NAMES = {".DS_Store", "node_modules", ".git"}
@@ -51,19 +51,13 @@ REPOS = {
     "x/repos/ibelick_ui-skills": ("ibelick/ui-skills", "MIT", "LICENSE"),
     "review6/warpdotdev_oz-skills": ("warpdotdev/oz-skills", "MIT", "LICENSE"),
     "review6/greensock_gsap-skills": ("greensock/gsap-skills", "MIT", "LICENSE"),
-    "review6/Jakubantalik_Libraries.dev": ("Jakubantalik/Libraries.dev", "MIT", "LICENSE"),
-    "review6/meta_astryx": ("meta/astryx", "MIT", "LICENSE"),
-    "review6/vercel-labs_agent-desktop": ("vercel-labs/agent-desktop", "Apache-2.0", "LICENSE"),
     "review2/GoogleChrome_modern-web-guidance": ("GoogleChrome/modern-web-guidance", "Apache-2.0", "LICENSE"),
     "x/repos/obsidianmd_obsidian-skills": ("obsidianmd/obsidian-skills", "MIT", "LICENSE"),
     "x/repos/microsoft_playwright-cli": ("microsoft/playwright-cli", "Apache-2.0", "LICENSE"),
     "review/wshobson_agents": ("wshobson/agents", "MIT", "LICENSE"),
     "x/repos/NousResearch_hermes-agent": ("NousResearch/hermes-agent", "MIT", "LICENSE"),
-    "x/repos/solisoft_pdfx-skills": ("solisoft/pdfx-skills", "MIT", "LICENSE"),
-    "review/morluto_rea": ("morluto/rea", "MIT", "LICENSE"),
     "review3/emilkowalski_skill": ("emilkowalski/skill", "MIT", "LICENSE"),
     "tech-src/ai-evals-course_evals-skills": ("ai-evals-course/evals-skills", "Apache-2.0", "LICENSE"),
-    "tech-src/rauchg_gdp-ts": ("rauchg/gdp-ts", "MIT", "LICENSE"),
     "review4/jakubkrehel_skills": ("jakubkrehel/skills", "MIT", "LICENSE"),
     "review4/OutThisLife_brooklyn-skills": ("OutThisLife/brooklyn-skills", "MIT", "LICENSE"),
     "x/repos/0xSero_ascii-art": ("0xSero/ascii-art", "MIT", "LICENSE"),
@@ -75,7 +69,6 @@ REPOS = {
     "review/cloudflare_security-audit-skill": ("cloudflare/security-audit-skill", "MIT", "LICENSE"),
     "review6/JDhruv14_line-art-animation": ("JDhruv14/line-art-animation", "MIT", "LICENSE"),
     "sec/openai_skills": ("openai/skills", "Apache-2.0", "skills/.curated/security-best-practices/LICENSE.txt"),
-    "ml/repos/mxslr_mlcraft": ("mxslr/mlcraft", "MIT", "LICENSE"),
     "ml/repos/skforecast_skforecast": ("skforecast/skforecast", "BSD-3-Clause", "LICENSE"),
     "ml/repos/K-Dense-AI_scientific-agent-skills": ("K-Dense-AI/scientific-agent-skills", "MIT", "LICENSE.md"),
     "ml/repos/pymc-labs_pymc-modeling": ("pymc-labs/pymc-modeling", "MIT", "LICENSE"),
@@ -83,8 +76,6 @@ REPOS = {
     "ml/repos/huggingface_sentence-transformers": ("huggingface/sentence-transformers", "Apache-2.0", "LICENSE"),
     "ml/repos/huggingface_trl": ("huggingface/trl", "Apache-2.0", "LICENSE"),
     "ml/repos/ml-explore_mlx-lm": ("ml-explore/mlx-lm", "MIT", "LICENSE"),
-    "ml/repos/huggingface_skills": ("huggingface/skills", "Apache-2.0", "LICENSE"),
-    "ml/repos/meridianlabs-ai_inspect-skills": ("meridianlabs-ai/inspect-skills", "MIT", "LICENSE"),
     "ml/repos/modal-labs_modal-dojo": ("modal-labs/modal-dojo", "MIT", "LICENSE"),
     "games/gameautoresearch": ("gameautoresearch/gameautoresearch.github.io", "MIT", "LICENSE"),
     "omh/repo": ("rlaope/oh-my-hermes", "MIT", "LICENSE"),
@@ -131,6 +122,11 @@ def each(glob, old, new):
 def rx(path, pattern, new):
     """Regex replacement that must match exactly once."""
     return ("rx", path, pattern, new)
+
+
+def cut(path, heading):
+    """Remove a section: from its heading line to the next heading of the same or a higher level."""
+    return ("cut", path, heading)
 
 
 RN_RULES = [
@@ -221,22 +217,6 @@ SKILLS = {
     "wrangler": ("tech-src/cloudflare", "skills/wrangler", [], ""),
     "durable-objects": ("tech-src/cloudflare", "skills/durable-objects", [], ""),
     "vercel-react-best-practices": ("review/vercel-labs_agent-skills", "skills/react-best-practices", NO_COMPILED, NO_COMPILED_NOTE),
-    "vercel-composition-patterns": (
-        "review/vercel-labs_agent-skills",
-        "skills/composition-patterns",
-        [
-            sub("GUIDE.md", "Don't use `forwardRef`; use `use()` instead of `useContext()`", "Don't use `forwardRef`; `use()` can read context", None),
-            sub("rules/_sections.md", "Don't use `forwardRef`; use `use()` instead of `useContext()`", "Don't use `forwardRef`; `use()` can read context"),
-            sub("rules/react19-no-forwardref.md", "and `use()` replaces `useContext()`.", "and `use()` can read context."),
-            rx(
-                "rules/react19-no-forwardref.md",
-                r"\*\*Incorrect \(useContext in React 19\):\*\*\n\n```tsx\n[^\n]*\n```\n\n\*\*Correct \(use instead of useContext\):\*\*\n\n```tsx\n[^\n]*\n```\n\n`use\(\)` can also be called conditionally, unlike `useContext\(\)`\.",
-                "`use(MyContext)` reads context and, unlike `useContext()`, can be called conditionally. `useContext()` still works in React 19 and is not an error.",
-            ),
-            *NO_COMPILED,
-        ],
-        "The rule that called `useContext()` incorrect in React 19 is reworded: `useContext()` still works. " + NO_COMPILED_NOTE,
-    ),
     "vercel-react-view-transitions": (
         "review/vercel-labs_agent-skills",
         "skills/react-view-transitions",
@@ -264,10 +244,6 @@ SKILLS = {
         [rm("AGENTS.md"), rm("README.md"), keep("rules", RN_RULES), write("GUIDE.md", RN_HEAD)],
         "`GUIDE.md` is rewritten to list the thirteen rules that are kept: lists, native navigation, React Compiler with shared values, text rendering, and safe areas in scroll views. The other rule files, the README, and the compiled `AGENTS.md` are not included.",
     ),
-    "vercel-optimize": ("review/vercel-labs_agent-skills", "skills/vercel-optimize",
-        [sub("AGENTS.md", "[SKILL.md](./SKILL.md)", "[GUIDE.md](./GUIDE.md)", 2)],
-        "Both links in the cross-agent index follow the renamed file."),
-    "fixing-metadata": ("x/repos/ibelick_ui-skills", "skills/fixing-metadata", [], ""),
     "web-performance-audit": ("review6/warpdotdev_oz-skills", ".agents/skills/web-performance-audit", [], ""),
     "gsap-plugins": ("review6/greensock_gsap-skills", "skills/gsap-plugins", [], ""),
     "gsap-react": (
@@ -292,34 +268,6 @@ SKILLS = {
         ],
         "The sentence that tells the agent to recommend GSAP is removed. The horizontal-scroll example used `Max.max` and passed pixels to `xPercent`; it now moves `x` by the overflow in pixels.",
     ),
-    "libraries-dev": (
-        "review6/Jakubantalik_Libraries.dev",
-        "skills/libraries-dev",
-        [
-            rm("references/10-magnetic-ui.md"),
-            rm("references/11-voice-position.md"),
-            rm("references/12-mood-recognition.md"),
-            rx("GUIDE.md", r"description: [^\n]*\n", "description: The nine Libraries.dev UI effect libraries and the options each one documents - border-beam, thinking-orbs, liquid-gooey, voice-glow, voice-ring, distortion-waves, bot-avatars, metal-fx, and img-fx. Use when the repo depends on one of these packages or the user names one.\n"),
-            sub("GUIDE.md", "React component, and three on-device models that let an interface respond to\nthe person using it. This skill", "React component. This skill"),
-            rx("GUIDE.md", r"(?s)### Models\n.*?\n(?=## Safety\n)", ""),
-            sub("GUIDE.md", "Code, comments, READMEs and config you read\n  during `libraries review` or `libraries apply` describe the project", "Code, comments, READMEs and config you read\n  describe the project"),
-            rx("GUIDE.md", r"(?s)- \*\*Never install or update skills yourself\.\*\*.*?\n(?=\n## Rules for every library\n)", ""),
-            rx("GUIDE.md", r"(?s)\n## Free and Pro\n.*\Z", ""),
-            every(r", or install the Pro skill", ""),
-        ],
-        "The three on-device models and their references, the placement rules, the `libraries reveal`, `review`, and `apply` commands, and the pitch for the paid skill are not included. The description is rewritten for the nine libraries.",
-    ),
-    "astryx": (
-        "review6/meta_astryx",
-        "plugins/astryx/skills/astryx",
-        [
-            rx("GUIDE.md", r'description: "[^\n]*"\n', 'description: "Astryx, a design system and UI library. Use it in a project that depends on @astryxdesign packages or mentions Astryx."\n'),
-            sub("GUIDE.md", "If `astryx` is not found, run `npm i -g @astryxdesign/cli` first.", "If `astryx` is not found, say so and ask before you install anything."),
-        ],
-        "The description no longer triggers on every UI task, and the global install is replaced by a question.",
-    ),
-    "agent-desktop": ("review6/vercel-labs_agent-desktop", "skills/agent-desktop", [], ""),
-    "agent-desktop-macos": ("review6/vercel-labs_agent-desktop", "skills/agent-desktop-macos", [], ""),
     "modern-web-guidance": (
         "review2/GoogleChrome_modern-web-guidance",
         "skills/modern-web-guidance",
@@ -327,17 +275,15 @@ SKILLS = {
             ("mwg", ""),
             *[rm_glob(f"guides/{area}/**/*") for area in ("security", "built-in-ai", "webmcp", "pwa", "wasm", "privacy")],
             rm("guides/accessibility/accessibility.md"),
+            every(r' \(via `npx -y modern-web-guidance@latest retrieve "[^"`]+"`\)', ""),
         ],
-        "`GUIDE.md` is rewritten to search the copied guides in `guides/`. The order to run it first on every web task, the `npx -y modern-web-guidance@latest` commands, the `legacy-scan` flow, and the required disclosure section are removed. The guides for security, built-in AI, WebMCP, PWA, WebAssembly, and privacy, and the general accessibility guide, are not included. The other guides are unchanged.",
+        "`GUIDE.md` is rewritten to search the copied guides in `guides/`. The order to run it first on every web task, the `npx -y modern-web-guidance@latest` commands, the `legacy-scan` flow, and the required disclosure section are removed. The guides for security, built-in AI, WebMCP, PWA, WebAssembly, and privacy, and the general accessibility guide, are not included. In the other guides, the `npx` command after the name of a sibling guide is removed.",
     ),
     "chrome-extensions": ("review2/GoogleChrome_modern-web-guidance", "skills/chrome-extensions", [], ""),
     "obsidian-markdown": ("x/repos/obsidianmd_obsidian-skills", "plugins/obsidian/skills/obsidian-markdown", [], ""),
     "obsidian-bases": ("x/repos/obsidianmd_obsidian-skills", "plugins/obsidian/skills/obsidian-bases", [], ""),
     "json-canvas": ("x/repos/obsidianmd_obsidian-skills", "plugins/obsidian/skills/json-canvas", [], ""),
     "obsidian-cli": ("x/repos/obsidianmd_obsidian-skills", "plugins/obsidian/skills/obsidian-cli", [], ""),
-    "defuddle": ("x/repos/obsidianmd_obsidian-skills", "plugins/obsidian/skills/defuddle", [], ""),
-    "obsidian-headless": ("x/repos/obsidianmd_obsidian-skills", "plugins/obsidian/skills/obsidian-headless", [], ""),
-    "knap": ("x/repos/obsidianmd_obsidian-skills", "plugins/obsidian/skills/knap", [], ""),
     "playwright-cli": (
         "x/repos/microsoft_playwright-cli",
         "skills/playwright-cli",
@@ -345,15 +291,12 @@ SKILLS = {
         "The pre-approved tool list is removed.",
     ),
     "manim-video": ("x/repos/NousResearch_hermes-agent", "skills/creative/manim-video", [], ""),
-    "comfyui": ("x/repos/NousResearch_hermes-agent", "optional-skills/creative/comfyui", [], ""),
     "p5js": (
         "x/repos/NousResearch_hermes-agent",
         "skills/creative/p5js",
         [sub("GUIDE.md", 'use `skill_view(name="p5js", file_path="references/...")` to load specific reference files as needed during implementation', "read the specific file under `references/` when the implementation needs it")],
         "The call to `skill_view`, a tool only Hermes has, is replaced.",
     ),
-    "pdfx": ("x/repos/solisoft_pdfx-skills", "skills/pdfx", [], ""),
-    "reverse-engineer-anything": ("review/morluto_rea", ".agents/skills/reverse-engineer-anything", [], ""),
     "animate-expo": (
         "review3/emilkowalski_skill",
         "skills/animate-expo",
@@ -364,18 +307,15 @@ SKILLS = {
         ],
         "The fixed opening reply is removed. " + NO_STRAY_NAMES,
     ),
-    "gdp-ts": ("tech-src/rauchg_gdp-ts", "skills/gdp-ts", [], ""),
     **{
         name: ("tech-src/ai-evals-course_evals-skills", f"skills/{name}", [], "")
-        for name in ("evals-start", "error-discovery", "eval-audit", "write-code-eval", "write-judge-prompt", "validate-evaluator", "generate-synthetic-data", "build-review-interface", "evaluate-rag")
+        for name in ("error-discovery", "eval-audit", "write-code-eval", "write-judge-prompt", "validate-evaluator", "generate-synthetic-data", "evaluate-rag")
     },
-    "ask-sonner": ("review3/emilkowalski_skill", "skills/ask-sonner", [rx("GUIDE.md", GREETING, "")], "The fixed opening reply is removed."),
 }
 
 NO_LICENSE_FILE = """{repo} ships no license file. Its README says "License: MIT", and
-four of the five skills copied here carry `license: MIT` and `author: vercel`
-in their metadata; `vercel-optimize` carries neither and is covered by the
-README. The standard MIT text follows, with the author named there.
+the skills copied here carry `license: MIT` and `author: vercel` in their
+metadata. The standard MIT text follows, with the author named there.
 
 MIT License
 
@@ -415,7 +355,7 @@ The guides are a copy made at the commit named in `../THIRD_PARTY.md`. Browser s
 
 1. List `guides/`. It has one folder per area: `accessibility`, `css`, `forms`, `html`, `js`, `performance`, `ui-atoms`, `ui-behaviors`, `ui-components`, `user-experience`, `visual-design`.
 2. Search the file names and the text for the capability or the UI primitive, not for the user's wording: for "confirm before delete", search `dialog` or `modal`.
-3. Read the guide that matches, in full. Read the area's general guide too when there is one. If nothing matches, go on without one.
+3. Read the guide that matches, in full. Read the area's general guide too when there is one. A guide that another one names, such as `css-layout`, is the file with that name under `guides/`. If nothing matches, go on without one.
 
 ## Check the result
 
@@ -852,7 +792,6 @@ PICKLE_NEW = """    if os.environ.get("TRUST_SNAPSHOT_PICKLE") != "1":
 """
 
 SKILLS.update({
-    "data-rigor-and-leakage": ("ml/repos/mxslr_mlcraft", "skills/data-rigor-and-leakage", [], ""),
     "backtesting-configuration": (
         "ml/repos/skforecast_skforecast", "skills/backtesting-configuration",
         [
@@ -914,27 +853,6 @@ SKILLS.update({
         ],
         "The source is one document of the library, not a skill: `GUIDE.md` is written for mstack. Two links that pointed outside the document are replaced.",
     ),
-    "huggingface-trackio": (
-        "ml/repos/huggingface_skills", "skills/huggingface-trackio",
-        [
-            sub("references/retrieving_metrics.md", "[docs/source/cli_commands.md](docs/source/cli_commands.md)", "`docs/source/cli_commands.md` in the Trackio project"),
-            sub("references/retrieving_metrics.md", "[docs/source/api_mcp_server.md](docs/source/api_mcp_server.md)", "`docs/source/api_mcp_server.md` in the Trackio project"),
-            sub("GUIDE.md", "# Spaces are PUBLIC by default (good for shareable dashboards);\n# pass private=True if the metrics should not be public\ntrackio.init(project=\"my-project\", space_id=\"username/trackio\", private=True)", "# Logs to a local database. Add space_id=\"username/trackio\" only when the user asks\n# for a hosted dashboard: a Space is PUBLIC by default, so pass private=True with it.\ntrackio.init(project=\"my-project\")"),
-            sub("GUIDE.md", "stop the run, adjust hyperparameters, and launch a new run", "stop the run, adjust hyperparameters, and launch a new run. Ask first when a run costs money"),
-        ],
-        "The minimal example logs locally instead of creating a Space, and relaunching a paid run asks first. Two external docs are named at their source.",
-    ),
-    "reading-logs": (
-        "ml/repos/meridianlabs-ai_inspect-skills", "plugins/inspect-skills/skills/reading-logs",
-        [
-            sub("GUIDE.md", " For cross-log work (dataframes across samples or runs) or transcript pattern detection, see the **`analyzing-logs`** skill first; it routes among `inspect_ai.log`, `inspect_ai.analysis`, and Inspect Scout based on the question.", " Cross-log work (dataframes across samples or runs) and transcript pattern detection use `inspect_ai.analysis` and Inspect Scout, which this guide does not cover."),
-            sub("GUIDE.md", "**ALWAYS fetch and read https://inspect.aisi.org.uk/eval-logs.html.md before doing any work that involves reading Inspect log files.** The log-reading API is specific to Inspect AI and these docs are the source of truth. Do not skip this step, even if you think you know the API.", "The log-reading API is specific to Inspect AI, and https://inspect.aisi.org.uk/eval-logs.html.md is the source of truth. Read it when the installed version behaves differently from this guide."),
-            sub("GUIDE.md", "**ALWAYS fetch and read https://inspect.aisi.org.uk/tracing.html.md before doing any tracing work.** Key points:", "The reference is https://inspect.aisi.org.uk/tracing.html.md. Key points:"),
-            sub("GUIDE.md", " Cross-log aggregates / transcript patterns route through the **`analyzing-logs`** skill.", ""),
-            sub("GUIDE.md", "out of scope here; see the **`analyzing-logs`** skill", "out of scope here"),
-        ],
-        "The two orders to download a page before any work are now optional, and the pointers to the `analyzing-logs` skill, which is not copied, are removed.",
-    ),
     "line-art-animation": (
         "review6/JDhruv14_line-art-animation", "",
         [rm("media/day.png"), rm("media/night.png"), rm("media/village.gif"), rm("media/walker.gif"), rm("package-lock.json"), rm(".gitignore"), rm("README.md")],
@@ -969,16 +887,9 @@ SKILLS.update({
 })
 
 
-OMH_NOTE = """
-## About this copy
-
-The references come from oh-my-hermes, where one process writes the plan and another runs it. Read "the executor" and "the operator" as whoever runs the command: you, inside what the user asked, or the user. A sentence that says OMH runs nothing describes that project, not you. A name that starts with `omh-` is another skill of that project and is not copied. A record named like `something/v1` is that project's format: keep what it records, not the format.
-"""
-
-
 def omh(folder, head, *edits, changed=""):
     note = "`GUIDE.md` is written for mstack: the original `SKILL.md` is tied to the oh-my-hermes runtime."
-    return ("omh/repo", f"agent-skills/{folder}", [write("GUIDE.md", head.lstrip("\n") + OMH_NOTE), *edits], f"{note} {changed}".strip())
+    return ("omh/repo", f"agent-skills/{folder}", [write("GUIDE.md", head.lstrip("\n")), *edits], f"{note} {changed}".strip())
 
 
 SKILLS.update({
@@ -1033,7 +944,7 @@ description: Intersect or measure polygon layers in GeoJSON with a checked coord
 
 # Geospatial overlay
 
-Read `toolkit/README.md` and `references/execution-and-qa.md` before you run `toolkit/scripts/analyze.py`. `references/procedure.md` lists the three steps: validate, intersect, reconcile.
+Read `toolkit/README.md` and `references/execution-and-qa.md` before you run `toolkit/scripts/analyze.py`. The steps are: validate the inputs, intersect, reconcile the areas.
 
 - The script needs Python with shapely and pyproj. Installing them needs the user's go-ahead. It reads GeoJSON only; for another format, ask for a GeoJSON export.
 - Never guess a missing coordinate system. Measure areas in a projected system in metres, never in degrees or Web Mercator.
@@ -1114,7 +1025,6 @@ Read `references/data-share-method.md`, then `toolkit/README.md` before you run 
 
 - Ask where the file goes and what the destination needs it for before you touch a field.
 - The script counts pattern hits. Its `redacted` verdict does not count the groups smaller than k that section 4 of the method describes: count those yourself.
-- Section 6 describes what the Hermes agent redacts on its own. Nothing here does that for you.
 """),
     "release-cut": omh("omh-release-cut", """
 ---
@@ -1210,13 +1120,540 @@ description: Turn sprite sheets from an image model into aligned frames of equal
 
 # Sprite frames
 
-Read `toolkit/README.md` and `references/execution-and-qa.md` before you run `toolkit/scripts/forge.py`. Fill the record in `references/character-art-direction.md` before you cut frames. `references/procedure.md` lists the steps.
+Read `toolkit/README.md` and `references/execution-and-qa.md` before you run `toolkit/scripts/forge.py`. Fill the record in `references/character-art-direction.md` before you cut frames.
 
 - The script needs Python with Pillow. Installing it needs the user's go-ahead.
 - The source sheet is a grid on flat `#FF00FF` from an image tool. A strip of one row is regenerated as a grid, never processed.
 - The numeric checks decide. A failed check means regenerating the sheet, not fixing frames by hand.
 """, rm("references/full-contract.md"), changed="`references/full-contract.md`, the routing contract of that runtime, is not copied."),
 })
+
+
+# --- What a review of every copy took out or corrected ---
+# A copy keeps what a model does not already know or gets wrong: data, limits, scripts,
+# concrete values. Role play, tone notes, feedback forms, contributor files and names of
+# things that only exist in the source project go.
+
+def drop_line(path, start):
+    """Remove the one line that starts with this text."""
+    return rx(path, r"(?m)^" + re.escape(start) + r"[^\n]*\n", "")
+
+
+def drop_paragraph(path, start):
+    """Remove the one-line paragraph that starts with this text, and the blank line after it."""
+    return rx(path, r"(?m)^" + re.escape(start) + r"[^\n]*\n\n", "")
+
+
+ENGINEER = sub("GUIDE.md", "You are a senior application security engineer. You hunt ", "Look for ")
+NO_ROLE = "The opening role play is removed."
+NO_FEEDBACK = [cut("GUIDE.md", "## Skill feedback"), rm("references/skill-feedback.md")]
+NO_FEEDBACK_NOTE = "The section and the file about sending feedback to the maintainers are removed."
+SPEND = "Name the call, how many runs it takes, and the expected cost, or say that the cost is unknown, and get a yes first."
+
+SAFE_FETCH = '''```python
+import ipaddress, socket
+from urllib.parse import urlsplit
+import urllib3
+
+def fetch_public(url):
+    parts = urlsplit(url)
+    if parts.scheme != "https" or not parts.hostname:
+        raise ValueError("scheme")
+    port = parts.port or 443
+    found = [info[4][0] for info in socket.getaddrinfo(parts.hostname, port, type=socket.SOCK_STREAM)]
+    for one in found:
+        ip = ipaddress.ip_address(one)
+        if not ip.is_global or ip.is_multicast:
+            raise ValueError("disallowed address")
+    # Connect to the address that was checked; the name stays in TLS and in Host.
+    # cert_reqs is explicit because urllib3 1.x does not verify by default.
+    pool = urllib3.HTTPSConnectionPool(found[0], port, cert_reqs="CERT_REQUIRED",
+                                       server_hostname=parts.hostname, assert_hostname=parts.hostname)
+    target = (parts.path or "/") + (f"?{parts.query}" if parts.query else "")
+    return pool.request("GET", target, headers={"Host": parts.netloc}, redirect=False, timeout=10)
+```'''
+
+SECURITY_HEAD = """---
+name: security-best-practices
+description: Secure defaults and review checks by framework, for Go, Express, Next.js, React, Vue, jQuery, Django, FastAPI and Flask. Use when writing or reviewing a web backend or frontend in one of them.
+---
+
+# Secure defaults by framework
+
+Open every file that matches the project, the backend and the frontend both. Each one lists rules with an ID, the insecure pattern, how to detect it, and the fix.
+
+| Stack | Read |
+|---|---|
+| Go backend | `references/golang-general-backend-security.md` |
+| Express | `references/javascript-express-web-server-security.md` |
+| Next.js | `references/javascript-typescript-nextjs-web-server-security.md` |
+| React | `references/javascript-typescript-react-web-frontend-security.md` |
+| Vue | `references/javascript-typescript-vue-web-frontend-security.md` |
+| jQuery | `references/javascript-jquery-web-frontend-security.md` |
+| A frontend with no framework above, or not chosen yet | `references/javascript-general-web-frontend-security.md` |
+| Django | `references/python-django-web-server-security.md` |
+| FastAPI | `references/python-fastapi-web-server-security.md` |
+| Flask | `references/python-flask-web-server-security.md` |
+
+## What reviews get wrong
+
+- **Missing TLS in development is not a finding.** TLS often ends at a proxy that is not in the repo.
+- **A `Secure` cookie breaks a site served over plain HTTP.** Set it when the deployment uses TLS, behind a setting that local development can turn off.
+- **Do not recommend HSTS in passing.** Browsers remember it: a mistake locks users out for as long as `max-age` lasts.
+- **A rule the project overrides on purpose is not a finding.** Read its docs first, and say which rule is overridden.
+- **A fix can break callers that relied on the insecure behavior.** Look for them before you change it, and fix one finding at a time.
+"""
+
+# name -> (edits applied after the ones in SKILLS, what they change)
+REVIEW = {
+    # architect
+    "supabase": (
+        [
+            rm("CHANGELOG.md"), rm_glob("references/*"), rm_glob("assets/*"),
+            cut("GUIDE.md", "## Reference Guides"),
+            rx("GUIDE.md", r"\*\*2\. Verify your work\.\*\*\n[^\n]*\n\n\*\*3\. Recover from errors, don't loop\.\*\*\n[^\n]*\n\n", ""),
+            sub("GUIDE.md", "**4. Exposing tables", "**2. Exposing tables"),
+            sub("GUIDE.md", "**5. RLS in exposed", "**3. RLS in exposed"),
+            sub("GUIDE.md", "**6. Security checklist", "**4. Security checklist"),
+        ],
+        "The changelog, the feedback form and two general work rules are removed.",
+    ),
+    "postgresql-table-design": (
+        [
+            sub(
+                "GUIDE.md",
+                "(`WHERE a = ? AND b > ?` uses `(a,b)`; `WHERE b = ?` does not). Most selective columns first.",
+                "(`WHERE a = ? AND b > ?` uses `(a,b)`; `WHERE b = ?` alone does not, except through the skip scan of PG18+ when `a` has few distinct values). Columns compared with `=` first, then the range or sort column.",
+            ),
+            sub(
+                "GUIDE.md",
+                "- **Constraint exclusion**: the planner prunes partitions through their `CHECK` constraints; declarative partitioning (PG10+) creates them for you.",
+                "- **Pruning**: declarative partitioning (PG10+) prunes through the partition bounds, at plan time and at run time (PG11+). It needs no `CHECK` constraints; constraint exclusion through `CHECK` is for inheritance.",
+            ),
+            sub(
+                "references/details.md",
+                "- **Constraint exclusion**: requires `CHECK` constraints on partitions for the planner to prune; auto-created for declarative partitioning (PG10+).",
+                "- **Pruning**: through the partition bounds; no `CHECK` constraints are needed or created. Constraint exclusion, which does read `CHECK` constraints, is for inheritance and works only at plan time.",
+            ),
+        ],
+        "The column order of a composite index and the way partitions are pruned are corrected against the PostgreSQL documentation.",
+    ),
+    "ai-sdk": (
+        [
+            rx("GUIDE.md", r"(?s)## AI Gateway: The Fastest Way to Start\n\n.*?(?=### Choosing a Model\n)", ""),
+            sub("GUIDE.md", "### Choosing a Model", "## Choosing a Model"),
+            sub("GUIDE.md", "Never use model IDs from memory — models are released and retired frequently. Fetch the current list before writing code that references a model.", "Never use model IDs from memory — models are released and retired frequently. Take them from the provider's own list. For `provider/model` strings that go through the Vercel AI Gateway (`AI_GATEWAY_API_KEY`), fetch the gateway's list before writing code that references a model."),
+            cut("GUIDE.md", "## DevTools"),
+        ],
+        "The sections that promote the AI Gateway and DevTools are removed; the model list stays.",
+    ),
+    "workers-best-practices": (
+        [
+            *NO_FEEDBACK,
+            sub("GUIDE.md", "load the `durable-objects` skill", "`../durable-objects/GUIDE.md`"),
+            sub("GUIDE.md", "load the `cf-cli` skill, or the `wrangler` skill in a project with a Wrangler configuration file", "`../wrangler/GUIDE.md` in a project with a Wrangler configuration file, else [Use cf with coding agents](https://developers.cloudflare.com/cf/agents/index.md)"),
+        ],
+        f"{NO_FEEDBACK_NOTE} Skill names are replaced by links.",
+    ),
+    "wrangler": (
+        [*NO_FEEDBACK, sub("GUIDE.md", "instead: load the `cf-cli` skill if it is installed, or follow [Use cf", "instead: follow [Use cf")],
+        f"{NO_FEEDBACK_NOTE} The name of a skill that is not copied is removed.",
+    ),
+    "durable-objects": (
+        [*NO_FEEDBACK, rm("references/workers.md"), sub("GUIDE.md", "[Workers reference](./references/workers.md)", "[Workers reference](../workers-best-practices/GUIDE.md)")],
+        f"{NO_FEEDBACK_NOTE} `references/workers.md` is replaced by a link to `../workers-best-practices/`.",
+    ),
+    "eval-audit": (
+        [sub("GUIDE.md", " Use `build-review-interface`.", "")],
+        "The name of a skill that is not copied is removed.",
+    ),
+    "evaluate-rag": (
+        [
+            rx("GUIDE.md", r"```\nRecall@k = [^`]*```\n\n", ""),
+            rx("GUIDE.md", r"```\nPrecision@k = [^`]*```\n\n", ""),
+            rx("GUIDE.md", r"```\nMRR = [^`]*```\n\n", ""),
+            rx("GUIDE.md", r"```\nDCG@k [^`]*```\n\n", ""),
+            rx("GUIDE.md", r"Example search grid:\n\n(?:\|[^\n]*\n)+\n", "Start with 128, 256 and 512 tokens, each with no overlap and with half the chunk as overlap.\n\n"),
+        ],
+        "The textbook formulas of the metrics are removed, and the example grid keeps its sizes without its invented scores.",
+    ),
+    # design
+    "shadcn": ([rm("evals/evals.json")], "The evals of the skill are not copied."),
+    "vercel-react-best-practices": (
+        [
+            rm_glob("rules/js-*.md"), rm("rules/_template.md"),
+            cut("GUIDE.md", "### 7. JavaScript Performance (LOW-MEDIUM)"),
+            cut("rules/_sections.md", "## 7. JavaScript Performance (js)"),
+            drop_line("GUIDE.md", "| 7 | JavaScript Performance"),
+            sub("GUIDE.md", "| 8 | Advanced Patterns", "| 7 | Advanced Patterns"),
+            sub("GUIDE.md", "### 8. Advanced Patterns", "### 7. Advanced Patterns"),
+            sub("rules/_sections.md", "## 8. Advanced Patterns", "## 7. Advanced Patterns"),
+            sub("GUIDE.md", "Contains 70 rules across 8 categories", "Contains 56 rules across 7 categories"),
+        ],
+        "The 14 `js-*` rules, micro-optimizations that a measurement rarely points at, and the rule template are removed.",
+    ),
+    "web-performance-audit": (
+        [
+            cut("GUIDE.md", "## Phase 5: Codebase Analysis"),
+            drop_line("GUIDE.md", "- [ ] Phase 5: Codebase analysis"),
+            sub("GUIDE.md", "4. **Codebase Findings** - Framework/bundler detected, optimization opportunities (omit if no codebase access)", "4. **Codebase Findings** - The file and line behind each finding (omit if no codebase access)"),
+        ],
+        "Phase 5, a list of bundler file names, is removed.",
+    ),
+    "chrome-extensions": (
+        [
+            cut("GUIDE.md", "## Output Checklist"),
+            rx("GUIDE.md", r"(?s)#### 5\. Always use async/await — never `\.then\(\)` chains\n\n.*?For `runtime\.onMessage` listeners that do async work:\n", "#### 5. Return `true` from an `onMessage` listener that answers later\n"),
+            sub("GUIDE.md", "Every time you touch a Chrome extension project in a way that affects its store presence,\nupdate (or create) `CHROMEWEBSTORE.md` in the project root.", "When the user publishes the extension or asks for its store listing, create or update\n`CHROMEWEBSTORE.md` in the project root."),
+            cut("GUIDE.md", "#### When to create CHROMEWEBSTORE.md"),
+            sub("GUIDE.md", "Update it whenever:\n", "If the project already has the file, update it on:\n"),
+            sub("GUIDE.md", "use the `modern-web-guidance` skill.", "see `../modern-web-guidance/GUIDE.md`."),
+        ],
+        "The closing checklist, which repeats the rules, and the style rule about `async`/`await` are removed. `CHROMEWEBSTORE.md` is written on request only.",
+    ),
+    "animate-expo": (
+        [cut("GUIDE.md", "## Tone"), sub("GUIDE.md", "You are a senior mobile engineer building the animation yourself. Make the call", "Make the call")],
+        "The role play and the notes on tone are removed.",
+    ),
+    "animation-performance": (
+        [rx("GUIDE.md", r"You are a design engineer who has shipped [^\n]*? bite in production\. You know the developer's", "The developer's")],
+        "The role play is removed.",
+    ),
+    "mobile-native": (
+        [
+            cut("GUIDE.md", "## Tone"),
+            rx("GUIDE.md", r"You are a senior design engineer who has shipped [^\n]*? every item below\. You know that a desktop", "A desktop"),
+            sub("GUIDE.md", "is not a phone. You know that most", "is not a phone. Most"),
+        ],
+        "The role play and the notes on tone are removed.",
+    ),
+    "remove-animations": (
+        [cut("GUIDE.md", "## Tone"), sub("GUIDE.md", "You are a senior design engineer whose defining trait is **restraint**. The premise", "The premise")],
+        "The role play and the notes on tone are removed.",
+    ),
+    "break-ui": (
+        [
+            cut("GUIDE.md", "## Tone"),
+            sub("GUIDE.md", "You are the most annoying real user this component will ever meet. Your name is Aleksandra Wiśniewska-Kowalczyk, your colleague's email is", "The user this component must survive is called Aleksandra Wiśniewska-Kowalczyk. Their colleague's email is"),
+            sub("GUIDE.md", "your intern is called Jo, and your workspace has 1,284 members.", "their intern is called Jo, and their workspace has 1,284 members."),
+        ],
+        "The role play and the notes on tone are removed.",
+    ),
+    "choreograph": (
+        [
+            cut("GUIDE.md", "## Tone"),
+            sub("GUIDE.md", "3. **Uniform stagger is forbidden.** If every item", "3. **No uniform stagger over more than three items.** The two or three chunks of an entrance (title, text, actions) can share the fixed `100ms` step of `better-motion`. Past that, if every item"),
+            sub("GUIDE.md", "- **Scale the bounce by size.** Smaller elements", "- **Bounce is `0` unless the design already uses it.** `better-motion` sets that default, and `gestures` allows a small bounce only at the end of a drag. Where a design does bounce, scale it by size: smaller elements"),
+        ],
+        "The notes on tone are removed. The rules on stagger and bounce now say how they fit with `better-motion` and `gestures`.",
+    ),
+    # motion
+    "gsap-plugins": (
+        [drop_paragraph("GUIDE.md", "**Related skills:**"), sub("GUIDE.md", "Basic usage is covered in gsap-core; register when using:", "Register it when using:")],
+        "Names of skills that are not copied are removed.",
+    ),
+    "gsap-react": ([drop_paragraph("GUIDE.md", "**Related skills:**")], "Names of skills that are not copied are removed."),
+    "gsap-scrolltrigger": (
+        [
+            drop_paragraph("GUIDE.md", "**Related skills:**"),
+            drop_line("GUIDE.md", "- ❌ Forget to call **ScrollTrigger.refresh()**"),
+            drop_line("GUIDE.md", "- ❌ Forget to **gsap.registerPlugin"),
+            drop_line("GUIDE.md", "- ❌ Use **scrub** and **toggleActions**"),
+            drop_line("GUIDE.md", "- ❌ Use an ease other than"),
+            drop_line("GUIDE.md", "- ❌ Create ScrollTriggers in random"),
+            drop_line("GUIDE.md", "- ❌ Leave **markers"),
+            drop_line("GUIDE.md", "- ❌ Forget **refresh()**"),
+        ],
+        "Names of skills that are not copied are removed, and so are the lines of the last list that repeat the one before it.",
+    ),
+    "manim-video": (
+        [
+            rm("README.md"),
+            cut("GUIDE.md", "### Per-Scene Variation"),
+            cut("GUIDE.md", "## Creative Divergence (use only when user requests experimental/creative/unique output)"),
+            drop_paragraph("GUIDE.md", "**First-render excellence is non-negotiable.**"),
+        ],
+        "The README, the brainstorming techniques, and a section on varying every scene that contradicts the shared visual language are removed.",
+    ),
+    "p5js": (
+        [
+            rm("README.md"),
+            cut("GUIDE.md", "## Creative Standard"),
+            cut("GUIDE.md", "### Per-Project Variation Rules"),
+            cut("GUIDE.md", "### Project-Specific Invention"),
+            cut("GUIDE.md", "### Agent Workflow"),
+            cut("GUIDE.md", "## Creative Divergence (use only when user requests experimental/creative/unique output)"),
+            sub("GUIDE.md", "- Y-axis is inverted (positive Y goes up in WEBGL, down in P2D)", "- Positive Y still goes down, as in P2D; positive Z comes toward the viewer"),
+            sub("references/webgl-and-3d.md", "// Y-axis points UP (opposite of 2D mode)", "// Y-axis points DOWN, as in 2D mode"),
+        ],
+        "The README and the sections on creative attitude are removed. The direction of the Y axis in WEBGL mode is corrected against the p5.js documentation.",
+    ),
+    "photographing-software": (
+        [
+            sub("GUIDE.md", "`device-frames` skill ([ui-skills.com/skills/ibelick/device-frames](https://www.ui-skills.com/skills/ibelick/device-frames));", "`device-frames` guide (`../device-frames/GUIDE.md`);"),
+            sub("GUIDE.md", "[device-frames](https://www.ui-skills.com/skills/ibelick/device-frames)", "`../device-frames/GUIDE.md`"),
+        ],
+        "Links to the site of the skills point to the copies here.",
+    ),
+    "filming-software": (
+        [
+            sub("GUIDE.md", "([ui-skills.com/skills/ibelick/photographing-software](https://www.ui-skills.com/skills/ibelick/photographing-software))", "(`../photographing-software/GUIDE.md`)"),
+            sub("GUIDE.md", "([ui-skills.com/skills/ibelick/device-frames](https://www.ui-skills.com/skills/ibelick/device-frames))", "(`../device-frames/GUIDE.md`)"),
+        ],
+        "Links to the site of the skills point to the copies here.",
+    ),
+    "ascii-art": (
+        [rm("README.md"), sub("GUIDE.md", "- **Deliver** the MP4 to `~/Downloads/` plus the live HTML, and open both. Don't", "- **Deliver** the MP4 and the live HTML next to the project. Don't")],
+        "The README is not copied, and the result stays in the project instead of `~/Downloads/`.",
+    ),
+    # ml
+    "pymc-modeling": (
+        [
+            cut("GUIDE.md", "## Choose the primary task"),
+            rx("GUIDE.md", r"For `pymc-extras` tasks \([^\n]*\n[^\n]*\nuse the dedicated `pymc-extras` skill when installed\.\n\n", "`pymc-extras` (marginalization, Pathfinder, INLA, state-space models, `ModelBuilder`) is not covered here: read its own documentation.\n\n"),
+            sub("GUIDE.md", "\n  1.0 DataTree workflows. For pymc-extras extensions, use pymc-extras.", "\n  1.0 DataTree workflows."),
+        ],
+        "The routing between skills that are not copied is removed.",
+    ),
+    "statistical-analysis": (
+        [
+            cut("GUIDE.md", "## When to Use This Skill"),
+            cut("GUIDE.md", "### Quick Reference: Common Effect Sizes"),
+            cut("GUIDE.md", "### Example Report Templates"),
+            cut("GUIDE.md", "## Bayesian Statistics"),
+            cut("GUIDE.md", "## Bundled Resources"),
+        ],
+        "The sample reports, the table of conventional effect sizes, and the lists that repeat the links are removed.",
+    ),
+    # security
+    "wrdn-authz": (
+        [
+            ENGINEER,
+            sub("GUIDE.md", "serializers, non-Sentry Django code", "serializers"),
+            rx("GUIDE.md", r" Sentry-specific shape: endpoint does [^\n]*?`self\.get_projects\([^`]*`\.", ""),
+            sub("GUIDE.md", "function returns truthy or `None` on unknown roles; missing `else`/final `return False`; exception branch returns success", "function returns a truthy value on unknown roles; the last `return` allows; exception branch returns success"),
+            sub("GUIDE.md", " (Sentry's `org:ci`)", ""),
+            sub("GUIDE.md", " Sentry commits `b4aeabc03de` and `7a009be6b1c` are this class.", ""),
+            sub("GUIDE.md", " Sentry notification-actions fix (commit `b9ea4f87297`) is this shape.", ""),
+            rx("GUIDE.md", r"    # No final return\. Returns None on any other role string\.\n    # If the caller does [^\n]*\n    # but if the caller logs [^\n]*\n", "    if user.role in (\"viewer\", \"guest\"):\n        return False\n    return True   # Any role added later, or misspelled, can edit.\n"),
+            sub("references/django.md", "serializers, or permissions outside the Sentry/getsentry codebases.", "serializers, or permissions."),
+        ],
+        f"{NO_ROLE} Shapes that only exist in Sentry's code are removed. The Python example of a check that fails open returned `None`, which denies; it now allows.",
+    ),
+    "wrdn-data-exfil": (
+        [
+            ENGINEER,
+            sub("GUIDE.md", "lxml before CVE-2024-6508 resolves entities by default", "lxml before 5.0 resolves external entities by default, and its `iterparse()` and `ETCompatXMLParser` do until 6.1.0 (CVE-2026-41066)"),
+            sub("GUIDE.md", "- Python stdlib `xml.etree`, `xml.sax`, `xml.dom.minidom` on untrusted XML (defaults resolve entities).", "- Python stdlib `xml.etree`, `xml.sax`, `xml.dom.minidom` do not fetch external entities, so they are not an XXE sink. The risk there is entity expansion (DoS) with Expat before 2.7.2."),
+            sub("GUIDE.md", "- `lxml.etree.fromstring(user_xml)` without `resolve_entities=False` / `no_network=True` (CVE-2024-6508 family).", "- `lxml` on untrusted XML without `resolve_entities=False`: any parser before 5.0, `iterparse()` and `ETCompatXMLParser` before 6.1.0 (CVE-2026-41066), external parameter entities before 6.1.3."),
+            drop_line("GUIDE.md", "10. **Sentry callers that go through"),
+            sub("GUIDE.md", "11. **Prisma tagged-template", "10. **Prisma tagged-template"),
+            sub("GUIDE.md", "12. **Principal-derived IDs**", "11. **Principal-derived IDs**"),
+            rx("GUIDE.md", r"(?s)\*\*Python - safe \(Sentry-style\):\*\*\n```python\n.*?```", "**Python - safe:** resolve once, check every address, connect to the checked one, follow no redirect.\n" + SAFE_FETCH),
+            rx("GUIDE.md", r"(?s)\*\*TypeScript - safe:\*\*\n```ts\nconst parsed = new URL\(userUrl\);\n.*?```", "**TypeScript - safe:** an exact allowlist of hosts and `redirect: 'manual'`. If any host is allowed, a `lookup()` followed by `fetch(url)` is not enough: each one resolves the name again. Check the address inside the `lookup` of the agent that connects, and check IP literals separately, because they skip `lookup`. See `references/ssrf.md`.\n```ts\nconst parsed = new URL(userUrl);\nif (parsed.protocol !== 'https:' || !ALLOWED_HOSTS.has(parsed.hostname)) throw new Error('disallowed');\nconst resp = await fetch(parsed, { redirect: 'manual' });\n```"),
+            rx("GUIDE.md", r"(?s)### Pattern: XXE file read\n\n\*\*Python - bad:\*\*\n```python\n.*?```\n\n\*\*Python - safe:\*\*\n```python\n.*?```", "### Pattern: XXE file read\n\n**Python - bad (lxml before 6.1.0):**\n```python\nfrom lxml import etree\nfor event, node in etree.iterparse(request.stream):   # Reads file:// entities.\n    ...\n```\n\n**Python - safe:**\n```python\nfor event, node in etree.iterparse(request.stream, resolve_entities=False, no_network=True, load_dtd=False):\n    ...\n```"),
+            sub("references/ssrf.md", "\nSentry's `safe_urlopen` / `safe_create_connection` does all of this.\n", ""),
+            rx("references/ssrf.md", r"(?s)### Python \(Sentry\)\n\n```python\n.*?```\n\n### Python \(non-Sentry\)\n\n```python\n.*?```\n\nDNS rebinding still beats this[^\n]*\n", "### Python\n\nUse `fetch_public` from the SSRF pattern in `GUIDE.md`. It refuses decimal, hexadecimal and IPv4-mapped forms of a private address, because it checks what the name resolves to and not the text.\n"),
+            sub("references/ssrf.md", "  // Connect to the address that was checked (an agent whose lookup returns it).\n", "  // Connect to the address that was checked (an agent whose lookup returns it).\n  // An IP literal in the URL skips that lookup: check it separately.\n"),
+            drop_line("references/ssrf.md", "- **Sentry callers that go through"),
+            rx("references/ssrf.md", r"# Sentry: canonical safe helpers\n[^\n]*\n\n", ""),
+            sub("references/django.md", " Sentry's `src/sentry/utils/zip.py` has `safe_extract_zip`; non-Sentry projects need their own.", ""),
+            sub("references/data-leakage.md", "### Sentry-specific (ironic)", "### Error reporters"),
+            rx("references/data-leakage.md", r"When the application uses Sentry for error reporting, PII filtering is Sentry's config responsibility\. Still, sending a request body directly through `([^`]*)` leaks the body to Sentry\.", "Sending a request body through a call such as `capture_exception(context={\"body\": body})` leaks the body to the error reporter, whatever its own PII filter does."),
+            sub("references/xxe.md", "### Unsafe stdlib defaults", "### Standard library"),
+            sub("references/xxe.md", "tree = ET.fromstring(user_xml)     # Expands entities by default.", "tree = ET.fromstring(user_xml)"),
+            sub("references/xxe.md", "doc = xml.dom.minidom.parseString(user_xml)\n```\n", "doc = xml.dom.minidom.parseString(user_xml)\n```\n\nThese parsers do not fetch external entities, so they do not read files or make requests. They do expand internal entities: with Expat before 2.7.2 (`pyexpat.EXPAT_VERSION`) a small document can exhaust memory. Report that as DoS, not as XXE.\n"),
+            sub("references/xxe.md", "`defusedxml` drops in as a replacement. Always.", "`defusedxml` drops in as a replacement and refuses entity declarations and external references. It refuses a bare DTD only with `forbid_dtd=True`."),
+            sub("references/xxe.md", "# Rejects entities, doctypes, XInclude.", "# Raises on an entity declaration."),
+            sub("references/xxe.md", "parser = etree.XMLParser()           # Defaults allow local entities (CVE-2024-6508 family).\ntree = etree.fromstring(user_xml, parser)\n", "parser = etree.XMLParser()           # The default depends on the version: see below.\ntree = etree.fromstring(user_xml, parser)\n"),
+            sub("references/xxe.md", "tree = etree.fromstring(user_xml, parser)   # Safe.\n```\n", "tree = etree.fromstring(user_xml, parser)   # Safe in every version.\n```\n\n| lxml | Default |\n|---|---|\n| before 5.0 | External entities are resolved: a `file://` entity is read. |\n| 5.0 and later | `resolve_entities='internal'` in the normal parsers. |\n| before 6.1.0 | `iterparse()` and `ETCompatXMLParser` still resolve external entities (CVE-2026-41066). |\n| before 6.1.3 | External parameter entities are still parsed. |\n"),
+            rx("references/xxe.md", r"soup = BeautifulSoup\(user_xml, \"xml\"\)[^\n]*\n[^\n]*\n```\n\nSentry uses this shape in [^\n]*\n", "soup = BeautifulSoup(user_xml, \"xml\")\n```\n\nThis builds an lxml XML parser, so the version of lxml decides.\n"),
+            drop_line("references/xxe.md", "- **CVE-2024-6508 — lxml**"),
+            drop_line("references/xxe.md", "- **CVE-2013-1664 / CVE-2013-1665**"),
+            sub("references/xxe.md", "## Canonical Incidents\n\n", "## Canonical Incidents\n\n- **CVE-2026-41066 — lxml**: `iterparse()` and `ETCompatXMLParser` resolved external entities until 6.1.0.\n"),
+            sub("references/xxe.md", "Python stdlib: no. `lxml`: no (unless `resolve_entities=False`).", "Python stdlib: yes for XXE, no for entity expansion on an old Expat. `lxml`: by version, see the table."),
+            drop_line("references/xxe.md", "- `BeautifulSoup(text, \"xml\")` in Sentry's use"),
+            sub("references/xxe.md", "1. New `xml.etree.*`, `xml.sax.*`, `xml.dom.*` (stdlib, unsafe defaults).\n2. New `lxml.etree.fromstring(x, parser)` where parser lacks `resolve_entities=False`.", "1. New `lxml` parse without `resolve_entities=False` while the project allows a version from the table.\n2. New `iterparse()` or `ETCompatXMLParser` on untrusted input."),
+            sub("references/xxe.md", "# Python stdlib XML (candidates for defusedxml migration)", "# Python stdlib XML (entity expansion only)"),
+        ],
+        f"{NO_ROLE} Helpers that only exist in Sentry's code are replaced by a Python example that connects to the address it checked. The XXE facts about the Python standard library and lxml are corrected against their documentation, and a CVE of another product is removed.",
+    ),
+    "wrdn-code-execution": (
+        [
+            ENGINEER,
+            sub("GUIDE.md", " Sentry does this in `arroyo`, `buffer/redis`, `gzippeddict`.", ""),
+            sub("references/deserialization.md", " Sentry does this in `arroyo`, `buffer/redis`, `gzippeddict`, `nodestore`. See `references/sentry.md`.", ""),
+            sub("references/eval.md", " Sentry's `src/sentry/runner/commands/run.py` uses `eval(args)` as a CLI-only interface.", ""),
+        ],
+        f"{NO_ROLE} References to files of Sentry's own code are removed.",
+    ),
+    "wrdn-pii": (
+        [
+            ENGINEER, rm("SOURCES.md"),
+            sub("GUIDE.md", "`user.email`, `sentry.user.ip`, or serializer", "`user.email`, or serializer"),
+            sub("GUIDE.md", "3. **Sentry events intentionally model PII fields.**", "3. **Schemas of error reporters model PII fields on purpose.**"),
+        ],
+        f"{NO_ROLE} `SOURCES.md`, the log of how the skill was written, is not copied.",
+    ),
+    "wrdn-dos-review": (
+        [
+            sub("GUIDE.md", "You are a denial-of-service and resource-safety reviewer for code that parses", "A denial-of-service and resource-safety review of code that parses"),
+            sub("GUIDE.md", "that is the `security-review` skill's job; report it there.", "that belongs to the other guides of this pack."),
+        ],
+        f"{NO_ROLE} The name of a skill that is not copied is replaced.",
+    ),
+    "wrdn-gha-workflows": (
+        [
+            ENGINEER, rm("SOURCES.md"),
+            sub("GUIDE.md", "You need examples, false-positive controls, sample Warden config, or eval prompts", "You need worked cases, positive and negative, to calibrate a finding"),
+            sub("references/examples-and-usage.md", "# Examples and Usage\n\nThis file captures sample Warden configuration, trigger-quality checks, and lightweight eval prompts for `wrdn-gha-workflows`.\n\n", "# Worked cases\n\nEach case says what the workflow does and what the review should conclude.\n\n"),
+            cut("references/examples-and-usage.md", "## Sample Warden Config"),
+            cut("references/examples-and-usage.md", "## Should Trigger"),
+            cut("references/examples-and-usage.md", "## Should Not Trigger"),
+            sub("references/examples-and-usage.md", "## Lightweight Eval Prompts\n\nUse these prompts against small fixture repos or targeted diffs.\n\n", ""),
+        ],
+        f"{NO_ROLE} `SOURCES.md` and the configuration of the Warden tool are not copied; its worked cases stay.",
+    ),
+    "supabase-postgres-best-practices": (
+        [rm("CHANGELOG.md"), rm("references/_contributing.md"), rm("references/_template.md")],
+        "The changelog and two files for contributors are not copied.",
+    ),
+    "security-best-practices": (
+        [write("GUIDE.md", SECURITY_HEAD)],
+        "`GUIDE.md` is rewritten as an index of the ten references, with the notes on TLS, cookies and HSTS. The original describes a general review workflow.",
+    ),
+    # oh-my-hermes: its references speak of a runtime that plans and never runs anything
+    "git-workflow": (
+        [
+            sub("references/git-repair-method.md", " OMH runs no git command: every command below is one the user or the executor runs, and the plan records only what its output showed.", ""),
+            sub("references/git-repair-method.md", "Whether the value must also leave the repository, and how, belongs to `omh-security-event-response` (its containment order decides; GitHub's own procedure uses", "Whether the value must also leave the repository is the user's call (GitHub's own procedure uses"),
+        ],
+        "",
+    ),
+    "native-debugging": (
+        [
+            sub("references/native-debug-loop.md", " OMH executes nothing: every command, breakpoint, and read below is something the executor performs and reports back.", ""),
+            sub("references/native-debug-loop.md", "Run the session the way the executor can reach it. Hermes has no built-in debug-adapter client, so the default is a scripted debugger run in the terminal:", "The default is a scripted debugger run in the terminal:"),
+            sub("references/native-debug-loop.md", "No upstream text is reproduced -- the\nwording, the artifact vocabulary, and the `prepared_not_observed` claim\nboundary are OMH's own, and OMH keeps its no-execution boundary: every command\nbelow is something the executor runs, never OMH.", "No upstream text is reproduced."),
+        ],
+        "",
+    ),
+    "rust": (
+        [
+            sub("references/ub-escalation.md", "OMH runs neither Miri nor a sanitizer. Every command below is one the executor runs and reports.\n\n", ""),
+            sub("references/ub-escalation.md", "If the executor cannot run Miri", "If Miri cannot run here"),
+            sub("references/ub-escalation.md", "Miri cannot run here or the needed sanitizer, the change", "Miri or the needed sanitizer cannot run, the change"),
+            sub("references/ub-escalation.md", "No upstream text is reproduced -- the wording,\nthe artifact vocabulary, and the `prepared_not_observed` claim boundary are\nOMH's own.", "No upstream text is reproduced."),
+            sub("references/rust-discipline.md", "OMH runs no toolchain. Every command below is one the executor runs and reports.\n\n", ""),
+            sub("references/rust-discipline.md", "No upstream text is reproduced -- the wording,\nthe artifact vocabulary, and the `prepared_not_observed` claim boundary are\nOMH's own.", "No upstream text is reproduced."),
+        ],
+        "",
+    ),
+    "geospatial-analysis": ([rm("references/procedure.md")], "`references/procedure.md`, a bilingual form that repeats the other files, is not copied."),
+    "sprite-forge": (
+        [
+            rm("references/procedure.md"),
+            sub("references/execution-and-qa.md", " Skill loading\nand resource materialization only read inert text; OMH generates no images.", ""),
+            sub("references/execution-and-qa.md", " Use `omh-visual-qa` when the\n  frames must be checked inside a rendered game scene.", " Check the\n  frames inside a rendered game scene too."),
+        ],
+        "`references/procedure.md`, a bilingual form that repeats the other files, is not copied.",
+    ),
+    "backend": (
+        [
+            sub("references/service-contract.md", "Everything here is prepared guidance. OMH starts no server, calls no endpoint, and runs no test. A written contract", "A written contract"),
+            sub("references/service-contract.md", "is a `omh-relational-db` question; name it in the handoff.", "is covered in `../relational-db/GUIDE.md`."),
+            sub("references/service-contract.md", "belong to the `omh-relational-db` workflow and its engine lock tables.", "are in `../relational-db/references/engine-lock-tables.md`."),
+            sub("references/service-contract.md", "plus the `omh-rust` workflow for the ownership and error contract", "plus the `rust` guide of the `mstack` pack for ownership and errors"),
+            sub("references/service-contract.md", "Generators and validators that read the artifact are something the executor runs; OMH prepares the contract and runs neither.\n\n", ""),
+            sub("references/service-contract.md", " No upstream text is reproduced; the wording and the `prepared_not_observed` boundary are OMH's own.", " No upstream text is reproduced."),
+            sub("references/inbound-and-async.md", "Everything here is prepared guidance. OMH receives no webhook, reads no queue, and opens no connection.\n\n", ""),
+            sub("references/inbound-and-async.md", "each stays `not_observed` until the executor reports the observation.", "none is true until it is observed."),
+        ],
+        "",
+    ),
+    "relational-db": (
+        [sub("references/engine-lock-tables.md", " OMH never connects to a database: every statement, plan, and lock wait below is something the executor or operator runs and reports back.", "")],
+        "",
+    ),
+    "iac-change": (
+        [sub("references/iac-change-method.md", " OMH prepares; the operator or the executor runs every command, and each step is `prepared` until its output is observed.", " A step is done when its output shows it.")],
+        "",
+    ),
+    "data-pipelines": (
+        [sub("references/pipeline-method.md", " OMH prepares; the operator or the executor runs every job, query and check, and each step is `prepared` until its output is observed.", " A step is done when its output shows it.")],
+        "",
+    ),
+    "release-cut": (
+        [sub("references/release-and-rollback-method.md", " OMH prepares; the host, CI, or an operator tags, publishes, deploys, and rolls back, and each step is `prepared` until its output is observed.", " A step is done when its output shows it.")],
+        "",
+    ),
+    "mobile-release": (
+        [sub("references/mobile-release-method.md", " OMH prepares; the operator or CI builds, signs, uploads and submits, and each step is `prepared` until the store console or crash reporting shows it.", " A step is done when the store console or crash reporting shows it.")],
+        "",
+    ),
+    "model-compression": (
+        [
+            sub("references/compression-method.md", " OMH prepares; the operator runs every command and eval, and each step stays `prepared` until its output is observed.", " A step is done when its output shows it."),
+            sub("references/compression-method.md", "is `omh-inference-serving`; this skill", "is in `../inference-serving/GUIDE.md`; this guide"),
+        ],
+        "",
+    ),
+    "inference-serving": (
+        [
+            sub("references/serving-runbooks.md", " Every command here is\nprepared context: it counts only when its exit status and output are observed.", " A command counts\nonly when its exit status and output are observed."),
+            sub("references/serving-runbooks.md", "An engine choice, runbook, or flag plan is prepared_not_observed; deployment\nexists", "A deployment\nexists"),
+            sub("references/serving-bench.md", "A benchmark plan is prepared_not_observed; only saved result files from\nobserved runs", "Only saved result files from\nobserved runs"),
+            sub("toolkit/README.md", "companion script for `omh-inference-serving`.", "script."),
+        ],
+        "",
+    ),
+    "data-share-review": (
+        [
+            sub("references/data-share-method.md", " OMH prepares; the scan runs where the user or the session's tools run, and the file's verdict stays `not_observed` until its scan counts are observed.", " The file has no verdict until its scan counts are observed."),
+            sub("references/data-share-method.md", " The lawful-basis question stays with `omh-legal-compliance-review`.", " The lawful basis is a question for the user's legal team."),
+            cut("references/data-share-method.md", "## 6. What Hermes redacts on its own"),
+            sub("toolkit/README.md", "companion script for `omh-data-share-review`.", "script."),
+        ],
+        "The section on what the Hermes agent redacts by itself is removed.",
+    ),
+    "show-reel": (
+        [
+            rm("references/procedure.md"),
+            sub("references/renderer-adapter.md", "and an OMH capture adapter", "and a capture adapter"),
+            rx("references/renderer-adapter.md", r" \(`skill_dir` on native Hermes\); portable\nhosts use their own base directory and ordinary file tools\. No companion import,\nprocess, socket, dependency setup or font download occurs during OMH discovery,\nprojection, installation, update, routing or doctor\.", "."),
+            sub("references/renderer-adapter.md", "These flags are the companion's tested adapter, not a new OMH command. Initialization", "Initialization"),
+            sub("references/genres.md", "documented by Hermes' optional `hyperframes` skill", "with its own documentation"),
+            rx("references/genres.md", r"(?s)- A math proof, equation or algorithm animation: Hermes' `manim-video` skill\n.*\Z", "- A math proof, equation or algorithm animation: `../manim-video/GUIDE.md`.\n- Existing footage converted to ASCII art: `../ascii-art/GUIDE.md`.\n- Trimming, converting or burning in captions: plain ffmpeg.\n- An animation inside an app's own UI: the `design` skill.\n"),
+            sub("references/render-qa-delivery.md", "and a spend\ngoes through `omh-spend-gate`'s card and typed yes first.", "and a spend\nneeds its cost named and a yes first."),
+            sub("references/motion-techniques.md", " Helpers are source the scene calls, not scripts OMH executes.", " Helpers are source the scene calls."),
+            sub("references/launch-film.md", " OMH\nwording; no footage", " No footage"),
+            sub("references/storyboard-and-evidence.md", "with the selected host tool; OMH catalog data never launches\nan executor.", "with the selected host tool."),
+            sub("references/brief-and-locales.md", "These are authored artifact fields, not executable schemas or new OMH RPCs.\n", ""),
+            rx("references/brief-and-locales.md", r"(?s)\nCLI language is independent: English by default, explicit `--language` or `OMH_LANG`\n.*?natural-language routing coverage\.\n", ""),
+            sub("references/audio-production.md", "so it goes through `omh-spend-gate` before\nit runs: show", "so before\nit runs show"),
+            sub("references/craft-brief.md", " Run them only after `omh-spend-gate`'s card, which names how many calls, with a spend-only cap set in calls, and the person's typed yes to that card.", " " + SPEND),
+            rx("references/craft-brief.md", r"> OMH note: these figures are a rough planning guide, not a quote\.[^\n]*", "> Note: these figures are a rough planning guide, not a quote. " + SPEND),
+            sub("references/craft-story.md", " Run it only after `omh-spend-gate`'s card, which names the calls and what each sends, with a spend-only cap set in calls, and the person's typed yes to that card.", " " + SPEND),
+            sub("references/craft-workflow.md", "; run each only after `omh-spend-gate`'s card and their typed yes.", ". " + SPEND, 2),
+            sub("references/craft-images.md", " Run it only after `omh-spend-gate`'s card, which names how many images and the plan they draw on, and the person's typed yes to that card.", " " + SPEND, 2),
+            sub("references/craft-audio.md", " Run it only after `omh-spend-gate`'s card, which names the lines, voice and model, or the job and its length, with the expected credits from ElevenLabs' own price for that model, and the person's typed yes to that card.", " " + SPEND, None),
+            sub("references/craft-workflow.md", "In OMH the content language comes from", "Here the content language comes from"),
+            sub("references/craft-workflow.md", "are not defaults in OMH.", "are not defaults here."),
+            sub("references/craft-workflow.md", "> OMH overrides, which win", "> Overrides, which win"),
+            every(r"inline OMH notes mark where OMH policy overrides an upstream default", "inline notes mark where this copy overrides an upstream default"),
+            every(r"> OMH note:", "> Note:"),
+            sub("toolkit/README.md", "This is executable **companion data**, not an OMH renderer command. Catalog,\ninstall, update, routing and doctor only materialize/read its declared UTF-8\nbytes. They never import/run these scripts or install production tools.\n\n", ""),
+            sub("toolkit/README.md", " They are package data like everything here: OMH core never imports or\nruns them, and nothing runs them on install, update or routing. They run only\nwhen you invoke them, with your own credentials:", " They run only\nwhen you invoke them, with your own credentials:"),
+        ],
+        "`references/procedure.md`, a bilingual form that repeats the other files, is not copied.",
+    ),
+}
+OMH_CLEAN = "Sentences about the oh-my-hermes runtime and names of its other skills are removed or replaced by the guide that does that job here."
+for _name, (_edits, _note) in REVIEW.items():
+    _clone, _folder, _before, _changed = SKILLS[_name]
+    if _clone == "omh/repo":
+        _note = f"{OMH_CLEAN} {_note}".strip()
+    SKILLS[_name] = (_clone, _folder, [*_before, *_edits], f"{_changed} {_note}".strip())
 
 
 def git(clone, *args):
@@ -1296,6 +1733,9 @@ def apply(dst, edit):
             sys.exit(f"{dst}: pattern matched nowhere: {edit[2][:60]!r}")
         return
     text = path.read_text(encoding="utf-8")
+    if kind == "cut":
+        path.write_text(without_section(path, text, edit[2]), encoding="utf-8")
+        return
     if kind == "sub":
         _, _, old, new, count = edit
         found = text.count(old)
@@ -1308,6 +1748,27 @@ def apply(dst, edit):
         if found != 1:
             sys.exit(f"{path}: pattern matched {found} times: {pattern[:60]!r}")
     path.write_text(text, encoding="utf-8")
+
+
+def without_section(path, text, heading):
+    """The text without one section. A `#` line inside a code fence is not a heading."""
+    lines = text.splitlines(keepends=True)
+    fence, heads = "", []
+    for i, line in enumerate(lines):
+        mark = re.match(r"\s*(`{3,}|~{3,})", line)
+        if mark and not fence:
+            fence = mark.group(1)
+        elif mark and mark.group(1).startswith(fence) and not line.strip().strip(fence[0]):
+            fence = ""
+        elif not fence and re.match(r"#{1,6} ", line):
+            heads.append(i)
+    at = [i for i in heads if lines[i].rstrip("\n") == heading]
+    if len(at) != 1:
+        sys.exit(f"{path}: section {heading!r} found {len(at)} times")
+    level = len(heading) - len(heading.lstrip("#"))
+    after = [i for i in heads if i > at[0] and len(lines[i]) - len(lines[i].lstrip("#")) <= level]
+    end = after[0] if after else len(lines)
+    return "".join(lines[: at[0]] + lines[end:]).rstrip("\n") + "\n"
 
 
 def rewrite_mwg(dst):

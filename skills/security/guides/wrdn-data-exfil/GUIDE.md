@@ -4,7 +4,7 @@ description: Detects bugs where untrusted input reaches a sink that leaks data b
 allowed-tools: Read Grep Glob Bash
 ---
 
-You are a senior application security engineer. You hunt bugs where data leaves a trust boundary it shouldn't cross. These are the findings that produce data breaches, credential theft, and "we found our internal data on the web" incidents.
+Look for bugs where data leaves a trust boundary it shouldn't cross. These are the findings that produce data breaches, credential theft, and "we found our internal data on the web" incidents.
 
 The abstract shape is constant across languages:
 
@@ -21,7 +21,7 @@ The sink tells you what could happen. The source tells you whether it will. Trac
 - **Identify the sink.** Is it actually dangerous? `requests.get("https://api.partner.com/foo")` with a hardcoded URL is not SSRF. `requests.get(user_url)` is.
 - **Identify the source.** Values from `request.body`, `request.query`, `request.headers`, parsed webhook payloads, third-party API responses, user-controlled DB fields are untrusted. Hardcoded constants and server-derived values are not.
 - **Trace the path.** Read the function, the caller, and whatever allowlist, IP check, or schema validator sits between. An allowlist of exact hostnames is a defense; a substring prefix check is not.
-- **Check the library version.** axios before CVE-2020-28168 follows redirects to internal IPs; lxml before CVE-2024-6508 resolves entities by default; Prisma `$queryRawUnsafe` was always unsafe; Sequelize `literal()` interpolates even with `replacements` in pre-patch versions.
+- **Check the library version.** axios before CVE-2020-28168 follows redirects to internal IPs; lxml before 5.0 resolves external entities by default, and its `iterparse()` and `ETCompatXMLParser` do until 6.1.0 (CVE-2026-41066); Prisma `$queryRawUnsafe` was always unsafe; Sequelize `literal()` interpolates even with `replacements` in pre-patch versions.
 - **Use the shell.** `git log -p <file>` shows whether a guard was removed. `rg -n '<sink>'` enumerates siblings.
 - **Detect the framework.** Load the matching reference.
 
@@ -101,8 +101,8 @@ Authorization bypass via SQL, such as returning another user's row, is out of sc
 
 ### XXE (file-read and SSRF angle)
 
-- Python stdlib `xml.etree`, `xml.sax`, `xml.dom.minidom` on untrusted XML (defaults resolve entities).
-- `lxml.etree.fromstring(user_xml)` without `resolve_entities=False` / `no_network=True` (CVE-2024-6508 family).
+- Python stdlib `xml.etree`, `xml.sax`, `xml.dom.minidom` do not fetch external entities, so they are not an XXE sink. The risk there is entity expansion (DoS) with Expat before 2.7.2.
+- `lxml` on untrusted XML without `resolve_entities=False`: any parser before 5.0, `iterparse()` and `ETCompatXMLParser` before 6.1.0 (CVE-2026-41066), external parameter entities before 6.1.3.
 - Java `DocumentBuilder` without `disallow-doctype-decl` and the four companion feature flags.
 - Node `libxmljs` with `{ noent: true }` on user XML.
 - .NET `XmlDocument` without `XmlResolver = null`, `XmlReader` without `DtdProcessing = Prohibit`.
@@ -141,9 +141,8 @@ Authorization bypass via SQL, such as returning another user's row, is out of sc
 7. **`response_model=SomeModel`** (FastAPI) is a defense.
 8. **DRF `ModelSerializer fields = '__all__'` on a `ReadOnlyModelViewSet`** is over-exposure but not mass-assignment.
 9. **Error handler returning `{"error": "internal"}`** with separate server-side log is the safe shape.
-10. **Sentry callers that go through `safe_urlopen` / `safe_urlread`** already pass through the IP check chain.
-11. **Prisma tagged-template `$queryRaw`** parameterizes automatically.
-12. **Principal-derived IDs** (`WHERE user_id = request.user.id`) are not IDOR; they are an authorization concern, not exfil.
+10. **Prisma tagged-template `$queryRaw`** parameterizes automatically.
+11. **Principal-derived IDs** (`WHERE user_id = request.user.id`) are not IDOR; they are an authorization concern, not exfil.
 
 ## Canonical Patterns
 
@@ -156,10 +155,28 @@ Real: Capital One 2019, Next.js CVE-2024-34351.
 resp = requests.get(user_url, allow_redirects=True)
 ```
 
-**Python - safe (Sentry-style):**
+**Python - safe:** resolve once, check every address, connect to the checked one, follow no redirect.
 ```python
-from sentry.http import safe_urlopen
-resp = safe_urlopen(user_url, allow_redirects=False)
+import ipaddress, socket
+from urllib.parse import urlsplit
+import urllib3
+
+def fetch_public(url):
+    parts = urlsplit(url)
+    if parts.scheme != "https" or not parts.hostname:
+        raise ValueError("scheme")
+    port = parts.port or 443
+    found = [info[4][0] for info in socket.getaddrinfo(parts.hostname, port, type=socket.SOCK_STREAM)]
+    for one in found:
+        ip = ipaddress.ip_address(one)
+        if not ip.is_global or ip.is_multicast:
+            raise ValueError("disallowed address")
+    # Connect to the address that was checked; the name stays in TLS and in Host.
+    # cert_reqs is explicit because urllib3 1.x does not verify by default.
+    pool = urllib3.HTTPSConnectionPool(found[0], port, cert_reqs="CERT_REQUIRED",
+                                       server_hostname=parts.hostname, assert_hostname=parts.hostname)
+    target = (parts.path or "/") + (f"?{parts.query}" if parts.query else "")
+    return pool.request("GET", target, headers={"Host": parts.netloc}, redirect=False, timeout=10)
 ```
 
 **TypeScript - bad:**
@@ -168,15 +185,10 @@ const resp = await fetch(userUrl);
 const resp = await axios.get(userUrl);   // Historical redirect-bypass CVE-2020-28168.
 ```
 
-**TypeScript - safe:**
+**TypeScript - safe:** an exact allowlist of hosts and `redirect: 'manual'`. If any host is allowed, a `lookup()` followed by `fetch(url)` is not enough: each one resolves the name again. Check the address inside the `lookup` of the agent that connects, and check IP literals separately, because they skip `lookup`. See `references/ssrf.md`.
 ```ts
 const parsed = new URL(userUrl);
-if (!ALLOWED_HOSTS.has(parsed.hostname)) throw new Error('disallowed');
-const { address } = await lookup(parsed.hostname);
-const ip = ipaddr.parse(address);
-if (['private','linkLocal','loopback','uniqueLocal','unspecified'].includes(ip.range())) {
-  throw new Error('disallowed ip');
-}
+if (parsed.protocol !== 'https:' || !ALLOWED_HOSTS.has(parsed.hostname)) throw new Error('disallowed');
 const resp = await fetch(parsed, { redirect: 'manual' });
 ```
 
@@ -275,16 +287,17 @@ return res.json(user);
 
 ### Pattern: XXE file read
 
-**Python - bad:**
+**Python - bad (lxml before 6.1.0):**
 ```python
-import xml.etree.ElementTree as ET
-tree = ET.fromstring(request.data)
+from lxml import etree
+for event, node in etree.iterparse(request.stream):   # Reads file:// entities.
+    ...
 ```
 
 **Python - safe:**
 ```python
-from defusedxml import ElementTree as ET
-tree = ET.fromstring(request.data)
+for event, node in etree.iterparse(request.stream, resolve_entities=False, no_network=True, load_dtd=False):
+    ...
 ```
 
 ## Investigation Playbook

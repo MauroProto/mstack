@@ -1,4 +1,4 @@
-> Translated in full from revfactory/showreel@64521220a2f8e91cb9894400c48c15b7f45205d6 `showreel/references/story.md` (MIT, Copyright (c) 2026 Minho Hwang (revfactory); `toolkit/LICENSE.upstream`, provenance in `toolkit/upstream-manifest.json`). Read it for structure and script: showreel structure, reference structures by use, length benchmarks, copy and pronunciation rules, script.json. `$S` is `toolkit/scripts` under the loaded skill directory. Commands here are upstream's; check the upstream command map in `toolkit/README.md` before running one. Content language follows `references/brief-and-locales.md`: Korean-first defaults apply only to Korean content, the craft bar applies to every locale; host install paths are placeholders here, upstream's default narration voice is named by role and chosen only through voice_policy, inline OMH notes mark where OMH policy overrides an upstream default, and the provider scripts are opt-in with the user's own key.
+> Translated in full from revfactory/showreel@64521220a2f8e91cb9894400c48c15b7f45205d6 `showreel/references/story.md` (MIT, Copyright (c) 2026 Minho Hwang (revfactory); `toolkit/LICENSE.upstream`, provenance in `toolkit/upstream-manifest.json`). Read it for structure and script: showreel structure, reference structures by use, length benchmarks, copy and pronunciation rules, script.json. `$S` is `toolkit/scripts` under the loaded skill directory. Commands here are upstream's; check the upstream command map in `toolkit/README.md` before running one. Content language follows `references/brief-and-locales.md`: Korean-first defaults apply only to Korean content, the craft bar applies to every locale; host install paths are placeholders here, upstream's default narration voice is named by role and chosen only through voice_policy, inline notes mark where this copy overrides an upstream default, and the provider scripts are opt-in with the user's own key.
 
 # Structure and script
 
@@ -222,7 +222,7 @@ If the codex CLI is available, have a different model read the narration script 
 codex exec --sandbox read-only --skip-git-repo-check --ephemeral -o <project>/research/narration_review.md - < <project>/research/narration_review_prompt.md
 ```
 
-> OMH note: `codex exec` draws on the user's own ChatGPT plan, and no price gives a call's cost. Run it only after `omh-spend-gate`'s card, which names the calls and what each sends, with a spend-only cap set in calls, and the person's typed yes to that card.
+> Note: `codex exec` draws on the user's own ChatGPT plan, and no price gives a call's cost. Name the call, how many runs it takes, and the expected cost, or say that the cost is unknown, and get a yes first.
 
 Criteria to put in the prompt (pass it on stdin; if you pass it as an argument, codex stalls waiting for input):
 

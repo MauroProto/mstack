@@ -3,11 +3,11 @@
 [![tests](https://github.com/MauroProto/mstack/actions/workflows/tests.yml/badge.svg)](https://github.com/MauroProto/mstack/actions/workflows/tests.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-mstack gives coding agents nine entry points to 67 modules and 116 guides. It works with Claude Code, Codex, Cursor, Droid, Gemini CLI, Antigravity and opencode.
+mstack gives coding agents nine entry points to 67 modules and 96 guides. It works with Claude Code, Codex, Cursor, Droid, Gemini CLI, Antigravity and opencode.
 
 Routine edits need only a check of the result. For harder tasks, each pack points to the file with the relevant check or tool. A request to improve something automatically uses [sharpen](skills/plan/modules/sharpen.md) and proceeds with the requested work. Questions and audits stay read-only.
 
-**In 0.5.0** the base rules live in one place. Six standalone modules now share their checks with related work. [Change impact](skills/mstack/modules/change-impact.md) covers code structure and cleanup. [Research](skills/mstack/modules/research.md) covers documentation. [Prototypes](skills/plan/modules/prototype.md) cover product choices, [handoffs](skills/plan/modules/handoff.md) include task splitting and [kickoff](skills/plan/modules/kickoff.md) includes new repositories.
+**In 0.6.0** the modules hold concrete values, tables and failure cases again, which 0.5.0 had cut too far. [Prose](skills/mstack/modules/prose.md) is a module of its own again. Twenty guides are out, because each one served a single product or repeated what agents already do. The `THIRD_PARTY.md` of each pack names them and where to get them. Security guides have corrected facts about XML parsers and safer examples for requests to a URL that a user supplies.
 
 ## Install
 
@@ -66,13 +66,13 @@ The base rules and pack selection live in [`skills/mstack/RULES.md`](skills/msta
 
 | Pack | When to use it | Modules + guides |
 |---|---|---:|
-| [`mstack`](skills/mstack/SKILL.md) | Debugging, regression tests, reviews, migrations, documentation and project verification | 29 |
+| [`mstack`](skills/mstack/SKILL.md) | Debugging, regression tests, reviews, migrations, documentation and project verification | 23 |
 | [`plan`](skills/plan/SKILL.md) | Open-ended requests, tickets, project setup, prototypes, handoffs and releases | 10 |
-| [`architect`](skills/architect/SKILL.md) | Interfaces, shared state, retries, databases, infrastructure and LLM evaluations | 29 |
-| [`security`](skills/security/SKILL.md) | Permissions, dependencies, data sharing, incidents and defensive review | 23 |
-| [`design`](skills/design/SKILL.md) | UI, accessibility, landing pages, reports, charts, slides and social cards | 52 |
-| [`motion`](skills/motion/SKILL.md) | Shot planning, device frames, video editing and rendering | 16 |
-| [`ml`](skills/ml/SKILL.md) | Statistics, data quality, training and model evaluation | 17 |
+| [`architect`](skills/architect/SKILL.md) | Interfaces, shared state, retries, databases, infrastructure and LLM evaluations | 26 |
+| [`security`](skills/security/SKILL.md) | Permissions, dependencies, data sharing, incidents and defensive review | 21 |
+| [`design`](skills/design/SKILL.md) | UI, accessibility, landing pages, reports, charts, slides and social cards | 47 |
+| [`motion`](skills/motion/SKILL.md) | Shot planning, device frames, video editing and rendering | 15 |
+| [`ml`](skills/ml/SKILL.md) | Statistics, data quality, training and model evaluation | 14 |
 | [`games`](skills/games/SKILL.md) | Simulation, replay, sprite sheets and playability | 3 |
 | [`learn`](skills/learn/SKILL.md) | Guided practice, courses and explanations on request | 4 |
 

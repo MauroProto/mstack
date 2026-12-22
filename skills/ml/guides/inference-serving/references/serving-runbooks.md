@@ -1,7 +1,7 @@
 # Serving Runbooks
 
-Engine choice, then deployment as an idempotent runbook. Every command here is
-prepared context: it counts only when its exit status and output are observed.
+Engine choice, then deployment as an idempotent runbook. A command counts
+only when its exit status and output are observed.
 
 ## Engine decision
 
@@ -85,6 +85,6 @@ request count, KV-cache usage) beat any wrapper's impression of them.
 
 ## Boundary
 
-An engine choice, runbook, or flag plan is prepared_not_observed; deployment
+A deployment
 exists only when the rollout/readiness commands are observed, and a healthy
 probe is not a benchmark, a capacity claim, review, CI, or merge evidence.

@@ -14,4 +14,4 @@ For a React component whose props were widened for stories, tests, or mocks, and
 Report the components you narrowed, the live calls that justify each change, the support code you updated, and the result of the type check.
 
 ---
-Adapted from `narrow-react-prop-types` (humanlayer/skills, MIT): the classification of props by their live calls, the order of the work, and the list of fallbacks, reworded and shortened. The limit to components the repo owns is added. See `../THIRD_PARTY.md`.
+Adapted from other projects. See `../THIRD_PARTY.md`.

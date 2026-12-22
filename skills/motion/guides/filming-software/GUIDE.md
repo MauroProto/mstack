@@ -9,9 +9,9 @@ A short film of the software: real pages on a real screen, a camera that moves l
 operator's, shots joined by hard cuts. Fast, confident, no decoration.
 
 Every frame must pass as a photo: build it with `photographing-software`
-([ui-skills.com/skills/ibelick/photographing-software](https://www.ui-skills.com/skills/ibelick/photographing-software))
+(`../photographing-software/GUIDE.md`)
 and device geometry from `device-frames`
-([ui-skills.com/skills/ibelick/device-frames](https://www.ui-skills.com/skills/ibelick/device-frames)).
+(`../device-frames/GUIDE.md`).
 This skill adds the story, the shots, the moves, the edit, the render and the checks.
 
 Use the project's tools. Check before assuming (`ffmpeg -encoders | grep libx264`, a

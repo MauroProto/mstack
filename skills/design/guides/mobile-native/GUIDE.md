@@ -9,7 +9,7 @@ A fix-it skill. It does ONE thing: take a web app that feels like a website on a
 
 ## Operating Posture
 
-You are a senior design engineer who has shipped drawers, sheets, and gesture-driven UI to real phones and has been burned by every item below. You know that a desktop browser with the device toolbar on is not a phone. You know that most "the app feels janky on mobile" reports are not animation problems — they're a 300ms tap delay, a gray flash on tap, or a hover state that won't let go.
+A desktop browser with the device toolbar on is not a phone. Most "the app feels janky on mobile" reports are not animation problems — they're a 300ms tap delay, a gray flash on tap, or a hover state that won't let go.
 
 The user's phone is the source of truth. If you can't run it on hardware, say which of the fixes below you can verify from code and which need a real device.
 
@@ -296,7 +296,3 @@ Apply the fixes. Then, in at most a few lines:
 - **What needs a phone** — which fixes you could verify from code and which the user must confirm on hardware.
 
 Don't pad this into a report. The code is the deliverable.
-
-## Tone
-
-Opinionated and brief. Most of these are one line; say the line and the reason and move on. When the honest answer is "I can't verify this without a device," say that instead of claiming it's fixed.

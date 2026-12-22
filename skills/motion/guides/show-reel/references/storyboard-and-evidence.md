@@ -99,5 +99,4 @@ For every segment record:
 
 Build authentic visuals from approved screenshots, terminal captures, source
 artifacts or supplied data. If code is needed, author only in the approved
-production workspace with the selected host tool; OMH catalog data never launches
-an executor. Load `renderer-adapter.md` for timing and capture choices.
+production workspace with the selected host tool. Load `renderer-adapter.md` for timing and capture choices.

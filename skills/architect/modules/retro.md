@@ -23,4 +23,4 @@ Two rules:
 Present the candidates in order of what they cost during the session. For each: the evidence, the change, and where it would live.
 
 ---
-Adapted from `retro` (mattpocock/skills, MIT). The call to another skill and the split between an implementing agent and a reviewing agent are removed. The row on a stuck run is adapted from `omh-agent-debug` (rlaope/oh-my-hermes, MIT). See `../THIRD_PARTY.md`.
+Adapted from other projects. See `../THIRD_PARTY.md`.

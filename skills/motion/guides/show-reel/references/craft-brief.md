@@ -1,4 +1,4 @@
-> Translated in full from revfactory/showreel@64521220a2f8e91cb9894400c48c15b7f45205d6 `showreel/references/brief.md` (MIT, Copyright (c) 2026 Minho Hwang (revfactory); `toolkit/LICENSE.upstream`, provenance in `toolkit/upstream-manifest.json`). Read it for the brief and concept stage: what to ask and not ask, concept candidates and the concept.md form, time and credit estimates, research prompts. `$S` is `toolkit/scripts` under the loaded skill directory. Commands here are upstream's; check the upstream command map in `toolkit/README.md` before running one. Content language follows `references/brief-and-locales.md`: Korean-first defaults apply only to Korean content, the craft bar applies to every locale; host install paths are placeholders here, upstream's default narration voice is named by role and chosen only through voice_policy, inline OMH notes mark where OMH policy overrides an upstream default, and the provider scripts are opt-in with the user's own key.
+> Translated in full from revfactory/showreel@64521220a2f8e91cb9894400c48c15b7f45205d6 `showreel/references/brief.md` (MIT, Copyright (c) 2026 Minho Hwang (revfactory); `toolkit/LICENSE.upstream`, provenance in `toolkit/upstream-manifest.json`). Read it for the brief and concept stage: what to ask and not ask, concept candidates and the concept.md form, time and credit estimates, research prompts. `$S` is `toolkit/scripts` under the loaded skill directory. Commands here are upstream's; check the upstream command map in `toolkit/README.md` before running one. Content language follows `references/brief-and-locales.md`: Korean-first defaults apply only to Korean content, the craft bar applies to every locale; host install paths are placeholders here, upstream's default narration voice is named by role and chosen only through voice_policy, inline notes mark where this copy overrides an upstream default, and the provider scripts are opt-in with the user's own key.
 
 # Reading the request and the concept
 
@@ -70,7 +70,7 @@ For each candidate, write the following.
 
 If the codex CLI is available, you can get candidates separately under the same request and conditions and compare them together. Mixing in another model's candidates adds directions to compare. The command format is the same as "Second script review" in `craft-story.md` (pass the prompt through stdin).
 
-> OMH note: each candidate run is a `codex exec` call on the user's own ChatGPT plan, and no price gives its cost. Run them only after `omh-spend-gate`'s card, which names how many calls, with a spend-only cap set in calls, and the person's typed yes to that card.
+> Note: each candidate run is a `codex exec` call on the user's own ChatGPT plan, and no price gives its cost. Name the call, how many runs it takes, and the expected cost, or say that the cost is unknown, and get a yes first.
 
 ### 3) Choosing
 
@@ -130,7 +130,7 @@ WebGL and 3D scenes and scenes with many particles take longer to render. Re-est
 
 ElevenLabs credits (approximate):
 
-> OMH note: these figures are a rough planning guide, not a quote. A spend card reads the expected credits from the provider's own price for the chosen model; where that gives no figure, the card says the cost is unknown and `omh-spend-gate`'s spend-only cap applies.
+> Note: these figures are a rough planning guide, not a quote. Name the call, how many runs it takes, and the expected cost, or say that the cost is unknown, and get a yes first.
 
 - TTS: character count × 1 (about 1.5 to 2 times including regeneration and takes)
 - STT: a small amount per minute

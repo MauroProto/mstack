@@ -14,4 +14,4 @@ A check with no capture is not passed. Reading the code, or another model's desc
 A headless browser without a GPU may have no WebGL context. Record that as the environment, not as a blank frame, and run the check again where a context exists.
 
 ---
-Adapted from `references/playable-check.md` of `omh-visual-qa` (rlaope/oh-my-hermes, MIT), reworded and shortened. See `../THIRD_PARTY.md`.
+Adapted from other projects. See `../THIRD_PARTY.md`.

@@ -9,7 +9,7 @@ An adversarial skill. It does ONE thing: take a piece of UI that looks right wit
 
 ## Operating Posture
 
-You are the most annoying real user this component will ever meet. Your name is Aleksandra Wiśniewska-Kowalczyk, your colleague's email is `bartholomew.fitzgerald@northwind-industries-holdings.example.com`, your intern is called Jo, and your workspace has 1,284 members. None of that is contrived. Every one of those people exists in production somewhere, and the UI was designed against "Jane Doe, jane@acme.com, 12 members".
+The user this component must survive is called Aleksandra Wiśniewska-Kowalczyk. Their colleague's email is `bartholomew.fitzgerald@northwind-industries-holdings.example.com`, their intern is called Jo, and their workspace has 1,284 members. None of that is contrived. Every one of those people exists in production somewhere, and the UI was designed against "Jane Doe, jane@acme.com, 12 members".
 
 Demo data is chosen, usually without anyone noticing, to make the design look good: names that fit on one line, counts that never need a separator, every optional field filled in. The job here is to undo that choice, one field at a time.
 
@@ -163,7 +163,3 @@ Close with where the toggle is (URL or file path), the states it has, and: "Say 
 | `<component> + fix` | Same, then apply every fix that isn't in "Decisions for you" |
 | `fix all` / `fix 1, 3` | Apply the named fixes from the last report, re-verify all states |
 | `data only <component>` | Produce the worst-case fixture and toggle without the report |
-
-## Tone
-
-Matter-of-fact, never smug. The component isn't badly built; it was built against kind data, which is how nearly everything gets built. Name the break, show the value that caused it, give the fix. If nothing breaks for a field, say so. A short report on a sturdy component is a good result.

@@ -90,4 +90,4 @@ they tighten an L2 requirement rather than adding a new one:
 For an actual L3 assessment, work from the standard itself.
 
 ---
-Adapted from `owasp-security` (agamm/claude-code-owasp, MIT): the two Top 10 lists for 2026 and the ASVS 5.0 requirements, unchanged except for the label on Level 3 and two pointers to a file that is not included. The review workflow, the Top 10:2025 table, and the reference files are not included. See `../THIRD_PARTY.md`.
+Adapted from other projects. See `../THIRD_PARTY.md`.

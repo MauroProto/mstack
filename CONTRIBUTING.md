@@ -23,7 +23,7 @@ Compare the same task with and without the guide. Check whether the agent actual
 
 ## Changing a module
 
-Modules are in `skills/<skill>/modules/`. Keep the last line: it starts with "Adapted from" and names the source, or with "Written for mstack". When a module takes text from a new source, add a row to `THIRD_PARTY.md` and the license text to `licenses/`.
+Modules are in `skills/<skill>/modules/`. Keep the last line short, because it is read with the module every time: "Adapted from other projects", "Adapted from Apache-2.0 sources and modified", or "Written for mstack". When a module takes text from a new source, add a row to `THIRD_PARTY.md` that names it and says what changed, and the license text to `licenses/`.
 
 ## Changing a copied guide
 

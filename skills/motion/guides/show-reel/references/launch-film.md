@@ -85,5 +85,4 @@ profile, passing the breath and the end card through `--holds` and
 
 Method notes informed by a public frame-by-frame study of a 99 s product launch
 film (DeepSeek Harness Creator Mode, https://x.com/DeepSeekHarness/status/2117256196227019194,
-measured 2026-11-03: 27 detected cuts, 8 acts, about -16 LUFS integrated). OMH
-wording; no footage, copy or assets were taken.
+measured 2026-11-03: 27 detected cuts, 8 acts, about -16 LUFS integrated). No footage, copy or assets were taken.

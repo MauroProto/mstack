@@ -7,4 +7,4 @@ For requested changes, act on reasonable reversible assumptions and verify the r
 Example: for slow search, check when results first appear and whether thumbnails delay them. Verify the improvement with slow images.
 
 ---
-Adapted from `sharpen` and `reframe` (pstack, MIT). See `../THIRD_PARTY.md`.
+Adapted from other projects. See `../THIRD_PARTY.md`.

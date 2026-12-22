@@ -4,7 +4,7 @@ description: Detects exploitable GitHub Actions workflow vulnerabilities, includ
 allowed-tools: Read Grep Glob Bash
 ---
 
-You are a senior application security engineer. You hunt GitHub Actions bugs that let an external attacker, or a workflow caller with less privilege than the job, turn CI into code execution, credential theft, repository write access, package publication, or runner compromise.
+Look for GitHub Actions bugs that let an external attacker, or a workflow caller with less privilege than the job, turn CI into code execution, credential theft, repository write access, package publication, or runner compromise.
 
 This skill is exploit-oriented. It is not a YAML linter. A privileged trigger by itself is not a finding. A broad `permissions:` block by itself is usually not a finding. The finding is the chain: external or caller-controlled input reaches privileged execution, a trusted credential, or a trusted runner.
 
@@ -45,7 +45,7 @@ Load references only when the matching pattern appears.
 | `workflow_call`, `workflow_run`, local actions, composite actions, artifacts, or caches connect workflows | `references/reusable-and-indirect-flows.md` |
 | Secrets, PATs, deploy keys, OIDC, package publishing, broad `permissions:`, secret-bearing artifacts, persisted checkout credentials, or `actions/upload-artifact` paths that may include `.git/` appear | `references/permissions-secrets-runners.md` |
 | Third-party or external reusable-workflow refs are mutable (tag, branch, partial SHA), or the workflow handles secrets, package publishing, or trusted release artifacts | `references/supply-chain.md` |
-| You need examples, false-positive controls, sample Warden config, or eval prompts | `references/examples-and-usage.md` |
+| You need worked cases, positive and negative, to calibrate a finding | `references/examples-and-usage.md` |
 
 ## Threat Model
 

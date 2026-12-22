@@ -7,7 +7,7 @@ description: >-
   methods, resolving failed initial evaluation or model/data shape errors,
   generating predictions, or testing model code with simulated data and
   simulation-based calibration (SBC). Covers PyMC 6+, PyTensor 3+ and ArviZ
-  1.0 DataTree workflows. For pymc-extras extensions, use pymc-extras.
+  1.0 DataTree workflows.
 ---
 
 # PyMC modeling
@@ -21,26 +21,7 @@ Current modeling guidance uses PyMC 6, PyTensor 3 and the ArviZ DataTree API. Ch
 References retain explicitly named older-release cautions where they help existing projects.
 Check each reference's version scope before you use an older environment.
 
-For `pymc-extras` tasks (marginalization, Pathfinder/Laplace/DADVI/INLA,
-state-space/ETS models, `Prior`/`ModelBuilder`, or specialized distributions),
-use the dedicated `pymc-extras` skill when installed.
-
-## Choose the primary task
-
-- Construct, fit or initialize a model: use `pymc-modeling`.
-- Use `pymc-extras` distributions, marginalization, state-space models or model
-  factories: use `pymc-extras` when available.
-- Elicit prior assumptions or check prior-predictive plausibility: use
-  `prior-elicitation` when available.
-- Diagnose an existing completed fit or evaluate its predictions: use
-  `arviz-diagnostics` when available.
-- Repair symbolic computation, broadcasting, gradients or compilation: use
-  `pytensor-workflows` when available.
-- Track experiments, preserve MLflow artifacts or restore a logged MMM model: use
-  `pymc-mlflow` when available.
-
-Multipart requests can use more than one skill. The references below support
-modeling when specialist skills are not installed.
+`pymc-extras` (marginalization, Pathfinder, INLA, state-space models, `ModelBuilder`) is not covered here: read its own documentation.
 
 ## Workflow
 

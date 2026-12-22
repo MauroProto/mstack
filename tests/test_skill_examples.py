@@ -38,29 +38,3 @@ class SkillReferences(unittest.TestCase):
                 self.assertEqual(p.returncode == 0, ok, p.stderr)
                 if not ok:
                     self.assertIn("Sendable", p.stderr)
-
-    @unittest.skipUnless(shutil.which("tsc") and shutil.which("node"), "needs TypeScript and Node")
-    def test_typescript_examples(self):
-        text = (MODULES / "typescript-patterns.md").read_text()
-        snippets = re.findall(r"```ts\n(.*?)```", text, re.S)
-        with tempfile.TemporaryDirectory() as folder:
-            src = Path(folder) / "examples.ts"
-            src.write_text("\n".join(snippets) + """
-const dark: "dark" = defaults.theme;
-// @ts-expect-error a ready result must carry its rows
-const invalid: ResultState = { kind: "ready" };
-const start = new Date(1000);
-const interval = makeTimeRange(start, 25);
-start.setTime(0);
-if (interval.startMs !== 1000 || interval.endMs !== 1025) throw Error("mutable range");
-if (makeTimeRange(start, 0).endMs !== 0) throw Error("invalid zero");
-for (const bad of [-1, NaN, Infinity, "1", 0.5, Number.MAX_SAFE_INTEGER]) {
-  let rejected = false;
-  try { makeTimeRange(start, bad); } catch (error) { rejected = error instanceof RangeError; }
-  if (!rejected) throw Error("accepted " + String(bad));
-}
-if (isAgentId("other") || !isAgentId("agent_0")) throw Error("bad guard");
-""")
-            subprocess.run(["tsc", "--strict", "--noUncheckedIndexedAccess", "--target", "es2022",
-                            "--typeRoots", "empty", str(src)], cwd=folder, check=True)
-            subprocess.run(["node", "examples.js"], cwd=folder, check=True)

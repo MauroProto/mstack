@@ -1,10 +1,32 @@
 # Split or resume work
 
-**For a plan**, keep one deliverable unless independent release, ownership or rollback calls for a split. Give each piece a user-visible outcome, dependencies, an owner and a check with its expected result. Agree on shared contracts first. Assign each shared file one writer or order the edits. Finish with an integration check covering the original behavior and the new path. Pilot a risky bulk change on representative data.
+## Split
 
-**For a handoff**, include the goal, mode (investigate or implement), authorization limits, revision and local changes, accepted decisions, completed work, checks and gaps. Give the next action and any dependency outputs. Use project-relative paths and stable links. Omit secrets and personal data.
+One deliverable in one pull request is the default. Split only for a reason you can name: the pieces ship or roll back apart, one must be deployed before the next starts, a mechanical change would bury the rest of the diff, or the whole does not fit one review.
 
-**On resumption**, compare live state with that snapshot. Revisit only affected assumptions. Keep a plan in the reply unless asked to create files, delegate work or open issues.
+- Each task cuts a narrow, complete path through every layer it needs, and can be shown on its own. It is not one layer of a larger change. A rename across the repo is the exception: its own task, with a script.
+- Give each one the outcome for the user, acceptance criteria, a command with its expected result, and what blocks it. Leave out file paths and code, which go stale.
+- Two tasks that run together never write the same file. The last one depends on all the others and runs the real checks.
+- Map every difference between today and the goal to a task and a check. One with neither is a gap, or a non-goal the user chose.
+- Add at most five inputs or failures that the requirements imply and no planned test covers.
+- When a problem shows only on the full run, pilot on a small part that includes the hard cases.
+
+## Hand off
+
+The reader starts with nothing but this text.
+
+- **Mode.** Investigate, discuss or keep executing. A handoff must not turn work in progress back into a proposal.
+- **State.** The exact revision, uncommitted changes, what is done and what is left.
+- **Evidence.** What was verified, with the command and its result, and what was not.
+- **Decisions already accepted,** constraints and the condition that means done.
+- **Authority.** What the user allowed and where it ends. A handoff never adds permission.
+- **First action.**
+
+Use anchors that work on another machine: repo, branch, URL, public symbol, exact error text. Leave out absolute paths, secrets and personal data. Give it in the reply unless the user wants a file.
+
+## Resume
+
+The snapshot is already old. Compare its revision with the live state and reread the files the plan touches. Stop and report when a step's check fails twice, when the code no longer matches the plan, or when the next step reaches outside it.
 
 ---
-Adapted from handoff (mattpocock/skills and openclaw/agent-skills), to-tickets, ce-plan, improve, and oh-my-hermes planning modules (MIT), plus Factory's migration pilot with permission. Shortened for mstack 0.5.0. See `../THIRD_PARTY.md`.
+Adapted from other projects. See `../THIRD_PARTY.md`.

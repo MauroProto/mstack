@@ -41,4 +41,4 @@ When the owner is there, ask in this order, one question at a time, and ground e
 Review the model when permissions, boundaries, or the deployment change.
 
 ---
-Adapted from `threat-model` and its reference, and the policy sections of `define-security-policy` (openai/codex-security, Apache-2.0), and from `threat-model` (anthropics/defending-code-reference-harness, Apache-2.0): the litmus test and the four questions, which are Shostack's. Shortened and reworded; the caches, schemas, scan artifacts, and reviewers are removed, and the destination file is changed. The state of each control and its test are adapted from `references/threat-model-method.md` of `omh-application-threat-model` (rlaope/oh-my-hermes, MIT). See `../THIRD_PARTY.md`.
+Adapted from Apache-2.0 sources and modified. See `../THIRD_PARTY.md`.

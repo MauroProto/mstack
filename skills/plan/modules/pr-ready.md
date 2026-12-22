@@ -23,4 +23,4 @@ Watching a PR does not authorize merging it. Push, resolve threads, and request 
 Report: the head SHA, the state of each required check on that SHA, the threads still open, and what you changed.
 
 ---
-Adapted from `pr-ready` (OutThisLife/brooklyn-skills, MIT), cut down to the general rules. The rules for fixing a PR are adapted, with permission, from the `fix-pull-request` skill of Factory's Droid CLI. See `../THIRD_PARTY.md`.
+Adapted from other projects. See `../THIRD_PARTY.md`.

@@ -9,4 +9,4 @@ For explaining a paper the user brings: a PDF, a link, or pasted text. The goal 
 5. **Say what you did not check**: figures you could not read, citations, proofs, results nobody reproduced. Explaining a claim is not confirming it. When the user wants a proof checked or code reproduced, that is a separate task.
 
 ---
-Adapted from `omh-paper-learning` (rlaope/oh-my-hermes, MIT): the level asked first, the state of the source, the section ledger, and what was not checked, reworded. See `../THIRD_PARTY.md`.
+Adapted from other projects. See `../THIRD_PARTY.md`.

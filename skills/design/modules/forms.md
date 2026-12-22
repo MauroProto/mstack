@@ -1,16 +1,32 @@
 # Forms and dialogs
 
-**Inputs.** Give every control a persistent, visible label. Link help and errors with `aria-describedby`. Show errors after interaction, set `aria-invalid` with the message and clear it as soon as the value is valid.
+## Fields
 
-**Submit.** Guard in the form submit handler so Enter and clicks share one pending state. Keep focus and convey busy status. Reuse a stable key for retries when the API supports idempotency. Preserve the API contract.
+- A visible label tied in markup. A placeholder is an example, not the label. Help and errors are linked with `aria-describedby`. A format hint sits above the field, where the autofill list cannot cover it.
+- Personal data declares `autocomplete` (`email`, `tel`, `street-address`, `one-time-code`, `current-password`, `new-password`) with the matching `type` or `inputmode`.
+- Validate on blur or submit, not on each keystroke: three digits of a five-digit postcode are unfinished, not wrong. CSS `:user-invalid` has this timing. Once an error shows, check on every input so that it clears at once. Set `aria-invalid` when the error appears, not before.
 
-Check both network failures and HTTP status. Preserve input on failure. Map server errors to fields and unmatched issues to an accessible summary. Announce once, focus the first invalid field or summary, and allow a retry. Explain conflicts before overwriting anything.
+## Submit
 
-**Composers.** Prefer native single-line behavior. For multiline Enter-to-send, return on `event.isComposing || event.keyCode === 229` before handling modifiers. Some keyboards report 229 even when the composition flag is false. Let the user finish that word without sending it. Support Shift+Enter and a visible submit button. Verify with an actual input method when available.
+- Guard in the form's `submit` handler, not on the button's click: Enter submits without the button. While pending, return early.
+- The pending button uses `aria-disabled`, not `disabled`, so that focus does not fall to the page.
+- When the endpoint is not idempotent, send a key made once per user intent and reuse it on retry.
+- Check both network failures and the HTTP status. A failed submit keeps everything the user typed.
+- Map each server error to its field. One with no matching field goes to a summary for the form.
+- Announce once. Either focus the first invalid field and put a short count in a live region that was already on the page, or focus the summary. Focusing an element and announcing the same text reads it twice.
+- A conflict is its own state: someone else changed the record. Keep the user's edit and offer to reload or overwrite.
 
-**Dialogs.** Use native semantics where supported. Set initial focus, respect Escape, protect unsaved edits and restore focus on close. Name destructive actions explicitly.
+## Enter to send
 
-Test keyboard and pointer submission, repeated actions, failure recovery and narrow screens. Check browser support against project targets.
+Korean, Japanese and Chinese are typed through an input method, and Enter confirms the word being composed. In a multiline field, return on `event.isComposing || event.keyCode === 229` before any Enter branch, reading the native event. Some keyboards report 229 when the composition flag is false. A single-line input in a `<form>` needs no handler. Shift+Enter inserts a newline and a visible send button remains.
+
+## Dialogs
+
+- `<dialog>` with `showModal()`, or `popover` for a non-modal overlay, before a focus trap built by hand.
+- Focus moves to the first field and returns to the control that opened it. Escape runs the same unsaved-edits check as the close button.
+- A destructive confirmation names its action, "Delete project", never "OK".
+
+Check `:user-invalid`, `popover` and `closedby` against the browsers the project supports. Test by keyboard, with a double submit, a failed request and a narrow screen.
 
 ---
-Adapted from omh-frontend forms and input (rlaope/oh-my-hermes, MIT). Shortened for mstack 0.5.0. See `../THIRD_PARTY.md`.
+Adapted from other projects. See `../THIRD_PARTY.md`.

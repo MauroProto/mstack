@@ -169,9 +169,9 @@ catch (err) {
 
 `paymentDetails` likely includes card numbers or at least tokens. Scrub before logging.
 
-### Sentry-specific (ironic)
+### Error reporters
 
-When the application uses Sentry for error reporting, PII filtering is Sentry's config responsibility. Still, sending a request body directly through `capture_exception(context={"body": body})` leaks the body to Sentry. Use breadcrumb scrubbing or explicit field allowlists.
+Sending a request body through a call such as `capture_exception(context={"body": body})` leaks the body to the error reporter, whatever its own PII filter does. Use breadcrumb scrubbing or explicit field allowlists.
 
 ## Exports
 

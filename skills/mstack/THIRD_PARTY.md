@@ -1,6 +1,6 @@
 # Third-party sources
 
-In 0.5.0, code shape and cleanup checks moved into change impact. Documentation checks moved into research. The table records the original adaptations and their current files. The shorter modules retain selected checks. Source versions and licenses are unchanged.
+In 0.5.0, code shape and cleanup checks moved into change impact. The table records each adaptation and the file it lives in now. The modules keep a selection, so a row can name more than the file still holds. Source versions and licenses are unchanged.
 
 The files in this skill adapt text and code from the projects below. Each row gives the commit that was read, the date of that commit, the license, and the date of the review. The license texts are in `licenses/`.
 
@@ -40,11 +40,11 @@ All sources were reviewed on 2026-11-29. The three rows dated by a review of 202
 | `modules/research.md` | `research`, [OutThisLife/brooklyn-skills](https://github.com/OutThisLife/brooklyn-skills) | `99fc2b78d9aa`, 2026-11-19 | MIT | The depth table, the order of sources, and the evidence grades. The subagents, the pointers to other skills, and the order to write documents are removed. |
 | `modules/research.md` | `why`, pstack | version 0.15.48 | MIT | Answering from the record. |
 | `modules/research.md` | `technical-writer`, [vercel-labs/deepsec](https://github.com/vercel-labs/deepsec) | `9a75311a4e8b`, 2026-11-27 | Apache-2.0 | The check of the export, the implementation, and the published version, reworded. |
-| `modules/research.md` | `unslop`, `technical-writing`, pstack | version 0.15.48 | MIT | The writing rules and the pattern list, regrouped. The ban on technical terms and the one-hedge rule are replaced. |
-| `modules/research.md` | `no-tropes`, OutThisLife/brooklyn-skills | `99fc2b78d9aa`, 2026-11-19 | MIT | The tropes that `unslop` did not list, shortened. |
-| `scripts/invisible_chars.py`, `modules/research.md` | `clean-user-facing-text`, [guillaumemeyer/watermarks-remover](https://github.com/guillaumemeyer/watermarks-remover) | `5a62be6338d2`, 2026-11-01 | MIT | The character lists and the keep-in-context rules, rewritten as a smaller script. The stylometry rewrite is not included. |
+| `modules/prose.md` | `unslop`, `technical-writing`, pstack | version 0.15.48 | MIT | The writing rules and the pattern list, regrouped. The ban on technical terms and the one-hedge rule are replaced. |
+| `modules/prose.md` | `no-tropes`, OutThisLife/brooklyn-skills | `99fc2b78d9aa`, 2026-11-19 | MIT | The tropes that `unslop` did not list, shortened. |
+| `scripts/invisible_chars.py`, `modules/prose.md` | `clean-user-facing-text`, [guillaumemeyer/watermarks-remover](https://github.com/guillaumemeyer/watermarks-remover) | `5a62be6338d2`, 2026-11-01 | MIT | The character lists and the keep-in-context rules, rewritten as a smaller script. The stylometry rewrite is not included. |
 | `modules/context-audit.md` | `context-audit`, [garrytan/gbrain](https://github.com/garrytan/gbrain) | `460d19bea4e9`, 2026-11-28 | MIT | The inventory, the six dimensions, the risk classes, and the report shape, shortened. The `gbrain` commands and the paid judge are removed. |
-| `modules/typescript.md`, `modules/typescript-patterns.md` | `typescript-best-practices`, pstack | version 0.15.48 | MIT | Boundary validation, state and contract checks, with project-specific style choices and runnable examples. |
+| `modules/typescript.md` | `typescript-best-practices`, pstack | version 0.15.48 | MIT | Boundary validation, state and contract checks, reworded. The list of places where the types lie is new. |
 | `modules/swift.md` | `write-swift`, [emilkowalski/skills](https://github.com/emilkowalski/skills) | `64eb3deb9a5f`, 2026-11-15 | MIT | Short index and eight topic files under `references/swift/`. The fixed opening reply and duplicated summary are removed. Public Sendable inference is corrected. |
 | `modules/debugging.md` | `omh-app-debugging`, `omh-build-failure-triage`, [rlaope/oh-my-hermes](https://github.com/rlaope/oh-my-hermes) | `62f7cbd3eda8`, 2026-12-04 | MIT | The axes of hypotheses, timing faults and stale code, the limits of a clean run for a flaky bug, and the origin of a CI failure at the merge base, reworded. The records and handoffs are not included. |
 | `modules/closing.md` | `omh-failure-signal-audit`, `omh-verification-gate`, `omh-code-review`, `omh-codebase-onboarding`, `ulw-qa`, [rlaope/oh-my-hermes](https://github.com/rlaope/oh-my-hermes) | `62f7cbd3eda8`, 2026-12-04 | MIT | The kinds of fallback, the declared generated files, the requirement map, the drop rule, the verification-gap question, the order of the commands to trust, and the cleanup after probes, reworded and shortened. The records, verdicts, and handoffs are not included. |
@@ -54,7 +54,7 @@ All sources were reviewed on 2026-11-29. The three rows dated by a review of 202
 | `modules/measuring.md` | `omh-repro-audit`, `omh-skill-eval`, [rlaope/oh-my-hermes](https://github.com/rlaope/oh-my-hermes) | `62f7cbd3eda8`, 2026-12-04 | MIT | Matching a published number before comparing, from `omh-repro-audit`, and the with-and-without measurement of a skill, from `references/with-without-eval.md`, reworded. The CLI checks are not included. |
 | `modules/context-audit.md` | `omh-agent-instructions`, `omh-context-budget-review`, [rlaope/oh-my-hermes](https://github.com/rlaope/oh-my-hermes) | `62f7cbd3eda8`, 2026-12-04 | MIT | Section 5, from `references/instruction-file-method.md` of `omh-agent-instructions`: which file each tool reads, the marked region, the order of sections, and what never goes in. The note on the prompt cache, from `references/cache-placement.md` of `omh-context-budget-review`. Both reworded; the parts about Hermes are not included. |
 | `modules/outage.md` | `omh-live-incident-response`, [rlaope/oh-my-hermes](https://github.com/rlaope/oh-my-hermes) | `62f7cbd3eda8`, 2026-12-04 | MIT | From `references/incident-command-method.md`: the severity ladder, the timeline that only grows, mitigation before diagnosis with the revert first and the migration exception, and recovery on a named signal, reworded and shortened. The roles and the communication ledger are not included. |
-| `modules/research.md` | `omh-commit-pr-authoring`, [rlaope/oh-my-hermes](https://github.com/rlaope/oh-my-hermes) | `62f7cbd3eda8`, 2026-12-04 | MIT | Reading the recent log before a commit message, from `references/commit-and-pr-conventions.md`, reworded. |
+| `modules/prose.md` | `omh-commit-pr-authoring`, [rlaope/oh-my-hermes](https://github.com/rlaope/oh-my-hermes) | `62f7cbd3eda8`, 2026-12-04 | MIT | Reading the recent log before a commit message, from `references/commit-and-pr-conventions.md`, reworded. |
 
 The pstack copy that was read is the installed plugin at version 0.15.48, which does not record its commit. The superpowers copy is the installed plugin at version 5.1.0.
 
@@ -79,7 +79,7 @@ The pstack copy that was read is the installed plugin at version 0.15.48, which 
 - vercel-labs/deepsec: Copyright 2026 Vercel, Inc. and contributors. `licenses/Apache-2.0-vercel-labs-deepsec.txt`, `licenses/NOTICE-vercel-labs-deepsec.txt`
 - rlaope/oh-my-hermes: Copyright (c) 2026 oh-my-hermes contributors. `licenses/MIT-rlaope-oh-my-hermes.txt`
 
-The files adapted from Apache-2.0 sources are modified. The last line of each of those files says what changed.
+The files adapted from Apache-2.0 sources are modified. The last line of each of those files says so, and the table says what changed.
 
 ## Used with permission
 
@@ -91,3 +91,7 @@ The skills built into Factory's Droid CLI carry no public license. Factory gave 
 ## Not copied
 
 `property-based-testing` and `modern-python` from [trailofbits/skills](https://github.com/trailofbits/skills) are licensed CC BY-SA 4.0. mstack names them and copies nothing from them.
+
+## Removed from the pack
+
+Taken out on 2026-12-22. Each one serves a single product, or its maker keeps it as a plugin. Install it from its source: `agent-desktop` ([vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop)), `agent-desktop-macos` ([vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop)), `obsidian-headless` ([obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills)), `knap` ([obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills)), `pdfx` ([solisoft/pdfx-skills](https://github.com/solisoft/pdfx-skills)), `defuddle` ([obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills)).

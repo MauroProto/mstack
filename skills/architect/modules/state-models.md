@@ -34,4 +34,4 @@ A Mermaid `stateDiagram-v2`, in the reader's words, with the breaking states mar
 A model can be wrong. Replay each bug path against the real code, as a test or a live reproduction, one step per action. If the bug does not occur, assume the model is wrong until you show otherwise.
 
 ---
-Adapted from `statechart` (pstack, MIT): the rules for the spec, the chart, and the hand-off, shortened. Its command, which installs TLC and Java on first run, and its renderer are not included; the exploration by hand is new. See `../THIRD_PARTY.md`.
+Adapted from other projects. See `../THIRD_PARTY.md`.

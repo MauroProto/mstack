@@ -84,20 +84,7 @@ See `references/extensions/csp-sandbox.md` for full details.
 Without it, `tab.url` silently returns `undefined` — no error thrown. See
 `references/extensions/permissions.md`.
 
-#### 5. Always use async/await — never `.then()` chains
-
-```js
-// ❌ BAD
-chrome.tabs.query({active: true, currentWindow: true}).then(tabs => {
-  chrome.scripting.executeScript({target: {tabId: tabs[0].id}, files: ['content.js']}).then(() => {});
-});
-
-// ✅ GOOD
-const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['content.js'] });
-```
-
-For `runtime.onMessage` listeners that do async work:
+#### 5. Return `true` from an `onMessage` listener that answers later
 
 ```js
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
@@ -170,7 +157,7 @@ const params = await LanguageModel.params();
 // { defaultTopK: 3, maxTopK: 128, defaultTemperature: 1, maxTemperature: 2 }
 ```
 
-For general Prompt API patterns (availability checks, session creation, streaming), use the `modern-web-guidance` skill. See `references/extensions/prompt-api.md` for the extension-specific wiring example.
+For general Prompt API patterns (availability checks, session creation, streaming), see `../modern-web-guidance/GUIDE.md`. See `references/extensions/prompt-api.md` for the extension-specific wiring example.
 
 #### 11. `chrome.action` API requires `action` in manifest
 
@@ -385,25 +372,14 @@ readiness for a Chrome extension project.
 
 ### Core Workflow
 
-Every time you touch a Chrome extension project in a way that affects its store presence,
-update (or create) `CHROMEWEBSTORE.md` in the project root. The file tracks everything the
+When the user publishes the extension or asks for its store listing, create or update
+`CHROMEWEBSTORE.md` in the project root. The file tracks everything the
 developer needs to fill out in the Chrome Developer Dashboard, so they can copy-paste from
 a single doc instead of scrambling at publish time.
 
-#### When to create CHROMEWEBSTORE.md
-
-Create it the moment any of these happen:
-- The user says they want to publish an extension
-- The user asks to "prepare for the store" or "get ready to publish"
-- You're building a new extension that will clearly end up on the store
-- The user asks about store listing requirements
-
-Use the template in `references/webstore/chromewebstore-template.md` as your starting point. Read it
-before generating the file.
-
 #### When to update CHROMEWEBSTORE.md
 
-Update it whenever:
+If the project already has the file, update it on:
 - **User-facing changes**: Bump the "Last Updated" date, update the feature list in
   descriptions, and add an entry to Version History
 - **manifest.json changes**: If permissions, host_permissions, or content_scripts changed,
@@ -495,36 +471,5 @@ For detailed API patterns and publishing guidance, read the relevant file BEFORE
 | Pre-publish review checklist | `references/webstore/review-checklist.md` |
 | Store listing tips & rejections | `references/webstore/store-listing.md` |
 
-## Output Checklist
-
-Verify EVERY item before delivering:
-
-- [ ] `manifest_version: 3` — no V2 APIs anywhere
-- [ ] All icon files referenced in manifest exist as real files with correct dimensions — or icons are omitted
-- [ ] Side panel has an explicit open trigger (not just a manifest declaration)
-- [ ] Code execution uses sandbox/blob/srcdoc — no `eval()` in extension pages
-- [ ] `tabs` permission declared if `tab.url` or `tab.title` is accessed
-- [ ] All code uses `async`/`await` — no `.then()` chains
-- [ ] Content scripts batch DOM updates with `requestAnimationFrame`
-- [ ] Service worker stores NO state in global variables — uses `chrome.storage`
-- [ ] No inline scripts or event handlers in HTML
-- [ ] Context menu actions show user confirmation
-- [ ] `"action": {}` (or more) present in manifest if using `chrome.action.*` APIs
-- [ ] If reading/scripting tabs from a side panel: use `tabs` + `host_permissions` (NOT `activeTab`)
-- [ ] DevTools panel paths in `chrome.devtools.panels.create()` are relative to extension root
-- [ ] Offscreen documents use ONLY `chrome.runtime` messaging — no `chrome.downloads`, `chrome.action`, etc.
-- [ ] All image refs in `chrome.notifications`, `chrome.action.setIcon`, etc. point to real files (or use data URLs)
-- [ ] Tab/desktop capture uses state locking to prevent double-start errors
-- [ ] `chrome.desktopCapture.chooseDesktopMedia` passes `targetTab` with `tabs` permission
-- [ ] `chrome.windows` calls use `getAll`/`getLastFocused`/`getCurrent` — NOT `.query()` (it doesn't exist)
-- [ ] `chrome.permissions.request()` in a service worker `onMessage` listener is called with no `await` before it (gesture is lost after the first async gap)
-- [ ] `chrome.userScripts` availability checked before use (API throws if user hasn't enabled it)
-- [ ] User script configs persisted in `chrome.storage` and restored on `runtime.onInstalled` `"update"` reason
-- [ ] `configureWorld({ messaging: true })` called before user scripts send messages; listening on `onUserScriptMessage` not `onMessage`
-- [ ] `ScriptSource` entries each have exactly one of `code` or `file` (not both, not neither)
-- [ ] User script `id` values do not start with underscore
-- [ ] `sidePanel.setPanelBehavior` uses `openPanelOnActionClick` — NOT `openPanelOnActionIconClick`
-- [ ] Error handling on all async operations
-- [ ] `host_permissions` scoped to specific domains (not `<all_urls>` unless needed)
-- [ ] `return true` in `onMessage` listeners with async responses
-- [ ] Any use of `"tab"` in `chrome.contextMenus` `contexts` requires Chrome M150+
+---
+Modified by mstack from GoogleChrome/modern-web-guidance (Apache-2.0). The closing checklist, which repeats the rules, and the style rule about `async`/`await` are removed. `CHROMEWEBSTORE.md` is written on request only. See `../THIRD_PARTY.md`.

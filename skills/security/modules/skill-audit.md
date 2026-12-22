@@ -40,4 +40,4 @@ A warning that quotes a dangerous command is not a finding. Neither is a declare
 For each finding: the severity, the file and line, the chain of evidence, the consequence and its conditions, and the fix. End with the coverage. If you write a script to scan, make it refuse symlinks before opening anything and print only the rule, the path, and the line number, never the matched text: a match can be a credential.
 
 ---
-Adapted from `check-skills` (openai/codex-security, Apache-2.0), shortened and reworded. The list of places that are easy to miss, the MCP step, and the rule for a scanning script are new. See `../THIRD_PARTY.md`.
+Adapted from Apache-2.0 sources and modified. See `../THIRD_PARTY.md`.

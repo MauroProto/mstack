@@ -1,6 +1,6 @@
 # Git Repair Method
 
-Load this while planning a conflict resolution, a bisect, a history rewrite, or a restack. OMH runs no git command: every command below is one the user or the executor runs, and the plan records only what its output showed.
+Load this while planning a conflict resolution, a bisect, a history rewrite, or a restack.
 
 ## 1. Inventory what is pushed, first
 
@@ -65,7 +65,7 @@ Each starts with the pushed-state inventory and a recovery point.
 - **Detached HEAD**: commits made there belong to no branch. Before switching away, `git switch -c rescue/<name>` keeps them.
 - **A lost commit or deleted branch**: `git reflog` lists where HEAD was (a deleted branch's own reflog is deleted with it, so use the HEAD reflog); `git branch rescue/<name> <sha>` brings the commit back. Unreachable reflog entries expire (30 days by default; reachable ones 90), so do this first. When the reflog has nothing, `git fsck --lost-found` lists dangling commits.
 - **Undo the last commit**: unpushed, keep the changes: `git reset --soft HEAD~1`; pushed: `git revert <sha>`.
-- **A secret was committed**: rotate it first, because every clone and fork keeps the old history. Whether the value must also leave the repository, and how, belongs to `omh-security-event-response` (its containment order decides; GitHub's own procedure uses `git filter-repo --sensitive-data-removal` in a fresh clone, then a push of every rewritten ref as that page documents, and a request to Support for cached views and pull-request refs). `git filter-repo` refuses to run outside a fresh clone and, without `--sensitive-data-removal`, removes the `origin` remote (with that flag it keeps it, and GitHub's procedure pushes to it), so a bare `--force-with-lease` has nothing to compare against after a plain run. Do not improvise the rewrite here.
+- **A secret was committed**: rotate it first, because every clone and fork keeps the old history. Whether the value must also leave the repository is the user's call (GitHub's own procedure uses `git filter-repo --sensitive-data-removal` in a fresh clone, then a push of every rewritten ref as that page documents, and a request to Support for cached views and pull-request refs). `git filter-repo` refuses to run outside a fresh clone and, without `--sensitive-data-removal`, removes the `origin` remote (with that flag it keeps it, and GitHub's procedure pushes to it), so a bare `--force-with-lease` has nothing to compare against after a plain run. Do not improvise the rewrite here.
 
 ## 8. Shared checkouts and worktrees
 

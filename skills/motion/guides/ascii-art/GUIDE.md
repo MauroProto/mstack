@@ -125,7 +125,7 @@ Motion principles:
   CRF 16, yuv420p, faststart. Render intro + 2 loops straight through.
 - **Before the full render, review a contact sheet and at least one full-size
   frame.** Most problems only show at full size.
-- **Deliver** the MP4 to `~/Downloads/` plus the live HTML, and open both. Don't
+- **Deliver** the MP4 and the live HTML next to the project. Don't
   publish it or put it on a site unless asked.
 
 ## 3. Principles that decide quality

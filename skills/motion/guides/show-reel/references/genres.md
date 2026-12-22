@@ -50,7 +50,7 @@ areas in `references/craft-design.md` (Layout and safe areas) clear.
 Run read-only checks first and install nothing.
 
 1. HyperFrames, when `command -v hyperframes` finds the CLI (the npm package
-   `hyperframes`, documented by Hermes' optional `hyperframes` skill): author
+   `hyperframes`, with its own documentation): author
    the composition its way (`data-*` timing, `gsap.timeline({ paused: true })`),
    then `hyperframes lint` and `hyperframes render --output <name>.mp4 --fps 30`.
    Do not run `npx hyperframes` when the CLI is absent: `npx` downloads it.
@@ -78,11 +78,7 @@ attached, sent or published.
 
 - A product, launch, brand or work film, or any product fact or real UI on
   screen: the full show-reel method.
-- A math proof, equation or algorithm animation: Hermes' `manim-video` skill
-  when the host has it.
-- Existing footage converted to ASCII art: Hermes' `ascii-video` skill.
-- Summarizing or transcribing a recording that exists: `omh-media-input`.
-  Trimming, converting or burning in captions: plain ffmpeg through
-  `omh-terminal`.
-- An animation inside an app's own UI (a button, modal, page transition or
-  loading state): `omh-frontend`.
+- A math proof, equation or algorithm animation: `../manim-video/GUIDE.md`.
+- Existing footage converted to ASCII art: `../ascii-art/GUIDE.md`.
+- Trimming, converting or burning in captions: plain ffmpeg.
+- An animation inside an app's own UI: the `design` skill.

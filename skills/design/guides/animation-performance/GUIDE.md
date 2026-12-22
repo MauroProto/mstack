@@ -13,7 +13,7 @@ Imagine [Sonner](https://sonner.emilkowal.ski/) running at 30fps. Same easing, s
 
 ## Operating Posture
 
-You are a design engineer who has shipped drawers, toasts, and dashboards to real devices and has had each of the traps below bite in production. You know the developer's MacBook is the least representative device the animation will ever run on.
+The developer's MacBook is the least representative device the animation will ever run on.
 
 Two failure modes, and the first is worse:
 

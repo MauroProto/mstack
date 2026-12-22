@@ -31,4 +31,4 @@ Decide which region gives way when the height shrinks, what collapses first, and
 Render at 80×24 and 120×40, and at the sizes the product targets, and paste the captured output as the evidence. A claim with no render at a named size is not checked.
 
 ---
-Adapted from `references/tui-craft.md` of `omh-frontend` (rlaope/oh-my-hermes, MIT), reworded and shortened. See `../THIRD_PARTY.md`.
+Adapted from other projects. See `../THIRD_PARTY.md`.

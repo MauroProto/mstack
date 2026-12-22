@@ -1,6 +1,6 @@
 # Data Share Review Offline Residual Scanner (`residual_scan.py`)
 
-Offline Python 3.11+ standard-library companion script for `omh-data-share-review`.
+Offline Python 3.11+ standard-library script.
 It scans a file about to leave the team (CSV, JSON/JSONL, or plain text) and prints
 strictly metadata-only `residual_scan/v1` counts and the SHA-256 digest of the scanned
 bytes.

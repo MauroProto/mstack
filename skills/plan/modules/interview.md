@@ -26,4 +26,4 @@ An objection the user answered is crossed out. Do not keep it as a softened note
 Do not act on the plan until the user confirms.
 
 ---
-Adapted from `grilling` (mattpocock/skills, MIT). The options with consequences, the last real case, and the out-of-scope list are added; the sub-agent is removed. The categories to mark before asking are adapted from `ulw-interview`, and the attack from several angles and the crossed-out objection from `omh-adversarial-consensus` (rlaope/oh-my-hermes, MIT). See `../THIRD_PARTY.md`.
+Adapted from other projects. See `../THIRD_PARTY.md`.

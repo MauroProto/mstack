@@ -8,4 +8,4 @@
 Exercise duplicate and distinct concurrent calls, interrupted writes and a lost response. Check persisted state as well as return values.
 
 ---
-Adapted from the `make-operations-idempotent` and `separate-before-serializing-shared-state` principles (pstack, MIT). The section on provider calls is new. See `../THIRD_PARTY.md`.
+Adapted from other projects. See `../THIRD_PARTY.md`.

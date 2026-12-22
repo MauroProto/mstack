@@ -67,7 +67,7 @@ and worked DDL examples are in `references/details.md`; open it when a section b
 ## Indexing
 
 - **B-tree**: default for equality/range (`=`, `<`, `>`, `BETWEEN`, `ORDER BY`).
-- **Composite**: leftmost-prefix rule (`WHERE a = ? AND b > ?` uses `(a,b)`; `WHERE b = ?` does not). Most selective columns first.
+- **Composite**: leftmost-prefix rule (`WHERE a = ? AND b > ?` uses `(a,b)`; `WHERE b = ?` alone does not, except through the skip scan of PG18+ when `a` has few distinct values). Columns compared with `=` first, then the range or sort column.
 - **Covering**: `CREATE INDEX ON tbl (id) INCLUDE (name, email)` for index-only scans.
 - **Partial**: hot subsets, `CREATE INDEX ON tbl (user_id) WHERE status = 'active'`.
 - **Expression**: `CREATE INDEX ON tbl (LOWER(email))`; the query must use the same expression.
@@ -78,7 +78,7 @@ and worked DDL examples are in `references/details.md`; open it when a section b
 
 - Use for large tables (>100M rows) whose queries consistently filter on the partition key, or where maintenance (pruning, bulk replacement) follows a key.
 - **RANGE** for time-series (`PARTITION BY RANGE (created_at)`; **TimescaleDB** automates it with retention and compression), **LIST** for discrete values, **HASH** for even distribution without a natural key.
-- **Constraint exclusion**: the planner prunes partitions through their `CHECK` constraints; declarative partitioning (PG10+) creates them for you.
+- **Pruning**: declarative partitioning (PG10+) prunes through the partition bounds, at plan time and at run time (PG11+). It needs no `CHECK` constraints; constraint exclusion through `CHECK` is for inheritance.
 - Prefer declarative partitioning or hypertables. Do NOT use table inheritance.
 - **Limitations**: no global UNIQUE constraints—include the partition key in PK/UNIQUE. FKs from partitioned tables need PG11+, FKs referencing a partitioned table need PG12+; on older versions, use triggers.
 

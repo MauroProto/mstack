@@ -71,4 +71,4 @@ Open the answer with one sentence on how the video was made. Then the sheet, the
 Footage cut from a film or a series belongs to its owner. Say so when the remake would reuse it.
 
 ---
-Adapted from `rea-video` (JuneYaooo/rea-video, Apache-2.0): the method only, translated from Chinese and shortened. Its command-line tool, its sub-agents, its memory of preferences, and its closing list of recommended tools are not included, and the ffmpeg steps replace the tool's own. See `../THIRD_PARTY.md`.
+Adapted from Apache-2.0 sources and modified. See `../THIRD_PARTY.md`.

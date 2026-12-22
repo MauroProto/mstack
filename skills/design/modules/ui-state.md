@@ -42,4 +42,4 @@ Before the request: cancel reads in flight, keep a snapshot, apply the new value
 - Logging out clears the stores and the query cache. On a shared device, data left behind is a finding, not a detail.
 
 ---
-Adapted from `references/state-discipline.md` of `omh-frontend-refactor` (rlaope/oh-my-hermes, MIT). The order of the review and the marks for changes of behavior are kept; the text is reworded and shortened. See `../THIRD_PARTY.md`.
+Adapted from other projects. See `../THIRD_PARTY.md`.

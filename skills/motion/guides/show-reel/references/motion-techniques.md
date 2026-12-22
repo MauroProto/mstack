@@ -7,7 +7,7 @@ scene authoring, WebGL and 3D, splitting work across agents) and
 rules) before writing a scene. `new_project.py`
 copies upstream's engine unmodified: `reel/engine.js` (`REEL`), `reel/fx.js`
 (`FX` layers), `reel/_example_scenes.js` (an API example, not loaded) and an empty
-`reel/scenes.js`. Helpers are source the scene calls, not scripts OMH executes.
+`reel/scenes.js`. Helpers are source the scene calls.
 
 ## The contract the capture adapter checks
 

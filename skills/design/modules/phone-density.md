@@ -36,4 +36,4 @@ Narrowing the window is not a phone check. Turn on touch and a mobile user agent
 Report what changed as before and after numbers at the named viewport (`first row: 514 → 311 px`, `3 rows of filters → 1`), the judgment calls, and the viewports and states you did not capture. "The filters are tighter" is not a result.
 
 ---
-Adapted from `references/mobile-density-gate.md` of `omh-frontend` (rlaope/oh-my-hermes, MIT), reworded and shortened. Its measuring script is not included. See `../THIRD_PARTY.md`.
+Adapted from other projects. See `../THIRD_PARTY.md`.

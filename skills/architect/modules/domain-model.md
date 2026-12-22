@@ -41,4 +41,4 @@ A record can be one paragraph: the context, what was decided, and why. Put it in
 Write to the glossary and the decision folder when the user is working on the model with you. In any other task, propose the entry and let them decide.
 
 ---
-Adapted from `domain-modeling` (mattpocock/skills, MIT), with its two format files folded in. See `../THIRD_PARTY.md`.
+Adapted from other projects. See `../THIRD_PARTY.md`.

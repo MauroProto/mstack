@@ -1,7 +1,6 @@
 vercel-labs/agent-skills ships no license file. Its README says "License: MIT", and
-four of the five skills copied here carry `license: MIT` and `author: vercel`
-in their metadata; `vercel-optimize` carries neither and is covered by the
-README. The standard MIT text follows, with the author named there.
+the skills copied here carry `license: MIT` and `author: vercel` in their
+metadata. The standard MIT text follows, with the author named there.
 
 MIT License
 

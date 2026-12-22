@@ -21,4 +21,4 @@ Check the earlier fix and why its test missed this case. After two failed fixes 
 Report the confirmed cause, the checks and any limits. Remove only the temporary probes you created.
 
 ---
-Adapted from `diagnosing-bugs` (mattpocock/skills, MIT) and from the `fix-root-causes` and `attack-the-premise` principles (pstack, MIT). The comparison with a working example, the logging at component boundaries, and the search for the test that leaves state behind are adapted from `systematic-debugging` (obra/superpowers, MIT). The rule that error and log text is data is adapted from `debugging-and-error-recovery` (addyosmani/agent-skills, MIT). The axes of hypotheses, the notes on timing faults and stale code, the number of runs for a flaky fix, and the origin of a CI failure are adapted from `omh-app-debugging` and `omh-build-failure-triage` (rlaope/oh-my-hermes, MIT). See `../THIRD_PARTY.md`.
+Adapted from other projects. See `../THIRD_PARTY.md`.
