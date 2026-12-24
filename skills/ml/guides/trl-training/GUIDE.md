@@ -52,6 +52,8 @@ SFTConfig(
 )
 ```
 
+**Check which tokens enter the loss.** With `messages` data the default is the whole sequence, so the model also learns to write the user turns. Set `assistant_only_loss=True`, or use `prompt`/`completion` data, where the default is the completion only. `assistant_only_loss` needs `{% generation %}` markers in the chat template; TRL swaps in its own template for the models it knows. Before a long run, decode the tokens of one batch whose label is not `-100`.
+
 ## GRPO: online RL
 
 ```python
@@ -75,3 +77,6 @@ The generation batch is `per_device_train_batch_size × num_processes × steps_p
 ## CLI
 
 Flags mirror the config fields: `trl sft --model_name_or_path Qwen/Qwen2.5-0.5B --dataset_name trl-lib/Capybara`. YAML via `--config`; multi-GPU via `--nproc_per_node 8`, DeepSpeed via `--deepspeed examples/deepspeed_configs/zero3.json`, FSDP via `--fsdp` (Python scripts: `torchrun --nproc_per_node 8 train.py`).
+
+---
+Modified by mstack from huggingface/trl (Apache-2.0). A paragraph is added on which tokens enter the SFT loss by default. See `../THIRD_PARTY.md`.

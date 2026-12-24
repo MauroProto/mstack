@@ -791,14 +791,30 @@ PICKLE_NEW = """    if os.environ.get("TRUST_SNAPSHOT_PICKLE") != "1":
         return pickle.load(handle)
 """
 
+STRIDE_NOTE = """
+**Overlapping folds change what `metric` measures.** With `fold_stride=1` and no
+skipped folds, the last fold that covers a date predicts it at the first step, so
+`metric` is close to the 1-step error. On a simulated random walk with `steps=12`
+and skforecast 0.27.0, `metric` was 0.83 and the mean error over the 12 steps was
+2.04. Without overlap (`fold_stride=None`) `metric` was 1.96. To choose a model for
+the whole horizon, avoid overlap or use the error by step below.
+"""
+
+MASK_NOTE = """
+**Check which tokens enter the loss.** With `messages` data the default is the whole sequence, so the model also learns to write the user turns. Set `assistant_only_loss=True`, or use `prompt`/`completion` data, where the default is the completion only. `assistant_only_loss` needs `{% generation %}` markers in the chat template; TRL swaps in its own template for the models it knows. Before a long run, decode the tokens of one batch whose label is not `-100`.
+"""
+
 SKILLS.update({
     "backtesting-configuration": (
         "ml/repos/skforecast_skforecast", "skills/backtesting-configuration",
         [
             rx("GUIDE.md", r"### Related skills\n\n(?:- [^\n]*\n)+\n", ""),
             sub("GUIDE.md", " Full pitfall catalog: the `troubleshooting-common-errors` skill.", ""),
+            sub("GUIDE.md", "\nError and coverage by forecast horizon use every row,", STRIDE_NOTE + "\nError and coverage by forecast horizon use every row,"),
+            sub("GUIDE.md", "| Sliding window evaluation (1-step shift) | `fold_stride=1` |", "| Sliding window evaluation (1-step shift) | `fold_stride=1`, and report the error by `step`, not `metric` |"),
+            sub("GUIDE.md", "fold_stride = 1  # Sliding window (many overlapping folds)", "fold_stride = 1  # Sliding window (many overlapping folds): report the error by `step`, not `metric`"),
         ],
-        "The pointers to skforecast skills that are not copied are removed.",
+        "The pointers to skforecast skills that are not copied are removed. A warning is added: with overlapping folds the aggregate metric describes the first steps, not the whole horizon.",
     ),
     "statistical-analysis": (
         "ml/repos/K-Dense-AI_scientific-agent-skills", "skills/statistical-analysis",
@@ -843,7 +859,11 @@ SKILLS.update({
         ],
         "The default of pushing the trained model to a public Hub repository is turned off: the guide says so, and the thirteen training templates push only when `PUSH_TO_HUB=1`. They report to Trackio, which creates a Space on the first run, only when `REPORT_TO_TRACKIO=1`.",
     ),
-    "trl-training": ("ml/repos/huggingface_trl", "skills/trl-training", [], ""),
+    "trl-training": (
+        "ml/repos/huggingface_trl", "skills/trl-training",
+        [sub("GUIDE.md", "\n## GRPO: online RL\n", MASK_NOTE + "\n## GRPO: online RL\n")],
+        "A paragraph is added on which tokens enter the SFT loss by default.",
+    ),
     "mlx-lm-lora": (
         "ml/repos/ml-explore_mlx-lm", "mlx_lm/LORA.md",
         [

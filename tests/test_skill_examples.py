@@ -38,3 +38,20 @@ class SkillReferences(unittest.TestCase):
                 self.assertEqual(p.returncode == 0, ok, p.stderr)
                 if not ok:
                     self.assertIn("Sendable", p.stderr)
+
+    def test_training_check(self):
+        text = (BASE.parent / "ml/modules/training-run.md").read_text(encoding="utf-8")
+        snippet, = re.findall(r"```python\n(.*?)```", text, re.S)
+        scope = {}
+        exec(snippet, scope)
+        check = scope["check"]
+        noise = [0.05 if i % 2 else -0.05 for i in range(100)]
+        falling = [3 * 0.98 ** i + 0.5 + noise[i] for i in range(100)]
+        self.assertIsNone(check(falling))
+        self.assertIsNone(check(falling[:-1] + [50.0]), "one finite spike is not a reason to stop")
+        self.assertIsNone(check([2.0]), "too short to judge a trend")
+        for bad in (float("nan"), float("inf")):
+            self.assertEqual(check([bad])[0], "ERROR")
+            self.assertEqual(check(falling + [bad])[0], "ERROR")
+        self.assertEqual(check([1.0] * 50 + [2.0] * 50)[0], "ERROR")
+        self.assertEqual(check([1.0] * 100)[0], "WARN")

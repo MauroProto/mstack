@@ -3,11 +3,11 @@
 [![tests](https://github.com/MauroProto/mstack/actions/workflows/tests.yml/badge.svg)](https://github.com/MauroProto/mstack/actions/workflows/tests.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-mstack gives coding agents nine entry points to 67 modules and 96 guides. It works with Claude Code, Codex, Cursor, Droid, Gemini CLI, Antigravity and opencode.
+mstack gives coding agents nine entry points to 68 modules and 96 guides. It works with Claude Code, Codex, Cursor, Droid, Gemini CLI, Antigravity and opencode.
 
 Routine edits need only a check of the result. For harder tasks, each pack points to the file with the relevant check or tool. A request to improve something automatically uses [sharpen](skills/plan/modules/sharpen.md) and proceeds with the requested work. Questions and audits stay read-only.
 
-**In 0.6.0** the modules hold concrete values, tables and failure cases again, which 0.5.0 had cut too far. [Prose](skills/mstack/modules/prose.md) is a module of its own again. Twenty guides are out, because each one served a single product or repeated what agents already do. The `THIRD_PARTY.md` of each pack names them and where to get them. Security guides have corrected facts about XML parsers and safer examples for requests to a URL that a user supplies.
+**In 0.7.0** the `ml` pack has a new module, [training-run](skills/ml/modules/training-run.md), to launch, watch and stop a training run. The skforecast guide now warns that overlapping folds make the aggregate metric describe the first steps, not the whole horizon. The TRL guide says which tokens enter the loss by default.
 
 ## Install
 
@@ -72,7 +72,7 @@ The base rules and pack selection live in [`skills/mstack/RULES.md`](skills/msta
 | [`security`](skills/security/SKILL.md) | Permissions, dependencies, data sharing, incidents and defensive review | 21 |
 | [`design`](skills/design/SKILL.md) | UI, accessibility, landing pages, reports, charts, slides and social cards | 47 |
 | [`motion`](skills/motion/SKILL.md) | Shot planning, device frames, video editing and rendering | 15 |
-| [`ml`](skills/ml/SKILL.md) | Statistics, data quality, training and model evaluation | 14 |
+| [`ml`](skills/ml/SKILL.md) | Statistics, data quality, training and model evaluation | 15 |
 | [`games`](skills/games/SKILL.md) | Simulation, replay, sprite sheets and playability | 3 |
 | [`learn`](skills/learn/SKILL.md) | Guided practice, courses and explanations on request | 4 |
 

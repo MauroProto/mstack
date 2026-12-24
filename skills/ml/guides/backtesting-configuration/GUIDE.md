@@ -95,6 +95,13 @@ multi-series backtesting it is reported per level and summed in the aggregated
 rows, and `weighted_average` is weighted by it. A level with fewer points than
 the others was not predicted in some folds (short series, missing values).
 
+**Overlapping folds change what `metric` measures.** With `fold_stride=1` and no
+skipped folds, the last fold that covers a date predicts it at the first step, so
+`metric` is close to the 1-step error. On a simulated random walk with `steps=12`
+and skforecast 0.27.0, `metric` was 0.83 and the mean error over the 12 steps was
+2.04. Without overlap (`fold_stride=None`) `metric` was 1.96. To choose a model for
+the whole horizon, avoid overlap or use the error by step below.
+
 Error and coverage by forecast horizon use every row, including the repeated
 dates of overlapping folds:
 
@@ -151,7 +158,7 @@ by_step = predictions.assign(
 | Scenario | Configuration |
 |----------|--------------|
 | Non-overlapping evaluation (default) | `fold_stride=None` (equals steps) |
-| Sliding window evaluation (1-step shift) | `fold_stride=1` |
+| Sliding window evaluation (1-step shift) | `fold_stride=1`, and report the error by `step`, not `metric` |
 | Sparse evaluation (save compute) | `fold_stride=steps * 2` |
 
 ## Examples
@@ -231,5 +238,5 @@ cv = TimeSeriesFold(
 # Hard minimum: forecaster.window_size + 1 (window_size + 12 for ForecasterDirect with steps=12)
 initial_train_size = forecaster.window_size + margin  # margin: rows to learn from, e.g. 2+ seasonal cycles
 refit = False  # Faster; trains once, fixed_train_size has no effect
-fold_stride = 1  # Sliding window (many overlapping folds)
+fold_stride = 1  # Sliding window (many overlapping folds): report the error by `step`, not `metric`
 ```

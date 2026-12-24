@@ -11,6 +11,7 @@ description: Data analysis, splits, statistical tests, ML evaluation and leakage
 - Bayesian models → `guides/pymc-modeling/GUIDE.md`. Posterior diagnostics → `guides/arviz-diagnostics/GUIDE.md`.
 - Forecast validation → `guides/backtesting-configuration/GUIDE.md`.
 - Training decision → `modules/before-finetuning.md`. TRL → `guides/trl-training/GUIDE.md`. Apple LoRA → `guides/mlx-lm-lora/GUIDE.md`.
+- Launching, watching or stopping a training run → `modules/training-run.md`.
 - Embeddings → `guides/train-sentence-transformers/GUIDE.md`. RL failures → `guides/debug-rl-training/GUIDE.md`.
 - CUDA → `guides/analyze-memory-snapshot/GUIDE.md`. Never load untrusted pickles. Only trust snapshots produced on this machine.
 - Quantization → `guides/model-compression/GUIDE.md`. GPU serving → `guides/inference-serving/GUIDE.md`.
