@@ -78,7 +78,6 @@ attached, sent or published.
 
 - A product, launch, brand or work film, or any product fact or real UI on
   screen: the full show-reel method.
-- A math proof, equation or algorithm animation: `../manim-video/GUIDE.md`.
-- Existing footage converted to ASCII art: `../ascii-art/GUIDE.md`.
+- A math proof, equation or algorithm animation: Manim, with its own documentation.
 - Trimming, converting or burning in captions: plain ffmpeg.
 - An animation inside an app's own UI: the `design` skill.

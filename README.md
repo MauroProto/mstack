@@ -3,9 +3,9 @@
 [![tests](https://github.com/MauroProto/mstack/actions/workflows/tests.yml/badge.svg)](https://github.com/MauroProto/mstack/actions/workflows/tests.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-mstack gives coding agents nine entry points to 68 modules and 96 guides. It works with Claude Code, Codex, Cursor, Droid, Gemini CLI, Antigravity and opencode.
+mstack gives coding agents nine entry points to 52 modules and 48 guides. It works with Claude Code, Codex, Cursor, Droid, Gemini CLI, Antigravity and opencode.
 
-Routine edits need only a check of the result. For harder tasks, each pack points to the file with the relevant check or tool. A request to improve something automatically uses [sharpen](skills/plan/modules/sharpen.md) and proceeds with the requested work. Questions and audits stay read-only.
+Routine edits need only a check of the result. For harder tasks, each pack points to the file with the relevant check or tool. A request to improve something proceeds with the work and asks only about what cannot be undone. Questions and audits stay read-only.
 
 **In 0.7.0** the `ml` pack has a new module, [training-run](skills/ml/modules/training-run.md), to launch, watch and stop a training run. The skforecast guide now warns that overlapping folds make the aggregate metric describe the first steps, not the whole horizon. The TRL guide says which tokens enter the loss by default.
 
@@ -66,15 +66,15 @@ The base rules and pack selection live in [`skills/mstack/RULES.md`](skills/msta
 
 | Pack | When to use it | Modules + guides |
 |---|---|---:|
-| [`mstack`](skills/mstack/SKILL.md) | Debugging, regression tests, reviews, migrations, documentation and project verification | 23 |
-| [`plan`](skills/plan/SKILL.md) | Open-ended requests, tickets, project setup, prototypes, handoffs and releases | 10 |
-| [`architect`](skills/architect/SKILL.md) | Interfaces, shared state, retries, databases, infrastructure and LLM evaluations | 26 |
-| [`security`](skills/security/SKILL.md) | Permissions, dependencies, data sharing, incidents and defensive review | 21 |
-| [`design`](skills/design/SKILL.md) | UI, accessibility, landing pages, reports, charts, slides and social cards | 47 |
-| [`motion`](skills/motion/SKILL.md) | Shot planning, device frames, video editing and rendering | 15 |
-| [`ml`](skills/ml/SKILL.md) | Statistics, data quality, training and model evaluation | 15 |
-| [`games`](skills/games/SKILL.md) | Simulation, replay, sprite sheets and playability | 3 |
-| [`learn`](skills/learn/SKILL.md) | Guided practice, courses and explanations on request | 4 |
+| [`mstack`](skills/mstack/SKILL.md) | Regression tests, reviews, migrations, outages, Git recovery and project verification | 17 |
+| [`plan`](skills/plan/SKILL.md) | Challenging a plan, prototypes, pull requests and releases | 7 |
+| [`architect`](skills/architect/SKILL.md) | Interfaces, shared state, retries, databases, infrastructure and LLM evaluations | 21 |
+| [`security`](skills/security/SKILL.md) | Permissions, data sharing, incidents and defensive review | 11 |
+| [`design`](skills/design/SKILL.md) | UI, accessibility, landing pages, reports, charts and slides | 22 |
+| [`motion`](skills/motion/SKILL.md) | Shot planning, device frames, video editing and rendering | 11 |
+| [`ml`](skills/ml/SKILL.md) | Data quality, training, serving and model evaluation | 8 |
+| [`games`](skills/games/SKILL.md) | Sprite sheets | 1 |
+| [`learn`](skills/learn/SKILL.md) | Courses and code walkthroughs on request | 2 |
 
 ## How it is built
 

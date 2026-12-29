@@ -28,12 +28,14 @@ These are named so that you can tell the user they exist. Install one only when 
 - `data-designer` (NVIDIA-NeMo/DataDesigner) belongs to a library that collects telemetry by default. `NEMO_TELEMETRY_ENABLED=false` turns it off.
 - `scikit-learn` (K-Dense-AI/scientific-agent-skills) is a general tutorial. For scikit-learn 1.8 and later, `penalty` in `LogisticRegression` is deprecated in favor of `l1_ratio`.
 - `nemo-mbridge-recipe-recommender` ships inside NVIDIA-NeMo/Megatron-Bridge and works only in a checkout of it.
-- `agent-driven-training` (modal-labs/modal-dojo) runs training on Modal. Its six diagnosis references are copied here as `debug-rl-training`.
+- `agent-driven-training` (modal-labs/modal-dojo) runs training on Modal.
 - `wandb-autoresearch` (wandb/skills) needs another skill of that repository and a W&B Launch queue.
 - `optuna-mcp` (optuna/optuna-mcp) is an MCP server for hyperparameter search, not a skill. Version 0.2.0 does not start with `mcp` 2.x, which its dependencies allow: pin `mcp<2`.
 
 Each folder under `guides/` is a skill that someone else wrote, copied at the commit named in `guides/THIRD_PARTY.md`.
 
 ## Removed from the pack
+
+Taken out on 2026-12-24, after a review of every module and guide. Each one repeats what current models already do, was out of date, clashed with another file, or saw no use. Install a guide from its source: `arviz-diagnostics` and `pymc-modeling` ([pymc-labs/pymc-modeling](https://github.com/pymc-labs/pymc-modeling)); `debug-rl-training` ([modal-labs/modal-dojo](https://github.com/modal-labs/modal-dojo)); `mlx-lm-lora` ([ml-explore/mlx-lm](https://github.com/ml-explore/mlx-lm)); `model-compression` ([rlaope/oh-my-hermes](https://github.com/rlaope/oh-my-hermes)); `statistical-analysis` ([K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills)); `train-sentence-transformers` ([huggingface/sentence-transformers](https://github.com/huggingface/sentence-transformers)).
 
 Taken out on 2026-12-22. Each one serves a single product, or its maker keeps it as a plugin. Install it from its source: `huggingface-trackio` ([huggingface/skills](https://github.com/huggingface/skills)), whose general advice is now in `modules/training-run.md`, and `reading-logs` ([meridianlabs-ai/inspect-skills](https://github.com/meridianlabs-ai/inspect-skills)). `data-rigor-and-leakage` ([mxslr/mlcraft](https://github.com/mxslr/mlcraft)) is now part of `modules/experiment-rigor.md`.

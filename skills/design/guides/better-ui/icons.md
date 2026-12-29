@@ -69,7 +69,7 @@ Where an icon set offers outline and filled variants, use them as a state pair, 
 <TabIcon variant="solid" />
 ```
 
-Cross-fade the swap only where the change is infrequent, such as a bookmark or a like, with the values `better-motion` gives. An active tab swaps instantly.
+Cross-fade the swap only where the change is infrequent, such as a bookmark or a like: scale `0.25` to `1`, opacity `0` to `1` and blur `4px` to `0px`, over `300ms` with `cubic-bezier(0.2, 0, 0, 1)`. An active tab swaps instantly.
 
 ## Design at render size
 

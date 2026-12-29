@@ -52,13 +52,8 @@ class Guides(unittest.TestCase):
             "shadcn/GUIDE.md": ["!`npx", "allowed-tools:"],
             "playwright-cli/GUIDE.md": ["allowed-tools:"],
             "animate-expo/GUIDE.md": ["respond only with"],
-            "modern-web-guidance/GUIDE.md": ["retrieve \"<id>\"", "MANDATORY", "legacy-scan <path>"],
             "gsap-react/GUIDE.md": ["recommend GSAP", "Recommend GSAP"],
             "gsap-scrolltrigger/GUIDE.md": ["recommend GSAP", "Max.max"],
-            "build-design/GUIDE.md": ["Revert them", "Remove it, keep the default", "Restore the design and report"],
-            "game-autoresearch/GUIDE.md": ["spawn a parallel subagent", "Parallel Subagent Track", "`git reset`"],
-            "game-autoresearch/references/visual-replay-verifier.md": ["spawn parallel subagents"],
-            "game-autoresearch/references/decompile-and-rust-sim.md": ["spawn a parallel subagent"],
         }
         for path, phrases in banned.items():
             if not (TECH / path).is_file():
@@ -97,15 +92,10 @@ class Whole(unittest.TestCase):
                 target = link.partition("#")[0]
                 self.assertTrue((path.parent / target).exists(), f"{path}: {target}")
 
-    def test_web_guides_point_to_the_local_copy(self):
-        base = ROOT / "skills/design/guides/modern-web-guidance/guides"
-        for path in base.rglob("*.md"):
-            self.assertNotIn("modern-web-guidance@latest", path.read_text(encoding="utf-8"), path)
-
     def test_every_copied_skill_is_in_exactly_one_pack(self):
         names = [p.name for pack in PACKS for p in (ROOT / "skills" / pack / "guides").iterdir() if p.is_dir() and p.name != "licenses"]
         self.assertEqual(len(names), len(set(names)))
-        self.assertEqual(len(names), 96)
+        self.assertEqual(len(names), 48)
         self.assertFalse((ROOT / "skills" / "tech").exists())
 
 

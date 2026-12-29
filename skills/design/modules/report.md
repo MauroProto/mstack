@@ -15,7 +15,7 @@ Read alone, at a desk, by someone who may check it line by line. Use `reader-and
 - Show the default result before any interaction. Every output that depends on a change updates together.
 - The tool is the main object of the first screen. Do not put a static copy of the same answer above it.
 - An invalid entry stays on screen beside the last valid result, marked as such. Never clamp or reset it silently.
-- Check one worked example by hand, and test zero, empty and extreme values. Fields follow `forms.md`, state follows `ui-state.md`.
+- Check one worked example by hand, and test zero, empty and extreme values. Fields follow `../guides/better-accessibility/forms.md`, state follows `ui-state.md`.
 
 ---
 Written for mstack.

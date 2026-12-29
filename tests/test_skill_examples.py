@@ -12,8 +12,8 @@ REFS = BASE / "references"
 
 
 class SkillReferences(unittest.TestCase):
-    def test_swift_and_debugging_route_to_each_reference(self):
-        for name, folder in [("swift", REFS / "swift"), ("debugging", REFS)]:
+    def test_swift_routes_to_each_reference(self):
+        for name, folder in [("swift", REFS / "swift")]:
             entry = (MODULES / f"{name}.md").read_text()
             with self.subTest(name=name):
                 self.assertLess(len(entry.split()), 350)

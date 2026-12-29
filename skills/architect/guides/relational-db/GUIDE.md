@@ -9,4 +9,4 @@ Read `references/engine-lock-tables.md`: PostgreSQL locks by statement, MySQL on
 
 - Ask for the engine, its version, and the table sizes before you propose a statement.
 - Give every step of a migration its lock and its rollback.
-- Table design is `guides/postgresql-table-design/`. A statement against a production database goes through the `security` skill first.
+- A statement against a production database goes through the `security` skill first.

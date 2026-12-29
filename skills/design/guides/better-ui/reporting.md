@@ -1,6 +1,6 @@
 # Reporting
 
-The severity ladder and format for a standalone review. `better-interface` replaces both when it orchestrates.
+The severity ladder and format for a standalone review.
 
 **Severity.** `HIGH` breaks an interaction, as a hover state stuck on touch does. `MEDIUM` is a behavior defect short of a broken interaction, such as scroll chaining, or a visible inconsistency in surfaces or icons. `LOW` is isolated polish.
 

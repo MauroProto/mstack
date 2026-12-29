@@ -111,7 +111,7 @@ If any downstream code merges this into an object, pollution lands. Mitigations:
 await User.findOne(req.body);   // {"__proto__":{...}} pollutes mongoose internals in some versions.
 ```
 
-See `references/sql-injection.md` for operator-injection (`$where`, `$ne`) which is a different but co-located class.
+Operator injection (`$where`, `$ne`) is a different class.
 
 ## Python
 

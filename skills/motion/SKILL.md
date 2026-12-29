@@ -11,8 +11,6 @@ description: On request, plan, render or edit video, device shots and motion gra
 - Stills → `guides/photographing-software/GUIDE.md`. Get approval for external photos.
 - Product film → `guides/filming-software/GUIDE.md`. Confirm site rights. Check the rendered file.
 - Launch film or explainer → `guides/show-reel/GUIDE.md`. Image and voice scripts may cost money.
-- Ink → `guides/line-art-animation/GUIDE.md`. Dots → `guides/ascii-art/GUIDE.md`.
 - Existing GSAP → `guides/gsap-plugins/GUIDE.md`, `guides/gsap-react/GUIDE.md` or `guides/gsap-scrolltrigger/GUIDE.md`.
-- Manim → `guides/manim-video/GUIDE.md`. p5.js → `guides/p5js/GUIDE.md`.
 
 Check versions. Install, pay, upload and publish only as authorized.

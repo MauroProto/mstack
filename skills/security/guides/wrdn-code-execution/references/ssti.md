@@ -140,7 +140,7 @@ Mustache is "logic-less" and generally safer, but Handlebars and some other engi
 
 For every template-render call in a diff:
 
-1. **Where does the template source come from?** Hardcoded string → safe. File on disk loaded by path → safe (unless the path is user-controlled; see `references/path-traversal.md`). Request body / query / DB field user-written → SSTI.
+1. **Where does the template source come from?** Hardcoded string → safe. File on disk loaded by path → safe (unless the path is user-controlled). Request body / query / DB field user-written → SSTI.
 2. **Is the engine sandboxed?** Jinja2 `SandboxedEnvironment` is soft. Pug, EJS, Handlebars have none by default. Treat sandbox as defense-in-depth.
 3. **Is the template-loader scope fixed?** `FileSystemLoader("templates")` is fine; `FileSystemLoader(user_dir)` is not.
 4. **Does a helper registration path accept user data?** Handlebars `registerHelper`/`registerPartial` with user input is effectively template injection.

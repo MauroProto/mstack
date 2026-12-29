@@ -6,6 +6,6 @@ Make the smallest complete fix. After two failed attempts, test the shared assum
 
 Skip packs for routine edits. Otherwise open the matching index and only the relevant file.
 
-- Automatically use `plan` for vague improvements (sharpen and act), tickets or handoffs.
-- `mstack` for debugging, tests and reviews. `architect` for contracts and shared state. `security` for access, input boundaries and sensitive data.
-- `design` for UI and documents, `motion` for video, `ml` for data and models, `games` for game AI and playability, `learn` for requested teaching.
+- Act on vague improvement requests; ask only about what cannot be undone. `plan` for prototypes, pull requests and releases.
+- `mstack` for tests, reviews and risky changes. `architect` for contracts and shared state. `security` for access, input boundaries and sensitive data.
+- `design` for UI and documents, `motion` for video, `ml` for data and models, `games` for sprite sheets, `learn` for requested teaching.

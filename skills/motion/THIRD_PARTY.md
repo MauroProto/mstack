@@ -26,4 +26,6 @@ The files adapted from an Apache-2.0 source are modified. The last line of each 
 
 ## Removed from the pack
 
+Taken out on 2026-12-24, after a review of every module and guide. Each one repeats what current models already do, was out of date, clashed with another file, or saw no use. Install a guide from its source: `ascii-art` ([0xSero/ascii-art](https://github.com/0xSero/ascii-art)); `line-art-animation` ([JDhruv14/line-art-animation](https://github.com/JDhruv14/line-art-animation)); `manim-video` and `p5js` ([NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)).
+
 Taken out on 2026-12-22. Each one serves a single product, or its maker keeps it as a plugin. Install it from its source: `comfyui` ([NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)).

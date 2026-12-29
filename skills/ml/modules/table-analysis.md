@@ -8,7 +8,7 @@ For a question about a CSV, a spreadsheet, a query result, or logs: anomalies, a
 4. **Say how many segments you looked at.** Looking at twenty segments finds one that stands out by chance. Check the headline against its main subgroups: a total can move the other way from every part of it.
 5. **Association is not cause.** Call something a cause only with a randomized or clearly identified design. Otherwise report it as association.
 
-When the data is missing, ask for the smallest sample, schema, or query output that would answer the question. For a formal test or an effect size, `../guides/statistical-analysis/GUIDE.md` has the details.
+When the data is missing, ask for the smallest sample, schema, or query output that would answer the question.
 
 ---
 Adapted from other projects. See `../THIRD_PARTY.md`.

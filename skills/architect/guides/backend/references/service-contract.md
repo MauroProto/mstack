@@ -80,7 +80,7 @@ The stack is a routing input. Name it in the contract and tell the executor whic
 | Python service | the framework's own routing, dependency-injection, and validation docs; the project's typed-settings and migration tooling |
 | Node / TypeScript service | the framework's routing and middleware docs; the project's schema-validation library and its query builder or ORM |
 | Go service | the router and middleware docs in use; the project's query-generation and migration tooling |
-| Rust service | the framework's extractor and error-handling docs, plus the `rust` guide of the `mstack` pack for ownership and errors |
+| Rust service | the framework's extractor and error-handling docs |
 | Any stack | this repository's existing handlers -- the nearest sibling endpoint is a stronger convention source than any framework guide |
 
 If the stack is unknown, prepare the contract stack-neutral and name the stack as the one blocking input. A stack-neutral contract is useful; a contract written for the wrong stack is not.

@@ -32,7 +32,7 @@ Before you say it recovered, name the signal, the value that counts as healthy w
 
 ## 5. Close
 
-Close when recovery is on the record and every temporary mitigation is removed or listed as a follow-up with an owner. Then find the cause with the `debugging` module, starting from the timeline.
+Close when recovery is on the record and every temporary mitigation is removed or listed as a follow-up with an owner. Then find the cause, starting from the timeline.
 
 ---
 Adapted from other projects. See `../THIRD_PARTY.md`.

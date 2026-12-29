@@ -96,7 +96,7 @@ class ModuleFiles(unittest.TestCase):
             self.assertIn(f"`modules/{module.name}`", THIRD_PARTY, module.name)
 
     def test_scripts_are_credited(self):
-        for script in (BASE / "scripts").iterdir():
+        for script in (BASE / "scripts").glob("*"):
             self.assertIn(f"`scripts/{script.name}`", THIRD_PARTY, script.name)
             self.assertIn("THIRD_PARTY.md", script.read_text(encoding="utf-8"), script.name)
 

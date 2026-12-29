@@ -4,7 +4,7 @@ description: >
   Calibrate an LLM judge against human labels using data splits, TPR/TNR, and
   bias correction. Use after writing a judge prompt (write-judge-prompt) when you
   need to verify alignment before trusting its outputs. Do NOT use for code-based
-  evaluators (those are deterministic; test with unit tests per `write-code-eval`).
+  evaluators (those are deterministic; test with unit tests).
 ---
 
 # Validate Evaluator
@@ -213,3 +213,6 @@ print(f"95% CI: [{lower:.2f}, {upper:.2f}]")
 - **Reporting dev set performance as final accuracy.** Dev numbers are optimistic. The test set gives the unbiased estimate.
 - **Raw judge scores without bias correction.** If you report an aggregate pass rate, apply the Rogan-Gladen formula (Step 7).
 - **Point estimates without confidence intervals.** A corrected rate of 85% could easily be 78-92% with small test sets. Report the range so stakeholders know how much to trust the number.
+
+---
+Modified by mstack from ai-evals-course/evals-skills (Apache-2.0). The name of a skill that is not copied is removed. See `../THIRD_PARTY.md`.

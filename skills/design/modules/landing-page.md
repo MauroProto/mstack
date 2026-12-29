@@ -1,6 +1,6 @@
 # Landing page
 
-A visitor should be able to tell what the product does, why to believe it and what to do next. Use `page-floor.md` for delivery, `reader-and-evidence.md` for claims and `visual-system.md` where the brief leaves the look open. Preserve supplied copy.
+A visitor should be able to tell what the product does, why to believe it and what to do next. Use `reader-and-evidence.md` for claims and `visual-system.md` where the brief leaves the look open. Preserve supplied copy.
 
 - **First screen.** Headline, one supporting paragraph, the main action and one proof, all visible at 1280 × 800 and at 390 × 844. A hero image never takes the height that the action needs.
 - **Headline.** What the product does or what changes for the visitor. Not a mood.

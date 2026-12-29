@@ -4,8 +4,8 @@ description: >
   Design LLM-as-Judge evaluators for subjective criteria that code-based checks
   cannot handle. Use when a failure mode requires interpretation (tone,
   faithfulness, relevance, completeness). Do NOT use when the failure mode can be
-  checked with code (regex, schema validation, execution tests); use
-  `write-code-eval`. To validate an existing judge, use `validate-evaluator`.
+  checked with code (regex, schema validation, execution tests).
+  To validate an existing judge, use `validate-evaluator`.
 ---
 
 # Write LLM-as-Judge Prompt
@@ -142,3 +142,6 @@ Start with the most capable model available. The same model used for the main ta
 - **Likert scales (1-5, letter grades, etc.).** Binary pass/fail only. Likert scales produce scores that sound precise but can't be calibrated: annotators disagree on the difference between a 3 and a 4, and the judge inherits that noise. Binary forces you to define a clear decision boundary upfront, which makes inter-annotator agreement measurable and the judge's errors actionable. If you need to capture severity, use multiple binary judges (e.g., "factually wrong" and "dangerously wrong") rather than one ordinal scale.
 - **Skipping validation.** Measure alignment with human labels using validate-evaluator before trusting the judge.
 - **Judges for specification failures without fixing the prompt first.** If the prompt never asked for the behavior, add the instruction before building an evaluator. For critical requirements, a judge can still serve as a regression guard.
+
+---
+Modified by mstack from ai-evals-course/evals-skills (Apache-2.0). The name of a skill that is not copied is removed. See `../THIRD_PARTY.md`.

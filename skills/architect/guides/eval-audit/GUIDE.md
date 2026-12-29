@@ -39,7 +39,7 @@ Prioritize findings by impact on the user's product. Present the most impactful 
 
 Look for: labeled trace datasets, failure category definitions, notes from trace review. If evaluators exist but no documented failure categories, error analysis was likely skipped.
 
-**Finding if missing:** Evaluators built without error analysis measure generic qualities ("helpfulness", "coherence") instead of actual failure modes. Start with `error-discovery`, or `generate-synthetic-data` first if no traces exist.
+**Finding if missing:** Evaluators built without error analysis measure generic qualities ("helpfulness", "coherence") instead of actual failure modes. Start with `error-discovery`. If no traces exist, write varied test inputs and run them first.
 
 See: [Your AI Product Needs Evals](https://hamel.dev/blog/posts/evals/index.html), [LLM Evals FAQ](https://hamel.dev/blog/posts/evals-faq/)
 
@@ -71,7 +71,7 @@ Flag any that evaluate holistically ("Is this response helpful?", "Rate the qual
 
 Flag LLM judges used for objectively checkable criteria: format validation, constraint satisfaction, keyword presence, schema conformance.
 
-**Finding if over-relying on judges:** Replace objective checks with code (regex, parsing, schema validation, execution tests). Reserve LLM judges for criteria requiring interpretation. Use `write-code-eval`.
+**Finding if over-relying on judges:** Replace objective checks with code (regex, parsing, schema validation, execution tests). Reserve LLM judges for criteria requiring interpretation.
 
 **Check:** Are similarity metrics used as primary evaluation?
 
@@ -137,7 +137,7 @@ For error analysis, ~100 traces is the rough target for saturation. For judge va
 - **Classification:** Use existing evals, a predictive model, or an LLM to surface problematic traces. Use with caution.
 - **Feedback:** Use explicit customer feedback (complaints, thumbs-down signals) to filter traces.
 
-**Finding if insufficient:** Small datasets produce unreliable failure rates and wide confidence intervals. Use the sampling strategies above to collect more labeled data, or supplement with `generate-synthetic-data`.
+**Finding if insufficient:** Small datasets produce unreliable failure rates and wide confidence intervals. Use the sampling strategies above to collect more labeled data, or supplement with synthetic inputs.
 
 ### 6. Pipeline Hygiene
 
@@ -158,7 +158,7 @@ Look for periodic re-validation of judges or refreshed evaluation datasets.
 If the user has no eval artifacts (no traces, no evaluators, no labeled data):
 
 1. Start with `error-discovery` on a sample of real traces.
-2. If no production data exists, use `generate-synthetic-data` to create test inputs, run them through the pipeline, then apply `error-discovery` to the resulting traces.
+2. If no production data exists, write test inputs that vary the feature, the user and the scenario, run them through the pipeline, then apply `error-discovery` to the resulting traces.
 3. Do not recommend building evaluators, judges, or dashboards before completing error analysis.
 
 ## Report Format
@@ -183,4 +183,4 @@ Group under the six diagnostic areas. Omit areas where no problems were found.
 - Treating this audit as a one-time event. Re-audit after significant pipeline changes.
 
 ---
-Modified by mstack from ai-evals-course/evals-skills (Apache-2.0). The name of a skill that is not copied is removed. See `../THIRD_PARTY.md`.
+Modified by mstack from ai-evals-course/evals-skills (Apache-2.0). Names of skills that are not copied are removed, or replaced by the step they stood for. See `../THIRD_PARTY.md`.

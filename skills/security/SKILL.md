@@ -1,6 +1,6 @@
 ---
 name: security
-description: Defensive review and fixes for identity, secrets, permissions, external inputs, uploads, dependencies, incidents, cloud changes, plugins and data sharing.
+description: Defensive review and fixes for identity, secrets, permissions, external inputs, uploads, incidents, cloud changes and data sharing.
 ---
 
 # security
@@ -14,13 +14,10 @@ Full review follows the first three checks. For narrow work, use only the releva
 3. Verify evidence and impact → `modules/verify-finding.md`.
 4. Requested fix and regression proof → `modules/fix-and-prove.md`.
 
-- Dependencies → `modules/dependencies.md`. Plugin, skill or MCP → `modules/skill-audit.md`.
 - Cloud, database or deployment change → `modules/infra-commands.md`.
-- Private repo going public → `modules/publishing-a-repo.md`.
 - Incident or exposed secret → `modules/incidents.md`.
-- LLM tools and retrieval → `modules/llm-apps.md`. Standards → `modules/owasp-reference.md`.
-- Authorization and sessions → `guides/wrdn-authz/GUIDE.md`.
+- Standards → `modules/owasp-reference.md`.
 - Framework-specific implementation, uploads and input boundaries → `guides/security-best-practices/GUIDE.md`. Read only the target framework.
 - External data transfer → `guides/data-share-review/GUIDE.md`. A clean scan alone is insufficient.
 
-For privacy, CI, database controls or other review references, see `TECH.md`.
+For code execution risks or GitHub Actions, see `TECH.md`.

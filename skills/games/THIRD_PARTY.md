@@ -1,11 +1,7 @@
 # Third-party sources
 
-The module below adapts text from the project named in its row, with the commit that was read, its date, the license, and what was taken. The copied guides have their list in `guides/THIRD_PARTY.md`.
+This pack has no modules of its own. The copied guide has its source in `guides/THIRD_PARTY.md`.
 
-| File | Source | Commit, date | License | What was taken, and what changed |
-|---|---|---|---|---|
-| `modules/playable.md` | `omh-visual-qa`, [rlaope/oh-my-hermes](https://github.com/rlaope/oh-my-hermes) | `62f7cbd3eda8`, 2026-12-04 | MIT | From `references/playable-check.md`: the four captures and the rule that a missing capture does not pass, reworded. |
+## Removed from the pack
 
-## Copyright notices
-
-- rlaope/oh-my-hermes: Copyright (c) 2026 oh-my-hermes contributors. `licenses/MIT-rlaope-oh-my-hermes.txt`
+Taken out on 2026-12-24, after a review of every module and guide. Each one repeats what current models already do, was out of date, clashed with another file, or saw no use. Install a guide from its source: `game-autoresearch` ([gameautoresearch/gameautoresearch.github.io](https://github.com/gameautoresearch/gameautoresearch.github.io)). The module `playable` stays in the git history.

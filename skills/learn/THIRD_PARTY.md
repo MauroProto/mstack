@@ -1,11 +1,7 @@
 # Third-party sources
 
-The modules below adapt text from the project named in each row. Each row gives the commit that was read, its date, the license, and what was taken. `modules/code-trace.md` was written for mstack. The copied guides have their own list in `guides/THIRD_PARTY.md`.
+`modules/code-trace.md` was written for mstack. The copied guide has its source in `guides/THIRD_PARTY.md`.
 
-| File | Source | Commit, date | License | What was taken, and what changed |
-|---|---|---|---|---|
-| `modules/paper-reading.md` | `omh-paper-learning`, [rlaope/oh-my-hermes](https://github.com/rlaope/oh-my-hermes) | `62f7cbd3eda8`, 2026-12-04 | MIT | The level asked first, the state of the source, the section ledger, and what was not checked, from `SKILL.md`, reworded. |
+## Removed from the pack
 
-## Copyright notices
-
-- rlaope/oh-my-hermes: Copyright (c) 2026 oh-my-hermes contributors. `licenses/MIT-rlaope-oh-my-hermes.txt`
+Taken out on 2026-12-24, after a review of every module and guide. Each one repeats what current models already do, was out of date, clashed with another file, or saw no use. The guide `socratic-tutor` came from janestreet/agent-skills, which is no longer public. It and the module `paper-reading` stay in the git history.
