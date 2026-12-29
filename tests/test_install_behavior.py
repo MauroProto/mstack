@@ -61,6 +61,18 @@ class Installer(unittest.TestCase):
             self.invoke("codex", "--uninstall")
             self.assertEqual(self.agents.read_bytes(), prefix + suffix)
 
+    def test_droid_updates_an_existing_install(self):
+        # Droid exits 1 when the marketplace or the plugin is already there.
+        self.stub("droid", 'echo "$*" >> "$HOME/droid"; case "$*" in *" add "*|*" install "*) exit 1 ;; esac')
+        rules = self.home / ".factory/AGENTS.md"
+        rules.parent.mkdir()
+        rules.write_bytes(b"mine\n" + START + b"\nold\n" + END + b"\n")
+        self.invoke("droid")
+        calls = (self.home / "droid").read_text().splitlines()
+        self.assertIn("plugin marketplace update mstack", calls)
+        self.assertEqual(calls[-1], "plugin update mstack@mstack")
+        self.assertEqual(rules.read_bytes(), b"mine\n" + START + b"\nnew\nrules\n" + END + b"\n")
+
     def test_round_trip_without_existing_block(self):
         for original in (b"one\n\n", b"one", b"one\r\n\r\n"):
             self.agents.write_bytes(original)

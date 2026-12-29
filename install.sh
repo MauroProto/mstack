@@ -102,7 +102,8 @@ do_droid() {
     set_rules "$HOME/.factory/AGENTS.md"
     return $?
   fi
-  run droid plugin marketplace add "$URL" || return 1
+  # add fails when the marketplace is already there, so then it is refreshed
+  run droid plugin marketplace add "$URL" || run droid plugin marketplace update mstack || return 1
   { run droid plugin install mstack@mstack || run droid plugin update mstack@mstack; } && set_rules "$HOME/.factory/AGENTS.md"
 }
 
