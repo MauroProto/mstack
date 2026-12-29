@@ -15,6 +15,7 @@ Every folder here is a skill copied from the repository named below, at the comm
 | `mobile-native/` | `skills/mobile-native`, [emilkowalski/skill](https://github.com/emilkowalski/skill) | `64eb3deb9a5f`, 2026-11-15 | MIT | 1 | `SKILL.md` is renamed `GUIDE.md`. The fixed opening reply is removed. `overscroll-behavior: none` on the whole page is no longer the default fix or part of the baseline, and the baseline no longer sets `user-select: none` on buttons. Names of skills that are not in this pack are replaced by the guide that does that job here, or removed. The role play and the notes on tone are removed. |
 | `visual-verify/` | `skills/visual-verify`, [OutThisLife/brooklyn-skills](https://github.com/OutThisLife/brooklyn-skills) | `99fc2b78d9aa`, 2026-11-19 | MIT | 5 | `SKILL.md` is renamed `GUIDE.md`. The five sections of notes from one project are not included: film stills, 3D labels, postprocessing previews, Vue previews, and saved content. |
 | `jury/` | `jury`, [juliobsz/skills](https://github.com/juliobsz/skills) | `add880bd6ec9`, 2026-10-26 | MIT | 5 | `SKILL.md` is renamed `GUIDE.md`. Only the four scripts are copied. The YAML description is quoted. `GUIDE.md` is written for mstack: the award scoring, the rubric, the calibration, and the critic sub-agent are left out. |
+| `unslop-ui/` | `skills/unslop-ui`, [una/unslop-ui](https://github.com/una/unslop-ui) | `c8b18b584a1a`, 2026-12-29 | MIT | 1 | `SKILL.md` is renamed `GUIDE.md`. |
 
 ## Copyright notices
 
@@ -24,3 +25,4 @@ Every folder here is a skill copied from the repository named below, at the comm
 - jakubkrehel/skills: Copyright (c) 2026 Jakub Krehel. `licenses/MIT-jakubkrehel-skills.txt`
 - OutThisLife/brooklyn-skills: Copyright (c) 2026 Brooklyn Nicholson. `licenses/MIT-OutThisLife-brooklyn-skills.txt`
 - juliobsz/skills: Copyright (c) 2026 Julio (juliobsz). `licenses/MIT-juliobsz-skills.txt`
+- una/unslop-ui: Copyright (c) 2026 Una Kravets. `licenses/MIT-una-unslop-ui.txt`

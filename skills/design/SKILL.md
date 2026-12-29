@@ -1,11 +1,15 @@
 ---
 name: design
-description: UI, forms, accessibility, layouts, visual reviews, landing pages, dashboards, reports, charts and slides. Skip plain typo fixes.
+description: UI, forms, accessibility, layouts, visual reviews, unslop cleanups, landing pages, dashboards, reports, charts and slides. Skip plain typo fixes.
 ---
 
 # design
 
 Follow the brief and existing design system. Treat aesthetic defaults as options. Preserve accessibility, states, focus, contrast and reduced motion. Inspect the render at target sizes, report gaps and keep audits read-only.
+
+## Every screen or page
+
+- Build, restyle, review or clean up → read `guides/unslop-ui/GUIDE.md` whole, besides the file below that fits. Where they differ, accessibility wins, and an action that cannot be undone keeps its confirmation.
 
 ## Product UI
 

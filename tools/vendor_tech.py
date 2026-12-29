@@ -29,7 +29,7 @@ SKILLS_DIR = ROOT / "skills"
 PACKS = {
     "mstack": ["playwright-cli", "obsidian-markdown", "obsidian-bases", "obsidian-cli", "git-workflow"],
     "architect": ["supabase", "ai-sdk", "workers-best-practices", "wrangler", "durable-objects", "error-discovery", "eval-audit", "write-judge-prompt", "validate-evaluator", "evaluate-rag", "backend", "relational-db", "iac-change"],
-    "design": ["shadcn", "vercel-react-view-transitions", "animate-expo", "better-ui", "better-accessibility", "gestures", "mobile-native", "break-ui", "learn-taste", "visual-verify", "jury"],
+    "design": ["shadcn", "vercel-react-view-transitions", "animate-expo", "better-ui", "better-accessibility", "gestures", "mobile-native", "break-ui", "learn-taste", "visual-verify", "jury", "unslop-ui"],
     "motion": ["gsap-plugins", "gsap-react", "gsap-scrolltrigger", "device-frames", "photographing-software", "filming-software", "show-reel"],
     "learn": ["teach"],
     "ml": ["backtesting-configuration", "analyze-memory-snapshot", "trl-training", "inference-serving"],
@@ -64,6 +64,7 @@ REPOS = {
     "ml/repos/meta-pytorch_skills": ("meta-pytorch/skills", "BSD-3-Clause", "LICENSE"),
     "ml/repos/huggingface_trl": ("huggingface/trl", "Apache-2.0", "LICENSE"),
     "omh/repo": ("rlaope/oh-my-hermes", "MIT", "LICENSE"),
+    "review7/una_unslop-ui": ("una/unslop-ui", "MIT", "LICENSE"),
 }
 # clone folder -> NOTICE file that an Apache-2.0 source ships and a copy must keep
 NOTICES = {}
@@ -356,6 +357,8 @@ SKILLS.update({
         [rm("references/quality-bar.md"), rm("references/calibration.md"), write("GUIDE.md", JURY_HEAD)],
         "Only the four scripts are copied. The YAML description is quoted. `GUIDE.md` is written for mstack: the award scoring, the rubric, the calibration, and the critic sub-agent are left out.",
     ),
+    # Copied whole on purpose. What differs from the other guides is settled in the index.
+    "unslop-ui": ("review7/una_unslop-ui", "skills/unslop-ui", [], ""),
 })
 
 
